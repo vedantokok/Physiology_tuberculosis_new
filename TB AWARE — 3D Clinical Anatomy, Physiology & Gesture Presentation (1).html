@@ -1,0 +1,2605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TB AWARE — Tuberculosis: Clinical Anatomy, Respiratory Physiology &amp; Management | Vedant Sharma · AZMU</title>
+
+  <!-- Google Fonts: Instrument Serif, Cormorant Garamond, Inter, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Three.js ESM Import Map -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <style>
+    /* =========================================================================
+       ARCHIVAL MEDICAL MONOGRAPH DESIGN SYSTEM — DISCRETE 12-SLIDE DECK
+       ========================================================================= */
+    :root {
+      --canvas: #F6F3EC;
+      --linen: #EFECE3;
+      --card: #FCFBF8;
+      --border: #E3DDD0;
+      --ink: #181614;
+      --ink-sec: #554F47;
+      --ink-muted: #857C70;
+      --crimson: #9B2B2B;
+      --crimson-soft: #F5E9E9;
+      --teal: #246359;
+      --teal-soft: #E8F2F0;
+      --amber: #B4691E;
+      --amber-soft: #FBF2E4;
+      --dark-bg: #141311;
+      --dark-card: #1D1B18;
+      --dark-border: #2C2925;
+      --dark-ink: #F4F0E8;
+      --dark-muted: #A69E92;
+
+      --f-serif: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
+      --f-serif-alt: 'Cormorant Garamond', Georgia, serif;
+      --f-sans: 'Inter', 'Plus Jakarta Sans', -apple-system, sans-serif;
+      --f-mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--f-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* Top 2.5px Crimson Progress Bar */
+    .top-progress {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 2.5px;
+      background: rgba(227, 221, 208, 0.55);
+      z-index: 1000;
+      pointer-events: none;
+    }
+    .top-progress-fill {
+      height: 100%;
+      width: 8.33%;
+      background: var(--crimson);
+      transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Floating Top-Left Brand Pill */
+    .brand-pill {
+      position: fixed;
+      top: 16px; left: 20px;
+      z-index: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(246, 243, 236, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      font-family: var(--f-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(24, 22, 20, 0.06);
+      transition: all 0.25s ease;
+    }
+    .brand-pill.on-dark {
+      background: rgba(20, 19, 17, 0.85);
+      border-color: var(--dark-border);
+      color: var(--dark-ink);
+    }
+    .brand-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--crimson);
+      box-shadow: 0 0 0 0 rgba(155, 43, 43, 0.45);
+      animation: pulseDot 2.2s infinite;
+    }
+    @keyframes pulseDot {
+      0% { box-shadow: 0 0 0 0 rgba(155, 43, 43, 0.45); }
+      70% { box-shadow: 0 0 0 7px rgba(155, 43, 43, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(155, 43, 43, 0); }
+    }
+
+    /* Floating Top-Right Cluster */
+    .top-right-cluster {
+      position: fixed;
+      top: 16px; right: 20px;
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .top-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: rgba(246, 243, 236, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      font-family: var(--f-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-sec);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 14px rgba(24, 22, 20, 0.05);
+    }
+    .top-chip:hover { border-color: var(--ink); color: var(--ink); }
+    .top-chip.on-dark {
+      background: rgba(29, 27, 24, 0.88);
+      border-color: var(--dark-border);
+      color: var(--dark-ink);
+    }
+    .top-chip.hand-active {
+      background: #1B4D3E !important;
+      border-color: #2E7D63 !important;
+      color: #F4FBF8 !important;
+    }
+
+    /* Discrete Full-Viewport Slides */
+    .deck-viewport {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      padding: 64px 44px 82px;
+      background: var(--canvas);
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+      z-index: 10;
+    }
+    .slide.dark-slide {
+      background: var(--dark-bg);
+      color: var(--dark-ink);
+    }
+
+    .slide-inner {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    /* =========================================================================
+       KINETIC "WORDS COMING FROM ALL SIDES" ASSEMBLY ENGINE
+       ========================================================================= */
+    .fly-word {
+      display: inline-block;
+      will-change: transform, opacity, filter;
+      transition:
+        transform 0.82s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.68s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .fly-word.settled {
+      transform: translate3d(0, 0, 0) rotate(0deg) scale(1) !important;
+      opacity: 1 !important;
+      filter: blur(0px) !important;
+    }
+
+    /* Typography Hierarchy */
+    .eyebrow {
+      font-family: var(--f-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .eyebrow::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .dark-slide .eyebrow { color: #D46A6A; }
+    .dark-slide .eyebrow::after { background: var(--dark-border); }
+
+    .h1-editorial {
+      font-family: var(--f-serif);
+      font-size: clamp(2.6rem, 4.8vw, 4.4rem);
+      font-weight: 400;
+      line-height: 1.03;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .h2-editorial {
+      font-family: var(--f-serif);
+      font-size: clamp(2rem, 3.3vw, 3.1rem);
+      font-weight: 400;
+      line-height: 1.06;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+    .dark-slide .h2-editorial { color: var(--dark-ink); }
+
+    .subtitle-editorial {
+      font-size: clamp(14px, 1.25vw, 16px);
+      color: var(--ink-sec);
+      line-height: 1.58;
+      max-width: 760px;
+    }
+    .dark-slide .subtitle-editorial { color: var(--dark-muted); }
+
+    /* Archival Cards */
+    .ed-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
+    }
+    .ed-card.accent-top { border-top: 3px solid var(--crimson); }
+    .ed-card.accent-teal { border-top: 3px solid var(--teal); }
+    .ed-card.accent-left { border-left: 3px solid var(--crimson); }
+    .ed-card.accent-left-teal { border-left: 3px solid var(--teal); }
+    .dark-slide .ed-card {
+      background: var(--dark-card);
+      border-color: var(--dark-border);
+      color: var(--dark-ink);
+    }
+
+    .mono-tag {
+      font-family: var(--f-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      display: inline-block;
+      margin-bottom: 5px;
+    }
+    .mono-tag.teal { color: var(--teal); }
+    .mono-tag.amber { color: var(--amber); }
+
+    .card-h3 {
+      font-family: var(--f-serif-alt);
+      font-size: 1.32rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+    .dark-slide .card-h3 { color: var(--dark-ink); }
+
+    .body-sm {
+      font-size: 13px;
+      color: var(--ink-sec);
+      line-height: 1.55;
+    }
+    .body-sm strong { color: var(--ink); font-weight: 600; }
+    .dark-slide .body-sm { color: var(--dark-muted); }
+    .dark-slide .body-sm strong { color: var(--dark-ink); }
+
+    /* Layout Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+
+    /* Segmented Controls & Buttons */
+    .seg-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 4px;
+      background: var(--linen);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-sec);
+      font-family: var(--f-mono);
+      font-size: 10.5px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .seg-btn:hover { color: var(--ink); }
+    .seg-btn.active { background: var(--ink); color: #FCFBF8; }
+    .seg-btn.active-crimson { background: var(--crimson); color: #FFFFFF; }
+    .seg-btn.active-teal { background: var(--teal); color: #FFFFFF; }
+
+    /* 3D Studio Stage (Warm Archival Slate Pedestal) */
+    .studio-3d {
+      position: relative;
+      background: radial-gradient(circle at 50% 42%, #232830 0%, #14161A 100%);
+      border: 1px solid #2D3138;
+      border-radius: 12px;
+      overflow: hidden;
+      min-height: 360px;
+      height: 100%;
+    }
+    .studio-mount {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .studio-mount canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      outline: none;
+    }
+    .studio-mount canvas:active { cursor: grabbing; }
+
+    .studio-hud-top {
+      position: absolute;
+      top: 10px; left: 10px; right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      z-index: 15;
+      pointer-events: none;
+    }
+    .studio-pill {
+      pointer-events: auto;
+      background: rgba(20, 19, 17, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(244, 240, 232, 0.15);
+      color: #F4F0E8;
+      font-family: var(--f-mono);
+      font-size: 10px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .studio-btn {
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .studio-btn:hover { background: rgba(45, 42, 38, 0.92); }
+
+    .studio-loading-bar {
+      position: absolute;
+      top: 44px; left: 12px;
+      z-index: 16;
+      background: rgba(20, 19, 17, 0.85);
+      border: 1px solid rgba(244, 240, 232, 0.18);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-family: var(--f-mono);
+      font-size: 10px;
+      color: #E2DDD5;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .studio-dock {
+      position: absolute;
+      bottom: 10px; left: 10px; right: 10px;
+      background: rgba(20, 19, 17, 0.82);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(244, 240, 232, 0.14);
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 15;
+      color: #F4F0E8;
+    }
+    .dock-slider {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex: 1;
+      min-width: 145px;
+    }
+    .dock-slider label {
+      font-family: var(--f-mono);
+      font-size: 10px;
+      color: #CFC8BC;
+      white-space: nowrap;
+    }
+    .dock-slider span {
+      font-family: var(--f-mono);
+      font-size: 10px;
+      color: #E07A7A;
+      width: 30px;
+      text-align: right;
+    }
+    input[type="range"].ed-range {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      height: 4px;
+      background: rgba(244, 240, 232, 0.25);
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"].ed-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 13px; height: 13px;
+      border-radius: 50%;
+      background: #F4F0E8;
+      border: 2px solid var(--crimson);
+    }
+
+    .callout-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 12;
+    }
+    .pin-3d {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      background: rgba(20, 19, 17, 0.85);
+      border: 1px solid rgba(244, 240, 232, 0.22);
+      color: #F4F0E8;
+      font-family: var(--f-mono);
+      font-size: 9.5px;
+      padding: 3px 7px;
+      border-radius: 5px;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .pin-3d i { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+
+    /* Bottom Floating Presenter Capsule */
+    .presenter-capsule {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 950;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 7px;
+      border-radius: 999px;
+      background: #181614;
+      border: 1px solid rgba(244, 240, 232, 0.16);
+      box-shadow: 0 14px 36px rgba(10, 9, 8, 0.34);
+      color: #F4F0E8;
+    }
+    .cap-btn {
+      border: 1px solid rgba(244, 240, 232, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: #F4F0E8;
+      font-family: var(--f-mono);
+      font-size: 11px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.18s ease;
+      white-space: nowrap;
+    }
+    .cap-btn:hover { background: rgba(255, 255, 255, 0.15); }
+    .cap-center {
+      border: none;
+      background: transparent;
+      color: #F4F0E8;
+      font-family: var(--f-mono);
+      font-size: 11px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.18s ease;
+      white-space: nowrap;
+    }
+    .cap-center:hover { background: rgba(255, 255, 255, 0.09); }
+
+    /* 12-Slide Index Grid Modal */
+    .grid-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 19, 17, 0.62);
+      backdrop-filter: blur(6px);
+      z-index: 1100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .grid-modal-backdrop.open { display: flex; }
+    .grid-modal {
+      background: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 960px;
+      width: 100%;
+      max-height: 84vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+    }
+    .grid-modal-body {
+      padding: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+      overflow-y: auto;
+    }
+    .grid-thumb {
+      text-align: left;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .grid-thumb:hover { border-color: var(--crimson); background: var(--crimson-soft); }
+    .grid-thumb.current { border-color: var(--crimson); box-shadow: 0 0 0 2px rgba(155, 43, 43, 0.2); }
+
+    /* =========================================================================
+       HAND GESTURE CONTROL HUD (BOTTOM-RIGHT PiP + GUIDE + TOAST)
+       ========================================================================= */
+    .gesture-hud {
+      position: fixed;
+      bottom: 72px;
+      right: 18px;
+      width: 264px;
+      z-index: 960;
+      background: rgba(20, 19, 17, 0.94);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(244, 240, 232, 0.16);
+      border-radius: 14px;
+      color: #F4F0E8;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.38);
+      overflow: hidden;
+      display: none;
+      flex-direction: column;
+    }
+    .gesture-hud.open { display: flex; }
+    .gesture-cam-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #0B0A09;
+      overflow: hidden;
+    }
+    .gesture-cam-wrap video,
+    .gesture-cam-wrap canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1);
+    }
+    .gesture-dwell-ring {
+      position: absolute;
+      top: 8px; right: 8px;
+      width: 34px; height: 34px;
+      z-index: 5;
+    }
+    .gesture-toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 1050;
+      background: #181614;
+      color: #F4F0E8;
+      border: 1px solid rgba(244, 240, 232, 0.2);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: var(--f-mono);
+      font-size: 11.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+    }
+    .gesture-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Tables */
+    .ed-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .ed-table th, .ed-table td { padding: 9px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    .ed-table th { font-family: var(--f-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); background: var(--linen); }
+
+    /* Responsive Adjustments */
+    @media (max-width: 960px) {
+      .slide { padding: 62px 18px 80px; }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .studio-3d { min-height: 300px; }
+      .top-chip.hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top 2.5px Crimson Progress Bar -->
+  <div class="top-progress"><div id="top-progress-fill" class="top-progress-fill"></div></div>
+
+  <!-- Floating Top-Left Brand Pill -->
+  <button id="brand-pill" class="brand-pill" onclick="window.goToSlide(1)" title="Return to Slide 01">
+    <span class="brand-dot"></span>
+    <span>TB AWARE</span>
+  </button>
+
+  <!-- Floating Top-Right Cluster -->
+  <div class="top-right-cluster">
+    <div id="badge-presenter" class="top-chip hide-sm" style="cursor:default;">Vedant Sharma · Grp 22</div>
+    <button id="btn-hand-toggle" class="top-chip" onclick="window.toggleHandControl()" title="Toggle MediaPipe Hand Gesture Control (H)">
+      <span>✋</span><span id="hand-btn-label">Hand Control</span>
+    </button>
+    <button id="btn-replay-words" class="top-chip" onclick="window.replaySlideWords()" title="Replay All-Sides Word Assembly (R)">
+      ↺ Words
+    </button>
+  </div>
+
+  <!-- Gesture Action Toast -->
+  <div id="gesture-toast" class="gesture-toast">✋ Gesture Detected</div>
+
+  <!-- =========================================================================
+       DISCRETE 12-SLIDE PRESENTATION VIEWPORT
+       ========================================================================= -->
+  <main class="deck-viewport">
+
+    <!-- =======================================================================
+         SLIDE 01 — COVER + LIVE NIH 3D LUNG HERO
+         ======================================================================= -->
+    <section id="slide-1" class="slide active" data-title="Cover">
+      <div class="slide-inner">
+        <div class="grid-2" style="align-items:center; gap:32px;">
+          <div>
+            <div class="eyebrow fly-eyebrow">01 — DEPARTMENT OF NORMAL PHYSIOLOGY · AZMU</div>
+            <h1 class="h1-editorial fly-title">
+              Tuberculosis: Clinical Anatomy, <em>Normal Physiology</em> &amp; Global Awareness
+            </h1>
+            <p class="subtitle-editorial fly-subtitle" style="margin-bottom:20px;">
+              An interactive 3D anatomical monograph integrating real NIH HuBMAP Visible Human organ models, alveolar gas-exchange physics, and touchless MediaPipe hand-gesture navigation.
+            </p>
+
+            <div class="grid-2" style="margin-bottom:20px;">
+              <div class="ed-card accent-left">
+                <span class="mono-tag teal">PRESENTED BY</span>
+                <div class="card-h3 fly-card-title" style="margin-bottom:2px;">Vedant Sharma</div>
+                <div class="body-sm">Group 22 · Normal Physiology · AZMU</div>
+              </div>
+              <div class="ed-card accent-left">
+                <span class="mono-tag">DEDICATED TO</span>
+                <div class="card-h3 fly-card-title" style="margin-bottom:2px;">Ykyval T. Taalaibekova</div>
+                <div class="body-sm">Таалайбекова Ыкывал Таалайбековна</div>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <button class="seg-btn active-crimson" style="padding:10px 18px; font-size:11.5px;" onclick="window.goToSlide(3)">Launch Real 3D Organ Atlas →</button>
+              <button class="seg-btn active-teal" style="padding:10px 16px; font-size:11.5px;" onclick="window.toggleHandControl()">✋ Enable Hand Gestures</button>
+            </div>
+          </div>
+
+          <!-- Live 3D NIH Lung Hero Mount -->
+          <div class="studio-3d" style="height:460px;">
+            <div id="hero-3d-mount" class="studio-mount"></div>
+            <div class="studio-hud-top">
+              <span class="studio-pill"><span class="brand-dot" style="width:6px;height:6px;"></span> LIVE NIH 3D HUMAN LUNG</span>
+              <span id="hero-mesh-badge" class="studio-pill">Drag to Rotate 360°</span>
+            </div>
+            <div class="studio-dock" style="justify-content:space-between;">
+              <span style="font-family:var(--f-mono); font-size:10px; color:#CFC8BC;">NIH HuBMAP Visible Human · CC BY 4.0</span>
+              <span style="font-family:var(--f-mono); font-size:10px; color:#7DD3C0;">RR 14/min · V<sub>T</sub> 500 mL · SpO₂ 99%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SLIDE 02 — GRATITUDE & DEDICATION
+         ======================================================================= -->
+    <section id="slide-2" class="slide" data-title="Gratitude">
+      <div class="slide-inner" style="max-width:960px;">
+        <div class="eyebrow fly-eyebrow">02 — MENTOR DEDICATION · ASIAN INTERNATIONAL UNIVERSITY (AZMU)</div>
+        <h2 class="h2-editorial fly-title">With Deepest Gratitude &amp; Respect</h2>
+
+        <div class="grid-2" style="gap:28px; align-items:center; margin-top:14px;">
+          <!-- Framed Archival Crest -->
+          <div class="ed-card" style="text-align:center; padding:32px 24px; background:var(--linen);">
+            <svg viewBox="0 0 220 220" style="width:185px; height:185px; margin:0 auto 14px; display:block;" aria-label="Archival Physiology Crest">
+              <circle cx="110" cy="110" r="98" fill="#FCFBF8" stroke="#E3DDD0" stroke-width="1.5" />
+              <circle cx="110" cy="110" r="86" fill="none" stroke="#9B2B2B" stroke-width="1.2" stroke-dasharray="4 4" />
+              <path d="M110 46 L110 156 M76 76 C76 116, 144 116, 144 76" fill="none" stroke="#246359" stroke-width="2.2" stroke-linecap="round" />
+              <circle cx="110" cy="158" r="10" fill="none" stroke="#9B2B2B" stroke-width="2" />
+              <text x="110" y="186" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#554F47" letter-spacing="2">AZMU · PHYSIOLOGY</text>
+            </svg>
+            <div style="font-family:var(--f-mono); font-size:10px; letter-spacing:0.14em; color:var(--crimson); margin-bottom:6px;">BEST TEACHER OF CENTRAL ASIA</div>
+            <div style="font-family:var(--f-serif); font-size:1.7rem; color:var(--ink);">Ykyval Taalaibekovna Taalaibekova</div>
+            <div style="font-size:13px; color:var(--ink-sec); margin-top:3px;">Таалайбекова Ыкывал Таалайбековна</div>
+          </div>
+
+          <!-- Appreciation Statement -->
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <blockquote class="fly-subtitle" style="font-family:var(--f-serif); font-style:italic; font-size:2rem; line-height:1.2; color:var(--ink);">
+              “Guiding future physicians with clarity, scientific rigor, and compassionate mentorship.”
+            </blockquote>
+            <p class="body-sm fly-body">
+              This presentation on Tuberculosis and Normal Respiratory Physiology is respectfully dedicated to our esteemed mentor <strong>Ykyval Taalaibekovna Taalaibekova</strong>, whose dedication transforms complex physiological principles into lasting clinical wisdom for <strong>Group 22</strong> at AZMU.
+            </p>
+            <div class="ed-card accent-left-teal">
+              <span class="mono-tag teal">ACADEMIC ACKNOWLEDGMENT</span>
+              <div class="body-sm">Prepared by <strong>Vedant Sharma</strong> &amp; <strong>Group 22</strong> · Department of Normal Physiology · Asian International University (AZMU).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SLIDE 03 — LIVE 3D HUMAN THORACIC ORGAN LAB (NIH HuBMAP VISIBLE HUMAN)
+         ======================================================================= -->
+    <section id="slide-3" class="slide" data-title="3D Organ Atlas">
+      <div class="slide-inner" style="max-width:1340px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:10px; margin-bottom:12px;">
+          <div>
+            <div class="eyebrow fly-eyebrow" style="margin-bottom:4px;">03 — LIVE 3D ANATOMY ATLAS · NIH HuBMAP VISIBLE HUMAN</div>
+            <h2 class="h2-editorial fly-title" style="margin-bottom:0;">Real 3D Human Lungs, Heart &amp; TB Pathology</h2>
+          </div>
+          <!-- 4 Clinical TB Stage Buttons -->
+          <div class="seg-bar" id="tb-stage-bar">
+            <button class="seg-btn active-teal" data-stage="healthy" onclick="window.thoraxEngine.setTBStage('healthy')">1. Healthy</button>
+            <button class="seg-btn" data-stage="primary" onclick="window.thoraxEngine.setTBStage('primary')">2. Primary Ghon</button>
+            <button class="seg-btn" data-stage="cavitary" onclick="window.thoraxEngine.setTBStage('cavitary')">3. Active Cavitary</button>
+            <button class="seg-btn" data-stage="miliary" onclick="window.thoraxEngine.setTBStage('miliary')">4. Miliary TB</button>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 330px 1fr; gap:18px; flex:1; min-height:0;">
+          <!-- Left Clinical Telemetry & Layer Controls -->
+          <div style="display:flex; flex-direction:column; gap:10px; overflow-y:auto;">
+            <div class="ed-card accent-top">
+              <span id="stage-mono-tag" class="mono-tag teal">HEALTHY PHYSIOLOGY</span>
+              <div id="stage-card-title" class="card-h3">Normal Visceral Pleura &amp; Compliance</div>
+              <p id="stage-card-desc" class="body-sm">Pink-coral elastic parenchyma with smooth diaphragmatic descent, intact 0.5 µm alveolar-capillary barrier, and 99% arterial oxygen saturation.</p>
+            </div>
+
+            <!-- Live Physiological Vitals -->
+            <div class="grid-2" style="gap:8px;">
+              <div class="ed-card" style="padding:10px 12px;">
+                <span class="mono-tag teal" style="font-size:9px;">TIDAL VOL (V<sub>T</sub>)</span>
+                <div id="vit-vt" style="font-family:var(--f-mono); font-size:16px; font-weight:600;">500 mL</div>
+              </div>
+              <div class="ed-card" style="padding:10px 12px;">
+                <span class="mono-tag teal" style="font-size:9px;">RESP RATE</span>
+                <div id="vit-rr" style="font-family:var(--f-mono); font-size:16px; font-weight:600;">14 /min</div>
+              </div>
+              <div class="ed-card" style="padding:10px 12px;">
+                <span class="mono-tag teal" style="font-size:9px;">COMPLIANCE (C<sub>L</sub>)</span>
+                <div id="vit-cl" style="font-family:var(--f-mono); font-size:15px; font-weight:600;">200 mL/cmH₂O</div>
+              </div>
+              <div class="ed-card" style="padding:10px 12px;">
+                <span class="mono-tag teal" style="font-size:9px;">SpO₂</span>
+                <div id="vit-spo2" style="font-family:var(--f-mono); font-size:16px; font-weight:600;">99%</div>
+              </div>
+            </div>
+
+            <!-- Anatomical Layer Toggles & Custom GLB -->
+            <div class="ed-card" style="display:flex; flex-direction:column; gap:8px;">
+              <span class="mono-tag" style="margin-bottom:2px;">ANATOMICAL LAYERS &amp; CLIP PLANE</span>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <button id="tog-heart" class="seg-btn active" onclick="window.thoraxEngine.toggleLayer('heart')">♥ Heart</button>
+                <button id="tog-shell" class="seg-btn" onclick="window.thoraxEngine.toggleLayer('shell')">🩻 Thorax Shell</button>
+                <button id="tog-breathe" class="seg-btn active-teal" onclick="window.thoraxEngine.toggleLayer('breathe')">🫁 Breathe</button>
+                <button id="tog-pins" class="seg-btn active" onclick="window.thoraxEngine.toggleLayer('pins')">📍 Callouts</button>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px; margin-top:2px;">
+                <span style="font-family:var(--f-mono); font-size:10px; color:var(--ink-muted);">CUT:</span>
+                <button id="clip-coronal" class="seg-btn active" onclick="window.thoraxEngine.setClipAxis('coronal')">Coronal</button>
+                <button id="clip-sagittal" class="seg-btn" onclick="window.thoraxEngine.setClipAxis('sagittal')">Sagittal</button>
+                <button id="clip-axial" class="seg-btn" onclick="window.thoraxEngine.setClipAxis('axial')">Axial</button>
+              </div>
+              <div style="display:flex; gap:6px; margin-top:2px;">
+                <button class="seg-btn" style="border:1px solid var(--border); flex:1;" onclick="document.getElementById('custom-glb-input').click()">📁 Load Custom .GLB</button>
+                <button class="seg-btn" style="border:1px solid var(--border);" onclick="window.thoraxEngine.resetView()">↺ Reset</button>
+                <input id="custom-glb-input" type="file" accept=".glb,.gltf" style="display:none;" onchange="window.thoraxEngine.loadCustomGLB(this.files[0])" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Real 3D Organ Studio -->
+          <div class="studio-3d">
+            <div id="thorax-3d-mount" class="studio-mount"></div>
+            <div id="thorax-callouts" class="callout-layer"></div>
+
+            <div class="studio-hud-top">
+              <span id="nih-attribution-pill" class="studio-pill">NIH HuBMAP Visible Human 3D Atlas (VH_M_Lung.glb · CC BY 4.0)</span>
+              <span id="mesh-tri-count" class="studio-pill">Procedural Preview</span>
+            </div>
+
+            <div id="glb-loader-hud" class="studio-loading-bar">
+              <span>Fetching real NIH VH_M_Lung.glb…</span>
+              <strong id="glb-load-pct">0%</strong>
+            </div>
+
+            <!-- Split / Explode & Real-Time WebGL Cross-Section Cutaway Dock -->
+            <div class="studio-dock">
+              <div class="dock-slider">
+                <label>SPLIT / EXPLODE</label>
+                <input id="sl-explode" type="range" min="0" max="100" value="0" class="ed-range" oninput="window.thoraxEngine.setExplode(this.value)" />
+                <span id="val-explode">0%</span>
+              </div>
+              <div class="dock-slider">
+                <label>CROSS-SECTION</label>
+                <input id="sl-clip" type="range" min="0" max="100" value="0" class="ed-range" oninput="window.thoraxEngine.setClip(this.value)" />
+                <span id="val-clip">0%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SLIDE 04 — ETIOLOGY & AIRBORNE TRANSMISSION
+         ======================================================================= -->
+    <section id="slide-4" class="slide" data-title="Etiology">
+      <div class="slide-inner">
+        <div class="eyebrow fly-eyebrow">04 — MICROBIOLOGY &amp; AEROSOL PHYSICS</div>
+        <h2 class="h2-editorial fly-title">Etiology &amp; Airborne Transmission</h2>
+        <p class="subtitle-editorial fly-subtitle" style="margin-bottom:18px;">
+          <em>Mycobacterium tuberculosis</em> (Koch, 1882) is a slow-growing, strict obligate aerobe armored by a lipid-rich mycolic acid envelope.
+        </p>
+
+        <div class="grid-2" style="gap:20px; align-items:center;">
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="ed-card accent-left">
+              <span class="mono-tag">MYCOLIC ACID CELL WALL (ACID-FAST)</span>
+              <p class="body-sm fly-body">Waxy lipid coat (~60% dry weight) resists Gram stain, desiccation, and macrophage lysosomal lysis; retains carbolfuchsin on <strong>Ziehl–Neelsen stain</strong>.</p>
+            </div>
+            <div class="ed-card accent-left-teal">
+              <span class="mono-tag teal">SLOW GENERATION TIME (15–20 HRS)</span>
+              <p class="body-sm fly-body">Slow replication explains chronic subacute symptom progression, 4–8 week culture growth, and the need for 6-month multi-drug therapy.</p>
+            </div>
+            <div class="ed-card accent-left">
+              <span class="mono-tag">1–5 µm AIRBORNE DROPLET NUCLEI</span>
+              <p class="body-sm fly-body">Expelled by coughing/sneezing; remain suspended for hours, bypass the mucociliary escalator, and reach terminal alveoli. <strong>Not spread by touch or utensils.</strong></p>
+            </div>
+          </div>
+
+          <!-- Architectural SVG: Bacillus Ultrastructure + Droplet Nuclei -->
+          <div class="ed-card" style="padding:20px;">
+            <svg viewBox="0 0 520 300" style="width:100%; height:auto; display:block;" aria-label="Mycobacterium tuberculosis Ultrastructure">
+              <g transform="rotate(-12 260 110)">
+                <rect x="115" y="65" width="290" height="88" rx="44" fill="#F5E9E9" stroke="#9B2B2B" stroke-width="2" stroke-dasharray="6 4" />
+                <rect x="129" y="79" width="262" height="60" rx="30" fill="#FCFBF8" stroke="#554F47" stroke-width="1.6" />
+                <rect x="143" y="93" width="234" height="32" rx="16" fill="#9B2B2B" fill-opacity="0.16" stroke="#9B2B2B" stroke-width="1.8" />
+                <path d="M170 109 Q198 96 226 109 T282 109 T342 109" fill="none" stroke="#9B2B2B" stroke-width="1.8" />
+              </g>
+              <g font-family="JetBrains Mono" font-size="10" fill="#554F47">
+                <text x="16" y="34" font-weight="600" fill="#9B2B2B">MYCOLIC ACID WAXY COAT</text>
+                <line x1="168" y1="31" x2="200" y2="68" stroke="#9B2B2B" />
+                <text x="330" y="34" font-weight="600" fill="#181614">CORD FACTOR VIRULENCE</text>
+                <text x="16" y="205" font-weight="600" fill="#246359">AEROSOL DROPLET NUCLEI (1–5 µm)</text>
+                <circle cx="95" cy="245" r="14" fill="#E8F2F0" stroke="#246359" stroke-width="1.4" />
+                <circle cx="155" cy="240" r="8" fill="#E8F2F0" stroke="#246359" stroke-width="1.4" />
+                <circle cx="205" cy="252" r="5" fill="#9B2B2B" />
+                <text x="230" y="256" font-size="9.5">Bypasses cilia → deposits in alveoli (1–10 bacilli)</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SLIDE 05 — NORMAL RESPIRATORY PHYSIOLOGY & APICAL PREDILECTION
+         ======================================================================= -->
+    <section id="slide-5" class="slide" data-title="Normal Physiology">
+      <div class="slide-inner">
+        <div class="eyebrow fly-eyebrow">05 — NORMAL PHYSIOLOGY · WEST'S ZONES &amp; FICK'S LAW</div>
+        <h2 class="h2-editorial fly-title">Why TB Targets the Lung Apex</h2>
+        <p class="subtitle-editorial fly-subtitle" style="margin-bottom:16px;">
+          Gravity creates regional ventilation–perfusion ($V/Q$) gradients across upright lungs, making Zone 1 (the apex) an oxygen-rich sanctuary for obligate aerobic <em>M. tuberculosis</em>.
+        </p>
+
+        <div class="grid-2" style="gap:20px; align-items:stretch;">
+          <!-- West's Lung Zones SVG -->
+          <div class="ed-card" style="display:flex; flex-direction:column; justify-content:center;">
+            <svg viewBox="0 0 460 270" style="width:100%; height:auto; display:block;" aria-label="West's Lung Zones">
+              <path d="M135 18 C95 24, 58 76, 48 168 C44 218, 66 246, 130 248 C186 248, 222 220, 218 168 C212 88, 174 24, 135 18 Z" fill="#EFECE3" stroke="#181614" stroke-width="1.8" />
+              <line x1="34" y1="92" x2="232" y2="92" stroke="#857C70" stroke-dasharray="4 3" />
+              <line x1="34" y1="172" x2="232" y2="172" stroke="#857C70" stroke-dasharray="4 3" />
+              <circle cx="135" cy="56" r="18" fill="#F5E9E9" stroke="#9B2B2B" stroke-width="2" />
+              <text x="135" y="60" text-anchor="middle" font-family="JetBrains Mono" font-size="9" font-weight="600" fill="#9B2B2B">APEX</text>
+              <g font-family="JetBrains Mono" font-size="10.5" fill="#181614">
+                <text x="248" y="48" font-weight="600" fill="#9B2B2B">ZONE 1 (APEX)</text>
+                <text x="248" y="64" font-size="9.5" fill="#554F47">V/Q ≈ 3.3 · PAO₂ ≈ 132 mmHg</text>
+                <text x="248" y="78" font-size="9.5" fill="#9B2B2B">Low perfusion &amp; sluggish lymphatics</text>
+
+                <text x="248" y="128" font-weight="600" fill="#B4691E">ZONE 2 (MID LUNG)</text>
+                <text x="248" y="144" font-size="9.5" fill="#554F47">V/Q ≈ 0.8–1.0 · PAO₂ ≈ 104 mmHg</text>
+
+                <text x="248" y="206" font-weight="600" fill="#246359">ZONE 3 (BASE)</text>
+                <text x="248" y="222" font-size="9.5" fill="#554F47">V/Q ≈ 0.63 · PAO₂ ≈ 89 mmHg</text>
+                <text x="248" y="236" font-size="9.5" fill="#246359">Highest blood flow &amp; immune clearance</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Fick's Law & Surfactant Cards -->
+          <div style="display:flex; flex-direction:column; gap:12px; justify-content:center;">
+            <div class="ed-card accent-teal">
+              <span class="mono-tag teal">FICK'S LAW OF DIFFUSION</span>
+              <div style="font-family:var(--f-mono); font-size:15px; font-weight:600; color:var(--teal); margin:4px 0 8px;">V<sub>gas</sub> = (A · D · ΔP) / T</div>
+              <p class="body-sm fly-body">Healthy <strong>0.5 µm</strong> alveolar–capillary membrane (~70 m² area) enables rapid passive diffusion of O₂ (104 → 40 mmHg) and CO₂ (45 → 40 mmHg).</p>
+            </div>
+            <div class="ed-card accent-left-teal">
+              <span class="mono-tag teal">SURFACTANT &amp; COMPLIANCE (C<sub>L</sub>)</span>
+              <p class="body-sm fly-body">Type II pneumocyte <strong>DPPC surfactant</strong> lowers surface tension (<em>P = 2T/r</em>), preventing alveolar collapse and maintaining normal compliance (<strong>200 mL/cmH₂O</strong>).</p>
+            </div>
+            <div class="ed-card accent-left">
+              <span class="mono-tag">INNATE ALVEOLAR MACROPHAGES</span>
+              <p class="body-sm fly-body">First-line immune sentinels patrolling sterile alveoli—yet <em>M. tuberculosis</em> arrests phagosome–lysosome fusion to survive inside them.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SLIDE 06 — LIVE 3D MICROSCOPIC ALVEOLAR ACINUS & GRANULOMA LAB
+         ======================================================================= -->
+    <section id="slide-6" class="slide" data-title="3D Alveolus Lab">
+      <div class="slide-inner" style="max-width:1340px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:10px; margin-bottom:12px;">
+          <div>
+            <div class="eyebrow fly-eyebrow" style="margin-bottom:4px;">06 — LIVE 3D MICROSCOPIC PATHOGENESIS LAB</div>
+            <h2 class="h2-editorial fly-title" style="margin-bottom:0;">Alveolar Acinus &amp; Caseating Granuloma</h2>
+          </div>
+          <div class="seg-bar" id="alv-stage-bar">
+            <button class="seg-btn active-teal" data-astage="1" onclick="window.alveolusEngine.setStage(1)">1. Healthy Exchange</button>
+            <button class="seg-btn" data-astage="2" onclick="window.alveolusEngine.setStage(2)">2. Macrophage</button>
+            <button class="seg-btn" data-astage="3" onclick="window.alveolusEngine.setStage(3)">3. Granuloma</button>
+            <button class="seg-btn" data-astage="4" onclick="window.alveolusEngine.setStage(4)">4. Cavitation</button>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 330px 1fr; gap:18px; flex:1; min-height:0;">
+          <!-- Left Fick's Law Real-Time Panel -->
+          <div style="display:flex; flex-direction:column; gap:10px; overflow-y:auto;">
+            <div class="ed-card accent-top">
+              <span id="alv-tag" class="mono-tag teal">STAGE 01 · HEALTHY EXCHANGE</span>
+              <div id="alv-title" class="card-h3">0.5 µm Blood–Gas Barrier</div>
+              <p id="alv-desc" class="body-sm">Biconcave RBCs flow through the pulmonary capillary plexus, shifting from deoxygenated venous indigo to bright oxygenated crimson in 0.25 seconds.</p>
+            </div>
+
+            <div class="ed-card" style="display:flex; flex-direction:column; gap:8px;">
+              <span class="mono-tag teal">FICK'S LAW REAL-TIME TELEMETRY</span>
+              <div style="font-family:var(--f-mono); font-size:11.5px; color:var(--ink-sec);">V<sub>gas</sub> = (A · D · ΔP) / T</div>
+              <div class="grid-3" style="gap:6px;">
+                <div style="background:var(--linen); padding:8px; border-radius:6px; text-align:center;">
+                  <div style="font-family:var(--f-mono); font-size:9px; color:var(--ink-muted);">AREA (A)</div>
+                  <div id="fick-a" style="font-family:var(--f-mono); font-size:14px; font-weight:600; color:var(--teal);">100%</div>
+                </div>
+                <div style="background:var(--linen); padding:8px; border-radius:6px; text-align:center;">
+                  <div style="font-family:var(--f-mono); font-size:9px; color:var(--ink-muted);">THICK (T)</div>
+                  <div id="fick-t" style="font-family:var(--f-mono); font-size:14px; font-weight:600; color:var(--teal);">0.5 µm</div>
+                </div>
+                <div style="background:var(--linen); padding:8px; border-radius:6px; text-align:center;">
+                  <div style="font-family:var(--f-mono); font-size:9px; color:var(--ink-muted);">DL<sub>CO</sub></div>
+                  <div id="fick-dlco" style="font-family:var(--f-mono); font-size:14px; font-weight:600; color:var(--teal);">100%</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ed-card">
+              <span class="mono-tag">3D LEGEND</span>
+              <div class="body-sm" style="display:grid; grid-template-columns:1fr 1fr; gap:4px; margin-top:4px; font-size:11.5px;">
+                <span>🔵 Venous RBCs</span><span>🔴 Arterial RBCs</span>
+                <span>🩵 O₂ Diffusion</span><span>🟡 CO₂ / Caseum</span>
+                <span>🦠 <em>M. tb</em> Bacilli</span><span>🟣 T-Lymphocytes</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 3D Alveolus Studio -->
+          <div class="studio-3d">
+            <div id="alveolus-3d-mount" class="studio-mount"></div>
+            <div class="studio-hud-top">
+              <span class="studio-pill">3D MICROSCOPIC ALVEOLAR ACINUS · 360° ROTATABLE</span>
+              <button class="studio-pill studio-btn" onclick="window.alveolusEngine.resetView()">↺ Reset View</button>
+            </div>
+            <div class="studio-dock">
+              <div class="dock-slider">
+                <label>SPLIT ALVEOLUS CROSS-SECTION</label>
+                <input id="sl-alv-split" type="range" min="0" max="100" value="65" class="ed-range" oninput="window.alveolusEngine.setSplit(this.value)" />
+                <span id="val-alv-split">65%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SLIDE 07 — LATENT TB (LTBI) VS ACTIVE PULMONARY TB
+         ======================================================================= -->
+    <section id="slide-7" class="slide" data-title="Latent vs Active">
+      <div class="slide-inner">
+        <div class="eyebrow fly-eyebrow">07 — CLINICAL SPECTRUM &amp; IMMUNOLOGICAL BALANCE</div>
+        <h2 class="h2-editorial fly-title">Latent TB Infection vs. Active Pulmonary TB</h2>
+
+        <div class="grid-2" style="margin:14px 0 18px;">
+          <div class="ed-card accent-teal">
+            <span class="mono-tag teal">CONTAINED BY Th1 IMMUNITY (IFN-γ · TNF-α)</span>
+            <div class="card-h3">Latent TB Infection (LTBI)</div>
+            <p class="body-sm fly-body">Dormant bacilli walled off inside calcified granulomas. <strong>Asymptomatic &amp; non-contagious.</strong> Lifetime reactivation risk is <strong>5–10%</strong> in healthy hosts, rising to <strong>10% per year</strong> in HIV co-infection.</p>
+          </div>
+          <div class="ed-card accent-top">
+            <span class="mono-tag">GRANULOMA BREAKDOWN &amp; MULTIPLICATION</span>
+            <div class="card-h3">Active Pulmonary TB</div>
+            <p class="body-sm fly-body">Rapidly replicating bacilli cause caseous liquefaction and cavitation. <strong>Symptomatic &amp; airborne contagious</strong>; requires immediate 6-month RIPE (DOTS) therapy.</p>
+          </div>
+        </div>
+
+        <div class="ed-card" style="padding:0; overflow:hidden;">
+          <table class="ed-table">
+            <thead>
+              <tr><th>Clinical Parameter</th><th style="color:var(--teal);">Latent TB (LTBI)</th><th style="color:var(--crimson);">Active Pulmonary TB</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Symptoms</strong></td><td>None (Asymptomatic)</td><td>Cough ≥2–3 wks, evening fever, night sweats, weight loss</td></tr>
+              <tr><td><strong>Contagiousness</strong></td><td>Non-infectious</td><td style="color:var(--crimson); font-weight:600;">Airborne contagious</td></tr>
+              <tr><td><strong>Chest X-Ray</strong></td><td>Normal / healed calcified Ghon scar</td><td>Apical infiltrate, cavity, or hilar lymphadenopathy</td></tr>
+              <tr><td><strong>TST / IGRA</strong></td><td>Positive (+)</td><td>Positive (+)</td></tr>
+              <tr><td><strong>Sputum AFB / GeneXpert</strong></td><td>Negative (−)</td><td style="color:var(--crimson); font-weight:600;">Positive (+)</td></tr>
+              <tr><td><strong>Management</strong></td><td>Preventive Therapy (3HP, 4R, or 6H)</td><td>Curative 6-Month RIPE (2HRZE / 4HR)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SLIDE 08 — PULMONARY MECHANICS & INTERACTIVE SPIROMETRY
+         ======================================================================= -->
+    <section id="slide-8" class="slide" data-title="Spirometry">
+      <div class="slide-inner">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:10px; margin-bottom:14px;">
+          <div>
+            <div class="eyebrow fly-eyebrow" style="margin-bottom:4px;">08 — PULMONARY FUNCTION TELEMETRY</div>
+            <h2 class="h2-editorial fly-title" style="margin-bottom:0;">Pulmonary Mechanics &amp; Spirometry</h2>
+          </div>
+          <div class="seg-bar">
+            <button id="sp-normal" class="seg-btn active-teal" onclick="window.setSpirometry('normal')">Normal Physiology</button>
+            <button id="sp-cavitary" class="seg-btn" onclick="window.setSpirometry('cavitary')">Active Cavitary TB</button>
+            <button id="sp-fibrosis" class="seg-btn" onclick="window.setSpirometry('fibrosis')">Post-TB Fibrosis</button>
+          </div>
+        </div>
+
+        <div class="grid-2" style="gap:18px; margin-bottom:14px;">
+          <div class="ed-card">
+            <span class="mono-tag teal">FLOW–VOLUME LOOP (L/s vs L)</span>
+            <canvas id="canvas-fv" width="520" height="230" style="width:100%; height:220px; display:block; margin-top:6px;"></canvas>
+          </div>
+          <div class="ed-card">
+            <span class="mono-tag">VOLUME–TIME CURVE (FEV₁ / FVC)</span>
+            <canvas id="canvas-vt" width="520" height="230" style="width:100%; height:220px; display:block; margin-top:6px;"></canvas>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(5, 1fr); gap:10px;">
+          <div class="ed-card" style="padding:10px 12px;"><span class="mono-tag teal" style="font-size:9px;">FVC</span><div id="m-fvc" style="font-family:var(--f-mono); font-size:16px; font-weight:600;">4.8 L</div></div>
+          <div class="ed-card" style="padding:10px 12px;"><span class="mono-tag teal" style="font-size:9px;">FEV₁</span><div id="m-fev1" style="font-family:var(--f-mono); font-size:16px; font-weight:600;">3.9 L</div></div>
+          <div class="ed-card" style="padding:10px 12px;"><span class="mono-tag teal" style="font-size:9px;">FEV₁ / FVC</span><div id="m-ratio" style="font-family:var(--f-mono); font-size:16px; font-weight:600;">81%</div></div>
+          <div class="ed-card" style="padding:10px 12px;"><span class="mono-tag teal" style="font-size:9px;">TLC</span><div id="m-tlc" style="font-family:var(--f-mono); font-size:16px; font-weight:600;">6.0 L</div></div>
+          <div class="ed-card" style="padding:10px 12px;"><span class="mono-tag teal" style="font-size:9px;">DL<sub>CO</sub></span><div id="m-dlco" style="font-family:var(--f-mono); font-size:16px; font-weight:600;">100%</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SLIDE 09 — CLINICAL MANIFESTATIONS & EXTRAPULMONARY TB BODY MAP
+         ======================================================================= -->
+    <section id="slide-9" class="slide" data-title="Manifestations">
+      <div class="slide-inner">
+        <div class="eyebrow fly-eyebrow">09 — CLINICAL SEMIOLOGY &amp; EXTRAPULMONARY SITES</div>
+        <h2 class="h2-editorial fly-title">Clinical Manifestations &amp; Body Map</h2>
+
+        <div class="grid-2" style="gap:24px; align-items:center; margin-top:10px;">
+          <!-- Interactive Anatomical Silhouette Map -->
+          <div class="ed-card" style="display:flex; justify-content:center; padding:18px; background:var(--linen);">
+            <svg viewBox="0 0 260 320" style="width:100%; max-width:255px; height:auto;" aria-label="Extrapulmonary TB Body Map">
+              <!-- Minimal Editorial Human Silhouette -->
+              <circle cx="130" cy="44" r="24" fill="#FCFBF8" stroke="#554F47" stroke-width="1.6" />
+              <path d="M90 82 C72 88, 66 116, 68 186 L86 186 L86 296 L116 296 L116 202 L144 202 L144 296 L174 296 L174 186 L192 186 C194 116, 188 88, 170 82 Z" fill="#FCFBF8" stroke="#554F47" stroke-width="1.6" />
+              <!-- Clickable Hotspots -->
+              <g style="cursor:pointer;" onclick="window.selectBodySite('meningitis')"><circle cx="130" cy="36" r="9" fill="#9B2B2B" /><text x="130" y="39.5" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="9">1</text></g>
+              <g style="cursor:pointer;" onclick="window.selectBodySite('scrofula')"><circle cx="144" cy="74" r="9" fill="#B4691E" /><text x="144" y="77.5" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="9">2</text></g>
+              <g style="cursor:pointer;" onclick="window.selectBodySite('pulmonary')"><circle cx="112" cy="116" r="10" fill="#246359" /><text x="112" y="119.5" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="9">3</text></g>
+              <g style="cursor:pointer;" onclick="window.selectBodySite('pleural')"><circle cx="152" cy="134" r="9" fill="#246359" /><text x="152" y="137.5" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="9">4</text></g>
+              <g style="cursor:pointer;" onclick="window.selectBodySite('pott')"><circle cx="130" cy="162" r="9" fill="#9B2B2B" /><text x="130" y="165.5" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="9">5</text></g>
+              <g style="cursor:pointer;" onclick="window.selectBodySite('miliary')"><circle cx="130" cy="192" r="9" fill="#B4691E" /><text x="130" y="195.5" text-anchor="middle" fill="#fff" font-family="JetBrains Mono" font-size="9">6</text></g>
+            </svg>
+          </div>
+
+          <!-- Right Site Selector & Detail Panel -->
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="seg-bar" id="body-site-bar">
+              <button class="seg-btn active-teal" data-site="pulmonary" onclick="window.selectBodySite('pulmonary')">3. Pulmonary</button>
+              <button class="seg-btn" data-site="pleural" onclick="window.selectBodySite('pleural')">4. Pleural</button>
+              <button class="seg-btn" data-site="scrofula" onclick="window.selectBodySite('scrofula')">2. Scrofula</button>
+              <button class="seg-btn" data-site="pott" onclick="window.selectBodySite('pott')">5. Pott's Spine</button>
+              <button class="seg-btn" data-site="meningitis" onclick="window.selectBodySite('meningitis')">1. Meningitis</button>
+              <button class="seg-btn" data-site="miliary" onclick="window.selectBodySite('miliary')">6. Miliary</button>
+            </div>
+
+            <div class="ed-card accent-top">
+              <span id="site-tag" class="mono-tag teal">PRIMARY SITE · 80–85% OF CASES</span>
+              <div id="site-title" class="card-h3">Pulmonary Tuberculosis</div>
+              <p id="site-desc" class="body-sm">Productive cough ≥2–3 weeks, hemoptysis (Rasmussen aneurysm erosion), pleuritic chest pain, and post-tussive apical crackles.</p>
+            </div>
+
+            <div class="ed-card accent-left">
+              <span class="mono-tag">SYSTEMIC B-SYMPTOMS (IL-1 · IL-6 · TNF-α)</span>
+              <p class="body-sm fly-body"><strong>Evening low-grade fever</strong>, drenching <strong>night sweats</strong>, anorexia, and progressive weight loss ("Consumption") driven by macrophage pyrogenic cytokines.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SLIDE 10 — DIAGNOSTIC WORKUP (CXR VIEWER + MANTOUX SLIDER + LABS)
+         ======================================================================= -->
+    <section id="slide-10" class="slide" data-title="Diagnostics">
+      <div class="slide-inner">
+        <div class="eyebrow fly-eyebrow">10 — CLINICAL &amp; LABORATORY DIAGNOSTICS</div>
+        <h2 class="h2-editorial fly-title">Diagnostic Workup Suite</h2>
+
+        <div class="grid-3" style="gap:16px; margin-top:12px; align-items:stretch;">
+          <!-- Panel A: Dark PA Chest X-Ray Viewer -->
+          <div class="ed-card" style="background:#1A1D20; border-color:#2D3136; color:#E5E7EB; display:flex; flex-direction:column; gap:10px;">
+            <span class="mono-tag" style="color:#E07A7A;">A · PA CHEST X-RAY VIEWER</span>
+            <div style="display:flex; flex-wrap:wrap; gap:4px;">
+              <button id="cxr-b-cav" class="seg-btn active-crimson" onclick="window.setCXR('cav')">Cavity</button>
+              <button id="cxr-b-ghon" class="seg-btn" style="color:#CBD5E1;" onclick="window.setCXR('ghon')">Ghon</button>
+              <button id="cxr-b-hil" class="seg-btn" style="color:#CBD5E1;" onclick="window.setCXR('hil')">Hilar</button>
+              <button id="cxr-b-mil" class="seg-btn" style="color:#CBD5E1;" onclick="window.setCXR('mil')">Miliary</button>
+            </div>
+            <svg viewBox="0 0 240 190" style="width:100%; height:165px; display:block;">
+              <rect x="114" y="10" width="12" height="170" rx="4" fill="#32373C" />
+              <path d="M108 26 C68 24, 34 62, 30 118 C28 156, 50 174, 106 170 Z" fill="#24282D" stroke="#6B7280" stroke-width="1.5" />
+              <path d="M132 26 C172 24, 206 62, 210 118 C212 156, 190 174, 134 170 Z" fill="#24282D" stroke="#6B7280" stroke-width="1.5" />
+              <g id="cxr-cav"><circle cx="76" cy="54" r="15" fill="#141618" stroke="#F3F4F6" stroke-width="2.5" /></g>
+              <g id="cxr-ghon" style="display:none;"><circle cx="176" cy="108" r="6" fill="#F59E0B" /><ellipse cx="144" cy="102" rx="9" ry="13" fill="#F59E0B" fill-opacity="0.45" /></g>
+              <g id="cxr-hil" style="display:none;"><ellipse cx="98" cy="96" rx="10" ry="16" fill="#9CA3AF" opacity="0.7" /><ellipse cx="142" cy="96" rx="10" ry="16" fill="#9CA3AF" opacity="0.7" /></g>
+              <g id="cxr-mil" style="display:none;" fill="#E5E7EB"><circle cx="64" cy="64" r="1.8"/><circle cx="84" cy="78" r="1.8"/><circle cx="56" cy="102" r="1.8"/><circle cx="88" cy="122" r="1.8"/><circle cx="164" cy="66" r="1.8"/><circle cx="184" cy="88" r="1.8"/><circle cx="158" cy="116" r="1.8"/><circle cx="188" cy="134" r="1.8"/></g>
+            </svg>
+            <div id="cxr-caption" style="font-size:11.5px; color:#CBD5E1; line-height:1.45;">Thick-walled apical cavity in right upper lobe — hallmark of active reactivation TB.</div>
+          </div>
+
+          <!-- Panel B: Interactive Mantoux (TST) Induration Slider -->
+          <div class="ed-card accent-top" style="display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+            <div>
+              <span class="mono-tag">B · MANTOUX (TST) SIMULATOR</span>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin:8px 0;">
+                <span class="body-sm">Induration (0–25 mm)</span>
+                <strong id="tst-val" style="font-family:var(--f-mono); color:var(--crimson);">12 mm</strong>
+              </div>
+              <input id="tst-range" type="range" min="0" max="25" value="12" class="ed-range" style="background:var(--border); width:100%;" oninput="window.updateTST()" />
+            </div>
+            <div style="display:flex; flex-direction:column; gap:7px;">
+              <div id="tst-r5" style="padding:8px 10px; border-radius:6px; border:1px solid var(--border); font-size:11.5px;"><strong>≥5 mm (HIV / Contact):</strong> <span id="tst-l5" class="font-mono">POSITIVE</span></div>
+              <div id="tst-r10" style="padding:8px 10px; border-radius:6px; border:1px solid var(--border); font-size:11.5px;"><strong>≥10 mm (HCW / Endemic):</strong> <span id="tst-l10" class="font-mono">POSITIVE</span></div>
+              <div id="tst-r15" style="padding:8px 10px; border-radius:6px; border:1px solid var(--border); font-size:11.5px;"><strong>≥15 mm (Healthy Low-Risk):</strong> <span id="tst-l15" class="font-mono">NEGATIVE</span></div>
+            </div>
+          </div>
+
+          <!-- Panel C: Microbiology & Molecular Dx -->
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div class="ed-card accent-left">
+              <span class="mono-tag">C1 · ZIEHL–NEELSEN AFB SMEAR</span>
+              <p class="body-sm">Rapid sputum microscopy revealing crimson acid-fast rods against a blue background.</p>
+            </div>
+            <div class="ed-card accent-left-teal">
+              <span class="mono-tag teal">C2 · GENEXPERT MTB/RIF ULTRA</span>
+              <p class="body-sm">Automated PCR (&lt;2 hrs) detecting MTB DNA &amp; <strong><em>rpoB</em> Rifampicin resistance</strong> simultaneously.</p>
+            </div>
+            <div class="ed-card accent-left-teal">
+              <span class="mono-tag teal">C3 · MGIT / LJ CULTURE &amp; IGRA</span>
+              <p class="body-sm">Culture is the gold standard for full DST; IGRA blood assay is unaffected by prior BCG vaccination.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SLIDE 11 — STANDARD THERAPY (RIPE / DOTS) & DRUG RESISTANCE
+         ======================================================================= -->
+    <section id="slide-11" class="slide" data-title="Treatment">
+      <div class="slide-inner">
+        <div class="eyebrow fly-eyebrow">11 — PHARMACOTHERAPY · 2HRZE / 4HR &amp; DOTS</div>
+        <h2 class="h2-editorial fly-title">Standard Therapy (RIPE) &amp; Drug Resistance</h2>
+
+        <div class="grid-2" style="gap:10px; margin:12px 0 14px;">
+          <div class="ed-card" style="background:var(--crimson-soft); border-color:rgba(155,43,43,0.28); padding:10px 14px; display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:13px; color:var(--crimson);">INTENSIVE PHASE · 2 MONTHS</strong>
+            <span class="font-mono" style="font-size:12px; font-weight:600; color:var(--crimson);">H · R · Z · E</span>
+          </div>
+          <div class="ed-card" style="background:var(--teal-soft); border-color:rgba(36,99,89,0.28); padding:10px 14px; display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:13px; color:var(--teal);">CONTINUATION PHASE · 4 MONTHS</strong>
+            <span class="font-mono" style="font-size:12px; font-weight:600; color:var(--teal);">H · R</span>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-bottom:14px;">
+          <button id="d-H" class="ed-card accent-top" style="text-align:left; cursor:pointer; background:var(--crimson-soft);" onclick="window.selectRipe('H')">
+            <span class="mono-tag">H · 6 MO</span><div class="card-h3" style="margin:0;">Isoniazid</div>
+          </button>
+          <button id="d-R" class="ed-card" style="text-align:left; cursor:pointer;" onclick="window.selectRipe('R')">
+            <span class="mono-tag">R · 6 MO</span><div class="card-h3" style="margin:0;">Rifampicin</div>
+          </button>
+          <button id="d-Z" class="ed-card" style="text-align:left; cursor:pointer;" onclick="window.selectRipe('Z')">
+            <span class="mono-tag">Z · 2 MO</span><div class="card-h3" style="margin:0;">Pyrazinamide</div>
+          </button>
+          <button id="d-E" class="ed-card" style="text-align:left; cursor:pointer;" onclick="window.selectRipe('E')">
+            <span class="mono-tag">E · 2 MO</span><div class="card-h3" style="margin:0;">Ethambutol</div>
+          </button>
+        </div>
+
+        <div class="grid-2" style="gap:16px;">
+          <div class="ed-card accent-left-teal">
+            <div id="ripe-name" class="card-h3">Isoniazid (INH / H)</div>
+            <p id="ripe-moa" class="body-sm"><strong>Mechanism:</strong> Inhibits mycolic acid synthesis (InhA) in the mycobacterial cell wall.</p>
+            <p id="ripe-ae" class="body-sm" style="margin-top:6px; color:var(--crimson);"><strong>Adverse Effect &amp; Pearl:</strong> Peripheral neuropathy — always co-prescribe <strong>Vitamin B6 (Pyridoxine)</strong>; monitor LFTs.</p>
+          </div>
+          <div class="ed-card accent-left">
+            <span class="mono-tag">DOTS &amp; DRUG-RESISTANT TB</span>
+            <p class="body-sm"><strong>DOTS</strong> ensures full adherence so persister bacilli cannot acquire resistance. <strong>MDR-TB</strong> (resistant to H + R) and <strong>XDR-TB</strong> require DST-guided all-oral regimens such as WHO's 6-month <strong>BPaLM</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SLIDE 12 — PREVENTION, KEY TAKEAWAYS & REFERENCES (OBSIDIAN FINALE)
+         ======================================================================= -->
+    <section id="slide-12" class="slide dark-slide" data-title="Conclusion">
+      <div class="slide-inner">
+        <div class="eyebrow fly-eyebrow">12 — PREVENTION, KEY POINTS &amp; AUTHORITATIVE SOURCES</div>
+        <h2 class="h2-editorial fly-title" style="margin-bottom:16px;">Understanding TB Is the First Step to Ending It.</h2>
+
+        <div class="grid-2" style="gap:20px; align-items:start;">
+          <!-- 5 Key Clinical Points -->
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <div class="ed-card" style="padding:11px 14px;"><span class="mono-tag" style="color:#D46A6A;">KEY POINT 01</span><div class="body-sm">Airborne obligate aerobe <em>M. tuberculosis</em> is armored by a waxy mycolic acid coat.</div></div>
+            <div class="ed-card" style="padding:11px 14px;"><span class="mono-tag" style="color:#D46A6A;">KEY POINT 02</span><div class="body-sm">Th1 cell-mediated immunity and caseating granulomas determine latency vs. cavitation.</div></div>
+            <div class="ed-card" style="padding:11px 14px;"><span class="mono-tag" style="color:#D46A6A;">KEY POINT 03</span><div class="body-sm">Pulmonary TB lowers compliance (C<sub>L</sub>), impairs DL<sub>CO</sub>, and widens V/Q mismatch.</div></div>
+            <div class="ed-card" style="padding:11px 14px;"><span class="mono-tag" style="color:#D46A6A;">KEY POINT 04</span><div class="body-sm">Early CXR, AFB microscopy, and GeneXpert MTB/RIF (&lt;2 hrs) enable rapid targeted therapy.</div></div>
+            <div class="ed-card" style="padding:11px 14px;"><span class="mono-tag" style="color:#D46A6A;">KEY POINT 05</span><div class="body-sm">BCG vaccine, ≥12 ACH ventilation, N95 masks, and completed DOTS cure &amp; prevent TB.</div></div>
+          </div>
+
+          <!-- Prevention Hierarchy + References + Signature -->
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="ed-card" style="border-left:3px solid #246359;">
+              <span class="mono-tag teal" style="color:#6EE7B7;">3-TIER INFECTION CONTROL &amp; BCG</span>
+              <p class="body-sm">1. <strong>Administrative</strong> (triage &amp; cough etiquette) · 2. <strong>Environmental</strong> (≥12 ACH negative-pressure &amp; UVGI) · 3. <strong>Respiratory</strong> (fit-tested N95/FFP2) + neonatal <strong>BCG</strong>.</p>
+            </div>
+            <div class="ed-card">
+              <span class="mono-tag" style="color:#D46A6A;">AUTHORITATIVE REFERENCES</span>
+              <div class="body-sm" style="font-size:12px; display:flex; flex-direction:column; gap:4px; margin-top:4px;">
+                <div>• <strong>WHO</strong> Global Tuberculosis Programme &amp; Consolidated Guidelines</div>
+                <div>• <strong>CDC</strong> &amp; <strong>ATS / IDSA</strong> Clinical Practice Guidelines for TB</div>
+                <div>• <strong>Guyton &amp; Hall</strong> Textbook of Medical Physiology; <strong>Robbins &amp; Cotran</strong></div>
+                <div>• <strong>NIH HuBMAP</strong> Human Reference Atlas 3D Models (CC BY 4.0)</div>
+              </div>
+            </div>
+            <div style="padding-top:8px; font-family:var(--f-mono); font-size:11px; color:var(--dark-muted); line-height:1.6;">
+              <div style="color:var(--dark-ink);">Vedant Sharma · Group 22 · Normal Physiology · AZMU</div>
+              <div>Dedicated to Ykyval Taalaibekovna Taalaibekova (Таалайбекова Ыкывал Таалайбековна)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       BOTTOM FLOATING PRESENTER CAPSULE
+       ========================================================================= -->
+  <nav class="presenter-capsule" aria-label="Slide Navigation">
+    <button class="cap-btn" onclick="window.prevSlide()" title="Previous Slide (←)">← Prev</button>
+    <button id="cap-center-btn" class="cap-center" onclick="window.toggleSlideGrid()" title="Open 12-Slide Index (G)">≡ 01 / 12 · Cover</button>
+    <button class="cap-btn" onclick="window.nextSlide()" title="Next Slide (→ or Space)">Next →</button>
+    <button class="cap-btn" onclick="window.toggleFullscreen()" title="Fullscreen (F)">⛶</button>
+  </nav>
+
+  <!-- =========================================================================
+       12-SLIDE INDEX GRID MODAL (G)
+       ========================================================================= -->
+  <div id="grid-modal-backdrop" class="grid-modal-backdrop" onclick="if(event.target===this) window.toggleSlideGrid()">
+    <div class="grid-modal">
+      <div style="padding:14px 18px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-family:var(--f-mono); font-size:12px; font-weight:600; letter-spacing:0.08em;">SLIDE INDEX · 12 SLIDES</span>
+        <button class="seg-btn active" onclick="window.toggleSlideGrid()">Close (Esc)</button>
+      </div>
+      <div id="grid-modal-body" class="grid-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       SELF-OPTIMIZING MEDIAPIPE HAND GESTURE CONTROL HUD
+       ========================================================================= -->
+  <aside id="gesture-hud" class="gesture-hud" aria-label="Hand Gesture Control HUD">
+    <div style="padding:8px 12px; border-bottom:1px solid rgba(244,240,232,0.12); display:flex; justify-content:space-between; align-items:center;">
+      <span style="font-family:var(--f-mono); font-size:10.5px; font-weight:600; color:#6EE7B7;">✋ HAND CONTROL</span>
+      <span id="gesture-telemetry" style="font-family:var(--f-mono); font-size:9.5px; color:#A69E92;">Init…</span>
+    </div>
+
+    <div class="gesture-cam-wrap">
+      <video id="gesture-video" autoplay playsinline muted></video>
+      <canvas id="gesture-canvas" width="320" height="240"></canvas>
+      <!-- Dwell Progress Ring -->
+      <svg class="gesture-dwell-ring" viewBox="0 0 36 36">
+        <circle cx="18" cy="18" r="15" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="3" />
+        <circle id="dwell-arc" cx="18" cy="18" r="15" fill="none" stroke="#6EE7B7" stroke-width="3" stroke-dasharray="94.2" stroke-dashoffset="94.2" transform="rotate(-90 18 18)" />
+      </svg>
+    </div>
+
+    <div style="padding:9px 12px; display:flex; flex-direction:column; gap:7px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span id="gesture-active-badge" style="font-family:var(--f-mono); font-size:10.5px; color:#F4F0E8;">Waiting for hand…</span>
+        <button onclick="document.getElementById('gesture-guide-box').style.display = document.getElementById('gesture-guide-box').style.display === 'none' ? 'block' : 'none'" style="background:none; border:none; color:#93C5FD; font-family:var(--f-mono); font-size:10px; cursor:pointer;">Guide ▾</button>
+      </div>
+
+      <!-- Expandable Easy Gesture Guide -->
+      <div id="gesture-guide-box" style="display:none; font-size:10.5px; color:#CFC8BC; line-height:1.5; border-top:1px solid rgba(255,255,255,0.1); padding-top:6px;">
+        <div>👉 <strong>Point Right / Swipe L:</strong> Next Slide</div>
+        <div>👈 <strong>Point Left / Swipe R:</strong> Prev Slide</div>
+        <div>🤏 <strong>Pinch &amp; Move:</strong> Rotate 3D Organ</div>
+        <div>✌️ <strong>Peace Up/Down:</strong> Zoom 3D Organ</div>
+        <div>✊ <strong>Fist Left/Right:</strong> Split / Cutaway</div>
+        <div>👍 <strong>Thumbs Up:</strong> Cycle TB Stage / Tab</div>
+        <div>🖐️ <strong>Open Palm Hold:</strong> Reset 3D Camera</div>
+      </div>
+
+      <!-- Simulated Gesture Quick-Test Row (Works Without Webcam) -->
+      <div style="border-top:1px solid rgba(255,255,255,0.1); padding-top:6px;">
+        <div style="font-family:var(--f-mono); font-size:9px; color:#A69E92; margin-bottom:4px;">TRY SIMULATED GESTURE (NO WEBCAM)</div>
+        <div style="display:flex; gap:4px; flex-wrap:wrap;">
+          <button class="cap-btn" style="padding:3px 7px; font-size:9.5px;" onclick="window.simulateGesture('prev')">👈 Prev</button>
+          <button class="cap-btn" style="padding:3px 7px; font-size:9.5px;" onclick="window.simulateGesture('next')">👉 Next</button>
+          <button class="cap-btn" style="padding:3px 7px; font-size:9.5px;" onclick="window.simulateGesture('rotate')">🤏 Spin 3D</button>
+          <button class="cap-btn" style="padding:3px 7px; font-size:9.5px;" onclick="window.simulateGesture('stage')">👍 Stage</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =========================================================================
+       MAIN ESM MODULE: KINETIC WORDS, REAL NIH 3D GLB ENGINE, ALVEOLUS & MEDIAPIPE
+       ========================================================================= -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+    /* =========================================================================
+       1. KINETIC "WORDS COMING FROM ALL SIDES" ASSEMBLY ENGINE
+       ========================================================================= */
+    const FLY_VECTORS = [
+      'translate3d(0, -90px, 40px) rotate(-4deg) scale(0.86)',
+      'translate3d(0, 95px, 40px) rotate(4deg) scale(0.86)',
+      'translate3d(-130px, -15px, 30px) rotate(-5deg) scale(0.86)',
+      'translate3d(130px, 15px, 30px) rotate(5deg) scale(0.86)',
+      'translate3d(-110px, -75px, 30px) rotate(-5deg) scale(0.86)',
+      'translate3d(110px, -75px, 30px) rotate(5deg) scale(0.86)',
+      'translate3d(-110px, 75px, 30px) rotate(-4deg) scale(0.86)',
+      'translate3d(110px, 75px, 30px) rotate(4deg) scale(0.86)'
+    ];
+
+    function wrapTextNodes(el) {
+      const children = Array.from(el.childNodes);
+      children.forEach((node) => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          const text = node.textContent;
+          if (!text.trim()) return;
+          const frag = document.createDocumentFragment();
+          const parts = text.split(/(\s+)/);
+          parts.forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+              frag.appendChild(document.createTextNode(part));
+            } else {
+              const span = document.createElement('span');
+              span.className = 'fly-word';
+              span.textContent = part;
+              frag.appendChild(span);
+            }
+          });
+          node.parentNode.replaceChild(frag, node);
+        } else if (node.nodeType === Node.ELEMENT_NODE) {
+          wrapTextNodes(node);
+        }
+      });
+    }
+
+    function initKineticWords() {
+      document.querySelectorAll('.fly-title, .fly-subtitle, .fly-eyebrow, .fly-body, .fly-card-title').forEach((el) => {
+        wrapTextNodes(el);
+      });
+    }
+
+    function animateSlideWords(slideEl) {
+      if (!slideEl) return;
+      const words = Array.from(slideEl.querySelectorAll('.fly-word'));
+      words.forEach((w, idx) => {
+        w.classList.remove('settled');
+        w.style.transitionDelay = '0ms';
+        w.style.transform = FLY_VECTORS[idx % FLY_VECTORS.length];
+        w.style.opacity = '0';
+        w.style.filter = 'blur(8px)';
+      });
+      // Force reflow
+      void slideEl.offsetWidth;
+      requestAnimationFrame(() => {
+        words.forEach((w, idx) => {
+          const delay = Math.min(idx * 24, 520);
+          w.style.transitionDelay = `${delay}ms`;
+          w.classList.add('settled');
+        });
+      });
+    }
+
+    /* =========================================================================
+       2. DISCRETE 12-SLIDE PRESENTATION CONTROLLER
+       ========================================================================= */
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let currentSlide = 1;
+
+    function buildSlideGrid() {
+      const body = document.getElementById('grid-modal-body');
+      body.innerHTML = slides.map((s, i) => {
+        const num = String(i + 1).padStart(2, '0');
+        const title = s.getAttribute('data-title');
+        return `<button class="grid-thumb${i === 0 ? ' current' : ''}" data-s="${i + 1}">
+          <div style="font-family:var(--f-mono); font-size:10px; color:var(--crimson); font-weight:600;">SLIDE ${num}</div>
+          <div style="font-family:var(--f-serif-alt); font-size:1.15rem; font-weight:600; margin-top:4px; color:var(--ink);">${title}</div>
+        </button>`;
+      }).join('');
+      body.querySelectorAll('.grid-thumb').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          goToSlide(parseInt(btn.getAttribute('data-s'), 10));
+          toggleSlideGrid();
+        });
+      });
+    }
+
+    function goToSlide(n) {
+      if (n < 1 || n > slides.length) return;
+      slides[currentSlide - 1].classList.remove('active');
+      currentSlide = n;
+      const activeEl = slides[currentSlide - 1];
+      activeEl.classList.add('active');
+
+      const numStr = String(currentSlide).padStart(2, '0');
+      const title = activeEl.getAttribute('data-title');
+      document.getElementById('cap-center-btn').textContent = `≡ ${numStr} / 12 · ${title}`;
+      document.getElementById('top-progress-fill').style.width = `${(currentSlide / 12) * 100}%`;
+
+      const isDark = activeEl.classList.contains('dark-slide');
+      document.getElementById('brand-pill').classList.toggle('on-dark', isDark);
+      document.getElementById('badge-presenter').classList.toggle('on-dark', isDark);
+      document.getElementById('btn-hand-toggle').classList.toggle('on-dark', isDark);
+      document.getElementById('btn-replay-words').classList.toggle('on-dark', isDark);
+
+      document.querySelectorAll('.grid-thumb').forEach((el, idx) => {
+        el.classList.toggle('current', idx + 1 === currentSlide);
+      });
+
+      animateSlideWords(activeEl);
+
+      // Manage 3D WebGL mounts cleanly
+      if (window.thoraxEngine) {
+        if (currentSlide === 1) {
+          window.thoraxEngine.mountTo('hero-3d-mount', true);
+          window.thoraxEngine.setActive(true);
+        } else if (currentSlide === 3) {
+          window.thoraxEngine.mountTo('thorax-3d-mount', false);
+          window.thoraxEngine.setActive(true);
+        } else {
+          window.thoraxEngine.setActive(false);
+        }
+      }
+      if (window.alveolusEngine) {
+        window.alveolusEngine.setActive(currentSlide === 6);
+      }
+      if (currentSlide === 8) drawSpirometry();
+    }
+
+    function nextSlide() { goToSlide(currentSlide < slides.length ? currentSlide + 1 : 1); }
+    function prevSlide() { goToSlide(currentSlide > 1 ? currentSlide - 1 : slides.length); }
+    function toggleSlideGrid() { document.getElementById('grid-modal-backdrop').classList.toggle('open'); }
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen().catch(() => {});
+    }
+    function replaySlideWords() { animateSlideWords(slides[currentSlide - 1]); }
+
+    window.goToSlide = goToSlide;
+    window.nextSlide = nextSlide;
+    window.prevSlide = prevSlide;
+    window.toggleSlideGrid = toggleSlideGrid;
+    window.toggleFullscreen = toggleFullscreen;
+    window.replaySlideWords = replaySlideWords;
+
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+      else if (e.key >= '1' && e.key <= '9') goToSlide(parseInt(e.key, 10));
+      else if (e.key === '0') goToSlide(10);
+      else if (e.key === 'g' || e.key === 'G') toggleSlideGrid();
+      else if (e.key === 'f' || e.key === 'F') toggleFullscreen();
+      else if (e.key === 'h' || e.key === 'H') window.toggleHandControl();
+      else if (e.key === 'r' || e.key === 'R') replaySlideWords();
+      else if (e.key === 'Escape') document.getElementById('grid-modal-backdrop').classList.remove('open');
+    });
+
+    /* =========================================================================
+       3. REAL NIH HuBMAP VISIBLE HUMAN 3D ORGAN ENGINE (WITH PROCEDURAL FALLBACK)
+       ========================================================================= */
+    function createPleuraBumpTexture() {
+      const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#d4828b'; ctx.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 90; i++) {
+        const x = Math.random() * 256, y = Math.random() * 256, r = 10 + Math.random() * 18;
+        ctx.beginPath();
+        for (let k = 0; k < 6; k++) {
+          const a = (k / 6) * Math.PI * 2;
+          ctx[k === 0 ? 'moveTo' : 'lineTo'](x + Math.cos(a) * r, y + Math.sin(a) * r);
+        }
+        ctx.closePath();
+        ctx.strokeStyle = 'rgba(110, 48, 58, 0.35)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      return tex;
+    }
+
+    class ThoraxNIH3DEngine {
+      constructor() {
+        this.active = true;
+        this.isHero = true;
+        this.tbStage = 'healthy';
+        this.explodeAmt = 0;
+        this.clipAmt = 0;
+        this.clipAxis = 'coronal';
+        this.breatheOn = true;
+        this.showPins = true;
+        this.phase = 0;
+        this.subMeshes = [];
+
+        this.scene = new THREE.Scene();
+        this.camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+        this.camera.position.set(0, 0.3, 5.2);
+
+        this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        this.renderer.toneMappingExposure = 1.15;
+        this.renderer.localClippingEnabled = true;
+
+        this.controls = new OrbitControls(this.camera, this.renderer.domElement);
+        this.controls.enableDamping = true;
+        this.controls.dampingFactor = 0.08;
+        this.controls.autoRotate = true;
+        this.controls.autoRotateSpeed = 1.1;
+
+        this.clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 10);
+        this.pleuraTex = createPleuraBumpTexture();
+
+        this._setupLights();
+        this._buildRootAndFallback();
+        this._setupCallouts();
+        this.mountTo('hero-3d-mount', true);
+        this._loadNIHModels();
+        this._animate();
+      }
+
+      _setupLights() {
+        this.scene.add(new THREE.HemisphereLight(0xFFF6EB, 0x1E2430, 0.85));
+        const key = new THREE.DirectionalLight(0xFFFFFF, 1.4); key.position.set(4, 6, 5); this.scene.add(key);
+        const rim = new THREE.DirectionalLight(0x93C5FD, 0.75); rim.position.set(-5, 3, -4); this.scene.add(rim);
+        const bounce = new THREE.PointLight(0xFCA5A5, 0.5, 14); bounce.position.set(0, -3, 3); this.scene.add(bounce);
+      }
+
+      _makeLungMaterial() {
+        return new THREE.MeshPhysicalMaterial({
+          color: 0xD9828D,
+          map: this.pleuraTex,
+          bumpMap: this.pleuraTex,
+          bumpScale: 0.025,
+          roughness: 0.34,
+          metalness: 0.02,
+          clearcoat: 0.58,
+          clearcoatRoughness: 0.22,
+          side: THREE.DoubleSide,
+          clippingPlanes: [this.clipPlane]
+        });
+      }
+
+      _buildRootAndFallback() {
+        this.organRoot = new THREE.Group();
+        this.scene.add(this.organRoot);
+
+        // Procedural Anatomical Lungs Fallback (instant render while GLB downloads)
+        this.lungGroup = new THREE.Group();
+        this.lungMat = this._makeLungMaterial();
+        const addLobe = (x, y, z, sx, sy, sz) => {
+          const g = new THREE.SphereGeometry(1, 24, 18); g.scale(sx, sy, sz);
+          const m = new THREE.Mesh(g, this.lungMat);
+          m.position.set(x, y, z);
+          m.userData.basePos = m.position.clone();
+          m.userData.explodeDir = new THREE.Vector3(Math.sign(x) * 0.7, y * 0.15, 0);
+          this.lungGroup.add(m);
+          this.subMeshes.push(m);
+        };
+        // Right 3 lobes & Left 2 lobes
+        addLobe(-0.62, 0.55, 0, 0.42, 0.48, 0.45);
+        addLobe(-0.68, 0.04, 0.05, 0.46, 0.32, 0.46);
+        addLobe(-0.66, -0.44, -0.04, 0.48, 0.40, 0.48);
+        addLobe(0.65, 0.46, 0, 0.40, 0.56, 0.45);
+        addLobe(0.70, -0.38, -0.04, 0.46, 0.46, 0.46);
+
+        // Trachea
+        const trach = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.12, 1.05, 16), new THREE.MeshPhysicalMaterial({ color: 0xD6D3CD, roughness: 0.4, clippingPlanes: [this.clipPlane] }));
+        trach.position.set(0, 1.05, -0.04);
+        trach.userData.basePos = trach.position.clone();
+        trach.userData.explodeDir = new THREE.Vector3(0, 0.5, 0);
+        this.lungGroup.add(trach);
+        this.subMeshes.push(trach);
+        this.organRoot.add(this.lungGroup);
+
+        // Heart Companion Group
+        this.heartGroup = new THREE.Group();
+        const hMesh = new THREE.Mesh(new THREE.SphereGeometry(0.36, 20, 16), new THREE.MeshPhysicalMaterial({ color: 0x9B2B2B, roughness: 0.28, clearcoat: 0.65, clippingPlanes: [this.clipPlane] }));
+        hMesh.scale.set(0.85, 1.12, 0.78);
+        hMesh.position.set(0.16, -0.18, 0.26);
+        this.heartGroup.add(hMesh);
+        this.heartGroup.userData.basePos = new THREE.Vector3(0, 0, 0);
+        this.heartGroup.userData.explodeDir = new THREE.Vector3(0.15, -0.15, 0.85);
+        this.organRoot.add(this.heartGroup);
+
+        // Translucent Thorax Shell Group
+        this.shellGroup = new THREE.Group();
+        const shellMesh = new THREE.Mesh(new THREE.SphereGeometry(1.55, 24, 18), new THREE.MeshPhysicalMaterial({ color: 0xCBD5E1, transparent: true, opacity: 0.16, roughness: 0.4, side: THREE.DoubleSide, depthWrite: false, clippingPlanes: [this.clipPlane] }));
+        shellMesh.scale.set(1.05, 1.25, 0.72);
+        this.shellGroup.add(shellMesh);
+        this.shellGroup.visible = false;
+        this.organRoot.add(this.shellGroup);
+
+        // TB Pathology 3D Overlays
+        this.ghonGroup = new THREE.Group();
+        const gf = new THREE.Mesh(new THREE.SphereGeometry(0.12, 14, 14), new THREE.MeshStandardMaterial({ color: 0xF59E0B, emissive: 0x78350F }));
+        gf.position.set(-0.78, 0.16, 0.18);
+        const hn = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 14), new THREE.MeshStandardMaterial({ color: 0xD97706 }));
+        hn.position.set(-0.28, 0.30, 0.08);
+        this.ghonGroup.add(gf, hn); this.ghonGroup.visible = false;
+        this.organRoot.add(this.ghonGroup);
+
+        this.cavGroup = new THREE.Group();
+        const cOut = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 16), new THREE.MeshStandardMaterial({ color: 0xD97706, roughness: 0.6 }));
+        const cIn = new THREE.Mesh(new THREE.SphereGeometry(0.15, 14, 14), new THREE.MeshBasicMaterial({ color: 0x1A0909 }));
+        cIn.position.z = 0.11;
+        this.cavGroup.add(cOut, cIn); this.cavGroup.position.set(-0.62, 0.68, 0.12); this.cavGroup.visible = false;
+        this.organRoot.add(this.cavGroup);
+
+        this.milGroup = new THREE.Group();
+        const mMat = new THREE.MeshBasicMaterial({ color: 0xFEF08A }), mGeo = new THREE.SphereGeometry(0.025, 6, 6);
+        for (let i = 0; i < 150; i++) {
+          const m = new THREE.Mesh(mGeo, mMat);
+          const s = i % 2 === 0 ? -1 : 1;
+          m.position.set(s * (0.36 + Math.random() * 0.56), -0.68 + Math.random() * 1.55, -0.32 + Math.random() * 0.64);
+          this.milGroup.add(m);
+        }
+        this.milGroup.visible = false;
+        this.organRoot.add(this.milGroup);
+      }
+
+      async _loadNIHModels() {
+        const loader = new GLTFLoader();
+        const lungURLs = [
+          'https://cdn.jsdelivr.net/gh/hubmapconsortium/ccf-3d-reference-object-library@f1a3a63f110e27ff0736047d52d04dba5d3087f9/VH_Male/v1.2/VH_M_Lung.glb',
+          'https://cdn.jsdelivr.net/gh/hubmapconsortium/ccf-releases@b036a91aaf7234f462b1249d4a5f4fb0e982f412/v1.2/models/VH_M_Lung.glb',
+          'https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/f1a3a63f110e27ff0736047d52d04dba5d3087f9/VH_Male/v1.2/VH_M_Lung.glb'
+        ];
+        const hud = document.getElementById('glb-loader-hud');
+        const pct = document.getElementById('glb-load-pct');
+
+        for (const url of lungURLs) {
+          try {
+            const gltf = await new Promise((resolve, reject) => {
+              loader.load(url, resolve, (ev) => {
+                if (ev.total && pct) pct.textContent = Math.min(99, Math.round((ev.loaded / ev.total) * 100)) + '%';
+              }, reject);
+            });
+            this._applyRealLungGLB(gltf.scene, 'NIH HuBMAP VH_M_Lung.glb');
+            if (hud) hud.style.display = 'none';
+            break;
+          } catch (err) {
+            // Try next fallback CDN
+          }
+        }
+        if (hud && hud.style.display !== 'none') {
+          hud.innerHTML = '<span>Offline Mode · High-Detail Procedural Lungs Active</span>';
+          setTimeout(() => { hud.style.display = 'none'; }, 3500);
+        }
+
+        // Background fetch real NIH Heart GLB
+        const heartURLs = [
+          'https://cdn.jsdelivr.net/gh/hubmapconsortium/ccf-releases@b036a91aaf7234f462b1249d4a5f4fb0e982f412/v1.2/models/VH_M_Heart.glb',
+          'https://raw.githubusercontent.com/hubmapconsortium/ccf-3d-reference-object-library/f1a3a63f110e27ff0736047d52d04dba5d3087f9/VH_Male/v1.2/VH_M_Heart.glb'
+        ];
+        for (const url of heartURLs) {
+          try {
+            const gltf = await new Promise((res, rej) => loader.load(url, res, undefined, rej));
+            this._applyRealHeartGLB(gltf.scene);
+            break;
+          } catch (e) {}
+        }
+      }
+
+      _applyRealLungGLB(model, label) {
+        // Normalize scale & center
+        const box = new THREE.Box3().setFromObject(model);
+        const size = box.getSize(new THREE.Vector3());
+        const center = box.getCenter(new THREE.Vector3());
+        const maxDim = Math.max(size.x, size.y, size.z) || 1;
+        const scale = 2.45 / maxDim;
+        model.scale.setScalar(scale);
+        model.position.sub(center.multiplyScalar(scale));
+
+        let tris = 0;
+        const newSubs = [];
+        model.traverse((child) => {
+          if (child.isMesh) {
+            child.material = this.lungMat;
+            if (child.geometry.index) tris += child.geometry.index.count / 3;
+            else if (child.geometry.attributes.position) tris += child.geometry.attributes.position.count / 3;
+            child.geometry.computeBoundingBox();
+            const c = child.geometry.boundingBox.getCenter(new THREE.Vector3());
+            child.userData.basePos = child.position.clone();
+            child.userData.explodeDir = c.clone().normalize().multiplyScalar(0.55);
+            newSubs.push(child);
+          }
+        });
+
+        this.organRoot.remove(this.lungGroup);
+        this.lungGroup = model;
+        this.subMeshes = newSubs;
+        this.organRoot.add(this.lungGroup);
+
+        const triStr = `${Math.round(tris).toLocaleString()} tris · ${label}`;
+        const triEl = document.getElementById('mesh-tri-count');
+        if (triEl) triEl.textContent = triStr;
+        const heroEl = document.getElementById('hero-mesh-badge');
+        if (heroEl) heroEl.textContent = `${Math.round(tris).toLocaleString()} tris · Real Scan`;
+      }
+
+      _applyRealHeartGLB(model) {
+        const box = new THREE.Box3().setFromObject(model);
+        const size = box.getSize(new THREE.Vector3());
+        const center = box.getCenter(new THREE.Vector3());
+        const scale = 0.85 / (Math.max(size.x, size.y, size.z) || 1);
+        model.scale.setScalar(scale);
+        model.position.sub(center.multiplyScalar(scale));
+        model.position.add(new THREE.Vector3(0.14, -0.22, 0.22));
+        const hMat = new THREE.MeshPhysicalMaterial({ color: 0x9B2B2B, roughness: 0.3, clearcoat: 0.6, side: THREE.DoubleSide, clippingPlanes: [this.clipPlane] });
+        model.traverse((c) => { if (c.isMesh) c.material = hMat; });
+        const vis = this.heartGroup.visible;
+        this.organRoot.remove(this.heartGroup);
+        this.heartGroup = model;
+        this.heartGroup.visible = vis;
+        this.heartGroup.userData.basePos = this.heartGroup.position.clone();
+        this.heartGroup.userData.explodeDir = new THREE.Vector3(0.15, -0.15, 0.85);
+        this.organRoot.add(this.heartGroup);
+      }
+
+      loadCustomGLB(file) {
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        new GLTFLoader().load(url, (gltf) => {
+          this._applyRealLungGLB(gltf.scene, file.name);
+          URL.revokeObjectURL(url);
+        });
+      }
+
+      _setupCallouts() {
+        this.callouts = [
+          { text: 'Right Apex (Zone 1)', col: '#E07A7A', pos: new THREE.Vector3(-0.62, 0.72, 0.25) },
+          { text: 'Ghon Focus', col: '#F59E0B', pos: new THREE.Vector3(-0.80, 0.16, 0.28) },
+          { text: 'Hilar Nodes', col: '#FBBF24', pos: new THREE.Vector3(-0.26, 0.32, 0.20) },
+          { text: 'Cardiac Notch', col: '#6EE7B7', pos: new THREE.Vector3(0.22, -0.22, 0.45) }
+        ];
+        const layer = document.getElementById('thorax-callouts');
+        layer.innerHTML = '';
+        this.calloutEls = this.callouts.map((c) => {
+          const el = document.createElement('div');
+          el.className = 'pin-3d';
+          el.innerHTML = `<i style="background:${c.col}"></i><span>${c.text}</span>`;
+          layer.appendChild(el);
+          return el;
+        });
+      }
+
+      mountTo(id, isHero) {
+        this.isHero = isHero;
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.appendChild(this.renderer.domElement);
+        this.controls.autoRotate = isHero;
+        this.resize();
+      }
+
+      resize() {
+        const p = this.renderer.domElement.parentElement;
+        if (!p || p.clientWidth === 0) return;
+        this.camera.aspect = p.clientWidth / p.clientHeight;
+        this.camera.updateProjectionMatrix();
+        this.renderer.setSize(p.clientWidth, p.clientHeight);
+      }
+
+      setActive(v) { this.active = v; if (v) this.resize(); }
+      resetView() {
+        this.camera.position.set(0, 0.3, 5.2);
+        this.controls.target.set(0, 0, 0);
+        this.controls.update();
+      }
+      rotateBy(dx, dy) {
+        this.organRoot.rotation.y += dx;
+        this.organRoot.rotation.x = Math.max(-0.8, Math.min(0.8, this.organRoot.rotation.x + dy));
+      }
+      zoomBy(delta) {
+        this.camera.position.z = Math.max(2.4, Math.min(9.0, this.camera.position.z + delta));
+      }
+
+      setExplode(val) {
+        this.explodeAmt = val / 100;
+        document.getElementById('val-explode').textContent = val + '%';
+        document.getElementById('sl-explode').value = val;
+        this.subMeshes.forEach((m) => {
+          if (m.userData.basePos && m.userData.explodeDir) {
+            m.position.copy(m.userData.basePos).addScaledVector(m.userData.explodeDir, this.explodeAmt);
+          }
+        });
+        if (this.heartGroup.userData.basePos) {
+          this.heartGroup.position.copy(this.heartGroup.userData.basePos).addScaledVector(this.heartGroup.userData.explodeDir, this.explodeAmt);
+        }
+      }
+
+      setClipAxis(axis) {
+        this.clipAxis = axis;
+        ['coronal', 'sagittal', 'axial'].forEach((a) => {
+          document.getElementById('clip-' + a).className = 'seg-btn' + (a === axis ? ' active' : '');
+        });
+        this.setClip(Math.round(this.clipAmt * 100));
+      }
+
+      setClip(val) {
+        this.clipAmt = val / 100;
+        document.getElementById('val-clip').textContent = val + '%';
+        document.getElementById('sl-clip').value = val;
+        if (this.clipAmt <= 0.01) {
+          this.clipPlane.constant = 10;
+          return;
+        }
+        const n = this.clipAxis === 'coronal' ? new THREE.Vector3(0, 0, -1)
+                : this.clipAxis === 'sagittal' ? new THREE.Vector3(-1, 0, 0)
+                : new THREE.Vector3(0, -1, 0);
+        this.clipPlane.normal.copy(n);
+        this.clipPlane.constant = 1.35 - this.clipAmt * 2.7;
+      }
+
+      toggleLayer(k) {
+        if (k === 'heart') {
+          this.heartGroup.visible = !this.heartGroup.visible;
+          document.getElementById('tog-heart').className = 'seg-btn' + (this.heartGroup.visible ? ' active' : '');
+        } else if (k === 'shell') {
+          this.shellGroup.visible = !this.shellGroup.visible;
+          document.getElementById('tog-shell').className = 'seg-btn' + (this.shellGroup.visible ? ' active' : '');
+        } else if (k === 'breathe') {
+          this.breatheOn = !this.breatheOn;
+          document.getElementById('tog-breathe').className = 'seg-btn' + (this.breatheOn ? ' active-teal' : '');
+        } else if (k === 'pins') {
+          this.showPins = !this.showPins;
+          document.getElementById('tog-pins').className = 'seg-btn' + (this.showPins ? ' active' : '');
+          document.getElementById('thorax-callouts').style.display = this.showPins ? 'block' : 'none';
+        }
+      }
+
+      setTBStage(stage) {
+        this.tbStage = stage;
+        const map = {
+          healthy:  { col: 0xD9828D, tag: 'HEALTHY PHYSIOLOGY', title: 'Normal Visceral Pleura & Compliance', desc: 'Pink-coral elastic parenchyma with smooth diaphragmatic descent, intact 0.5 µm alveolar-capillary barrier, and 99% arterial oxygen saturation.', vt: '500 mL', rr: '14 /min', cl: '200 mL/cmH₂O', spo2: '99%' },
+          primary:  { col: 0xC8848A, tag: 'PRIMARY GHON COMPLEX', title: 'Subpleural Ghon Focus + Hilar Nodes', desc: 'Initial parenchymal caseating granuloma paired with ipsilateral hilar lymphadenopathy; usually contained by Th1 immunity.', vt: '460 mL', rr: '18 /min', cl: '175 mL/cmH₂O', spo2: '97%' },
+          cavitary: { col: 0xA86E74, tag: 'ACTIVE CAVITARY TB', title: 'Right Apical Necrotic Cavity & Fibrosis', desc: 'Liquefied caseous necrosis erodes into bronchi creating a thick-walled cavity with fibrotic retraction, reduced compliance, and tachypnea.', vt: '360 mL ↓', rr: '24 /min ↑', cl: '115 mL/cmH₂O ↓', spo2: '92% ↓' },
+          miliary:  { col: 0x99666E, tag: 'DISSEMINATED MILIARY TB', title: 'Bilateral 1–2 mm Millet-Seed Nodules', desc: 'Hematogenous seeding produces countless uniform interstitial tubercles, drastically lowering DLCO and causing hypoxemia.', vt: '300 mL ↓', rr: '28 /min ↑', cl: '88 mL/cmH₂O ↓', spo2: '88% ↓' }
+        }[stage];
+
+        this.lungMat.color.setHex(map.col);
+        this.ghonGroup.visible = stage === 'primary';
+        this.cavGroup.visible = stage === 'cavitary';
+        this.milGroup.visible = stage === 'miliary';
+
+        document.getElementById('stage-mono-tag').textContent = map.tag;
+        document.getElementById('stage-card-title').textContent = map.title;
+        document.getElementById('stage-card-desc').textContent = map.desc;
+        document.getElementById('vit-vt').textContent = map.vt;
+        document.getElementById('vit-rr').textContent = map.rr;
+        document.getElementById('vit-cl').textContent = map.cl;
+        document.getElementById('vit-spo2').textContent = map.spo2;
+
+        document.querySelectorAll('#tb-stage-bar .seg-btn').forEach((b) => {
+          const act = b.getAttribute('data-stage') === stage;
+          b.className = 'seg-btn' + (act ? (stage === 'healthy' ? ' active-teal' : ' active-crimson') : '');
+        });
+      }
+
+      cycleStage() {
+        const order = ['healthy', 'primary', 'cavitary', 'miliary'];
+        this.setTBStage(order[(order.indexOf(this.tbStage) + 1) % order.length]);
+      }
+
+      _animate() {
+        requestAnimationFrame(() => this._animate());
+        if (!this.active) return;
+        const rates = { healthy: 0.03, primary: 0.04, cavitary: 0.06, miliary: 0.075 };
+        const amps  = { healthy: 0.055, primary: 0.045, cavitary: 0.03, miliary: 0.022 };
+        if (this.breatheOn) {
+          this.phase += rates[this.tbStage];
+          const b = (Math.sin(this.phase) + 1) * 0.5;
+          const s = 1 + b * amps[this.tbStage];
+          this.lungGroup.scale.set(s, s, s);
+        }
+        this.controls.update();
+        this.renderer.render(this.scene, this.camera);
+
+        if (!this.isHero && this.showPins) {
+          const w = this.renderer.domElement.clientWidth, h = this.renderer.domElement.clientHeight;
+          this.callouts.forEach((c, i) => {
+            const v = c.pos.clone().applyMatrix4(this.organRoot.matrixWorld).project(this.camera);
+            const el = this.calloutEls[i];
+            if (v.z < 1) {
+              el.style.display = 'flex';
+              el.style.left = ((v.x * 0.5 + 0.5) * w) + 'px';
+              el.style.top = ((-v.y * 0.5 + 0.5) * h) + 'px';
+            } else el.style.display = 'none';
+          });
+        }
+      }
+    }
+
+    /* =========================================================================
+       4. SECOND 3D WEBGL LAB (SLIDE 06): MICROSCOPIC ALVEOLUS & GRANULOMA
+       ========================================================================= */
+    class Alveolus3DEngine {
+      constructor() {
+        this.active = false;
+        this.split = 0.65;
+        this.stage = 1;
+        this.time = 0;
+
+        this.mount = document.getElementById('alveolus-3d-mount');
+        this.scene = new THREE.Scene();
+        this.camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+        this.camera.position.set(0.4, 0.2, 6.2);
+
+        this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        this.mount.appendChild(this.renderer.domElement);
+
+        this.controls = new OrbitControls(this.camera, this.renderer.domElement);
+        this.controls.enableDamping = true;
+
+        this.scene.add(new THREE.HemisphereLight(0xE0F2FE, 0x1E293B, 0.85));
+        const key = new THREE.DirectionalLight(0xFFFFFF, 1.3); key.position.set(4, 6, 5); this.scene.add(key);
+
+        this._build();
+        this.setStage(1);
+        this._animate();
+      }
+
+      _build() {
+        this.root = new THREE.Group();
+        this.scene.add(this.root);
+
+        const aMat = new THREE.MeshPhysicalMaterial({ color: 0xE89BA5, roughness: 0.3, clearcoat: 0.5, transparent: true, opacity: 0.85, side: THREE.DoubleSide });
+        [[-1.45, 0.5, -0.5], [1.45, 0.45, -0.5], [-1.35, -0.8, -0.6], [1.35, -0.8, -0.5], [0, 0.4, -1.45]].forEach((p) => {
+          const s = new THREE.Mesh(new THREE.SphereGeometry(0.72, 18, 14), aMat); s.position.set(...p); this.root.add(s);
+        });
+        this.root.add(new THREE.Mesh(new THREE.SphereGeometry(1.32, 28, 22, Math.PI, Math.PI), aMat));
+        this.alvCap = new THREE.Mesh(new THREE.SphereGeometry(1.32, 28, 22, 0, Math.PI), aMat);
+        this.root.add(this.alvCap);
+
+        // Capillary Plexus & RBCs
+        this.capCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(-1.85, 1.0, 0.4), new THREE.Vector3(-1.3, 0.4, 0.9),
+          new THREE.Vector3(-0.6, -0.85, 1.18), new THREE.Vector3(0.55, -1.12, 1.0),
+          new THREE.Vector3(1.32, -0.3, 0.8), new THREE.Vector3(1.75, 0.9, 0.35)
+        ]);
+        this.root.add(new THREE.Mesh(new THREE.TubeGeometry(this.capCurve, 40, 0.13, 10, false), new THREE.MeshPhysicalMaterial({ color: 0x818CF8, transparent: true, opacity: 0.32 })));
+
+        this.rbcs = [];
+        const rGeo = new THREE.TorusGeometry(0.085, 0.036, 8, 16);
+        for (let i = 0; i < 12; i++) {
+          const m = new THREE.Mesh(rGeo, new THREE.MeshPhysicalMaterial({ color: 0x4F46E5, roughness: 0.3 }));
+          this.root.add(m);
+          this.rbcs.push({ mesh: m, t: i / 12 });
+        }
+
+        // O2 & CO2 Particles
+        this.particles = [];
+        const o2Mat = new THREE.MeshBasicMaterial({ color: 0x38BDF8 }), co2Mat = new THREE.MeshBasicMaterial({ color: 0xF59E0B });
+        const pGeo = new THREE.SphereGeometry(0.042, 8, 8);
+        for (let i = 0; i < 20; i++) {
+          const m = new THREE.Mesh(pGeo, i < 12 ? o2Mat : co2Mat);
+          this.root.add(m);
+          this.particles.push({ mesh: m, ph: Math.random() * 6.28, ang: Math.random() * 6.28 });
+        }
+
+        // Macrophages, MTB Bacilli & Caseating Granuloma
+        this.macGrp = new THREE.Group();
+        const macMat = new THREE.MeshPhysicalMaterial({ color: 0x38BDF8, roughness: 0.35 });
+        for (let i = 0; i < 4; i++) {
+          const m = new THREE.Mesh(new THREE.DodecahedronGeometry(0.2, 1), macMat);
+          m.position.set(Math.cos(i * 1.57) * 0.58, Math.sin(i * 1.57) * 0.48, -0.15);
+          this.macGrp.add(m);
+        }
+        this.root.add(this.macGrp);
+
+        this.bacilliGrp = new THREE.Group();
+        const mtbMat = new THREE.MeshBasicMaterial({ color: 0xEF4444 }), mtbGeo = new THREE.CylinderGeometry(0.022, 0.022, 0.2, 6);
+        for (let i = 0; i < 22; i++) {
+          const b = new THREE.Mesh(mtbGeo, mtbMat);
+          b.position.set((Math.random() - 0.5) * 1.0, (Math.random() - 0.5) * 1.0, (Math.random() - 0.5) * 0.5);
+          b.rotation.set(Math.random() * 3, Math.random() * 3, 0);
+          this.bacilliGrp.add(b);
+        }
+        this.bacilliGrp.visible = false;
+        this.root.add(this.bacilliGrp);
+
+        this.granGrp = new THREE.Group();
+        this.granGrp.add(new THREE.Mesh(new THREE.SphereGeometry(0.44, 18, 16), new THREE.MeshStandardMaterial({ color: 0xF59E0B, roughness: 0.7 })));
+        const lMat = new THREE.MeshStandardMaterial({ color: 0x6366F1 });
+        for (let i = 0; i < 14; i++) {
+          const a = (i / 14) * Math.PI * 2;
+          const l = new THREE.Mesh(new THREE.SphereGeometry(0.10, 10, 10), lMat);
+          l.position.set(Math.cos(a) * 0.68, Math.sin(a) * 0.68, (Math.random() - 0.5) * 0.25);
+          this.granGrp.add(l);
+        }
+        this.granGrp.visible = false;
+        this.root.add(this.granGrp);
+      }
+
+      setActive(v) { this.active = v; if (v) this.resize(); }
+      resize() {
+        const w = this.mount.clientWidth, h = this.mount.clientHeight;
+        if (w === 0 || h === 0) return;
+        this.camera.aspect = w / h;
+        this.camera.updateProjectionMatrix();
+        this.renderer.setSize(w, h);
+      }
+      resetView() { this.camera.position.set(0.4, 0.2, 6.2); this.controls.target.set(0, 0, 0); this.controls.update(); }
+      rotateBy(dx, dy) { this.root.rotation.y += dx; this.root.rotation.x = Math.max(-0.8, Math.min(0.8, this.root.rotation.x + dy)); }
+      zoomBy(delta) { this.camera.position.z = Math.max(3.0, Math.min(10.0, this.camera.position.z + delta)); }
+      setSplit(v) { this.split = v / 100; document.getElementById('val-alv-split').textContent = v + '%'; document.getElementById('sl-alv-split').value = v; }
+
+      setStage(s) {
+        this.stage = s;
+        this.bacilliGrp.visible = s >= 2;
+        this.granGrp.visible = s >= 3;
+        const cfg = {
+          1: { tag: 'STAGE 01 · HEALTHY EXCHANGE', title: '0.5 µm Blood–Gas Barrier', desc: 'Biconcave RBCs flow through the pulmonary capillary plexus, shifting from deoxygenated venous indigo to bright oxygenated crimson in 0.25 seconds.', a: '100%', t: '0.5 µm', d: '100%' },
+          2: { tag: 'STAGE 02 · MACROPHAGE UPTAKE', title: 'Phagosome–Lysosome Arrest', desc: 'Inhaled 1–5 µm bacilli enter the lumen; macrophages engulf them, but mycolic acid & sulfatides block phagolysosome fusion.', a: '94%', t: '0.8 µm', d: '90%' },
+          3: { tag: 'STAGE 03 · CASEATING GRANULOMA', title: 'Concentric Tubercle Architecture', desc: 'Central caseous necrosis surrounded by epithelioid macrophages, Langhans giant cells & CD4+ T-lymphocyte cuff thickens the diffusion barrier.', a: '66%', t: '2.4 µm', d: '62%' },
+          4: { tag: 'STAGE 04 · LIQUEFACTION & CAVITY', title: 'Bronchogenic Spillover & Hemoptysis', desc: 'Caseum liquefies and ruptures into the airway, releasing millions of bacilli while destroying alveolar surface area.', a: '44%', t: '4.1 µm', d: '40%' }
+        }[s];
+        document.getElementById('alv-tag').textContent = cfg.tag;
+        document.getElementById('alv-title').textContent = cfg.title;
+        document.getElementById('alv-desc').textContent = cfg.desc;
+        document.getElementById('fick-a').textContent = cfg.a;
+        document.getElementById('fick-t').textContent = cfg.t;
+        document.getElementById('fick-dlco').textContent = cfg.d;
+        document.querySelectorAll('#alv-stage-bar .seg-btn').forEach((b) => {
+          const act = parseInt(b.getAttribute('data-astage'), 10) === s;
+          b.className = 'seg-btn' + (act ? (s === 1 ? ' active-teal' : ' active-crimson') : '');
+        });
+      }
+
+      cycleStage() { this.setStage((this.stage % 4) + 1); }
+
+      _animate() {
+        requestAnimationFrame(() => this._animate());
+        if (!this.active) return;
+        this.time += 0.02;
+        this.alvCap.position.set(this.split * 0.72, 0, this.split * 1.42);
+        this.alvCap.rotation.y = this.split * 0.5;
+
+        const oxy = [1.0, 0.85, 0.5, 0.25][this.stage - 1];
+        const ven = new THREE.Color(0x4F46E5), art = new THREE.Color(0xEF4444);
+        this.rbcs.forEach((r) => {
+          r.t = (r.t + 0.0045) % 1;
+          r.mesh.position.copy(this.capCurve.getPointAt(r.t));
+          r.mesh.rotation.x += 0.03;
+          r.mesh.material.color.copy(ven).lerp(art, r.t * oxy);
+        });
+        this.particles.forEach((p) => {
+          p.ph += 0.04 * oxy;
+          const rad = 0.52 + ((Math.sin(p.ph) + 1) * 0.5) * 0.8;
+          p.mesh.position.set(Math.cos(p.ang) * rad, Math.sin(p.ang) * rad * 0.7, 0.32 + Math.cos(p.ph) * 0.32);
+        });
+        this.controls.update();
+        this.renderer.render(this.scene, this.camera);
+      }
+    }
+
+    /* =========================================================================
+       5. SELF-OPTIMIZING MEDIAPIPE HAND GESTURE ENGINE (ONE-EURO FILTER + ADAPTIVE FPS)
+       ========================================================================= */
+    class OneEuroFilter {
+      constructor(minCutoff = 1.2, beta = 0.04) {
+        this.minCutoff = minCutoff; this.beta = beta;
+        this.xPrev = null; this.dxPrev = 0; this.tPrev = null;
+      }
+      _alpha(cutoff, dt) {
+        const tau = 1.0 / (2 * Math.PI * cutoff);
+        return 1.0 / (1.0 + tau / dt);
+      }
+      filter(x, t) {
+        if (this.tPrev === null) { this.xPrev = x; this.tPrev = t; return x; }
+        const dt = Math.max(0.001, (t - this.tPrev) / 1000);
+        const dx = (x - this.xPrev) / dt;
+        const edx = this._alpha(1.0, dt) * dx + (1 - this._alpha(1.0, dt)) * this.dxPrev;
+        const cutoff = this.minCutoff + this.beta * Math.abs(edx);
+        const a = this._alpha(cutoff, dt);
+        const res = a * x + (1 - a) * this.xPrev;
+        this.xPrev = res; this.dxPrev = edx; this.tPrev = t;
+        return res;
+      }
+    }
+
+    const handSys = {
+      active: false,
+      landmarker: null,
+      stream: null,
+      lastInfTime: 0,
+      targetInterval: 40, // Adaptive FPS Governor
+      infSamples: [],
+      filters: [new OneEuroFilter(), new OneEuroFilter()],
+      lastSlideChange: 0,
+      dwellGesture: null,
+      dwellStart: 0,
+      prevPinch: null,
+      prevPeaceY: null,
+      prevFistX: null
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById('gesture-toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._tid);
+      t._tid = setTimeout(() => t.classList.remove('show'), 1400);
+    }
+
+    function setDwellProgress(p) {
+      const arc = document.getElementById('dwell-arc');
+      if (arc) arc.style.strokeDashoffset = String(94.2 * (1 - Math.min(1, Math.max(0, p))));
+    }
+
+    function getActive3D() {
+      if (currentSlide === 1 || currentSlide === 3) return window.thoraxEngine;
+      if (currentSlide === 6) return window.alveolusEngine;
+      return null;
+    }
+
+    window.simulateGesture = function (type) {
+      const eng = getActive3D();
+      if (type === 'next') { nextSlide(); showToast('👉 Simulated: Next Slide'); }
+      else if (type === 'prev') { prevSlide(); showToast('👈 Simulated: Previous Slide'); }
+      else if (type === 'rotate') {
+        if (eng) { eng.rotateBy(0.75, 0.12); showToast('🤏 Simulated: Rotate 3D Organ'); }
+        else { goToSlide(3); showToast('🤏 Jumped to 3D Organ Atlas'); }
+      } else if (type === 'stage') {
+        if (eng && eng.cycleStage) { eng.cycleStage(); showToast('👍 Simulated: Cycled Clinical Stage'); }
+        else showToast('👍 Stage Cycle (Active on 3D Slides 03 & 06)');
+      }
+    };
+
+    window.toggleHandControl = async function () {
+      const hud = document.getElementById('gesture-hud');
+      const btn = document.getElementById('btn-hand-toggle');
+      const lbl = document.getElementById('hand-btn-label');
+
+      if (handSys.active) {
+        handSys.active = false;
+        hud.classList.remove('open');
+        btn.classList.remove('hand-active');
+        lbl.textContent = 'Hand Control';
+        if (handSys.stream) handSys.stream.getTracks().forEach((t) => t.stop());
+        return;
+      }
+
+      handSys.active = true;
+      hud.classList.add('open');
+      btn.classList.add('hand-active');
+      lbl.textContent = 'Hand Active';
+      document.getElementById('gesture-active-badge').textContent = 'Loading MediaPipe…';
+
+      try {
+        if (!handSys.landmarker) {
+          const vision = await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.18/+esm');
+          const fileset = await vision.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.18/wasm');
+          try {
+            handSys.landmarker = await vision.HandLandmarker.createFromOptions(fileset, {
+              baseOptions: { modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task', delegate: 'GPU' },
+              runningMode: 'VIDEO', numHands: 1
+            });
+          } catch (gpuErr) {
+            handSys.landmarker = await vision.HandLandmarker.createFromOptions(fileset, {
+              baseOptions: { modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task', delegate: 'CPU' },
+              runningMode: 'VIDEO', numHands: 1
+            });
+          }
+        }
+        handSys.stream = await navigator.mediaDevices.getUserMedia({ video: { width: 320, height: 240, facingMode: 'user' } });
+        const video = document.getElementById('gesture-video');
+        video.srcObject = handSys.stream;
+        await video.play();
+        document.getElementById('gesture-active-badge').textContent = 'Ready · Show Hand';
+        requestAnimationFrame(gestureLoop);
+      } catch (err) {
+        document.getElementById('gesture-active-badge').textContent = 'No Webcam · Use Sim Buttons';
+        document.getElementById('gesture-telemetry').textContent = 'Sim Mode';
+      }
+    };
+
+    function gestureLoop(now) {
+      if (!handSys.active) return;
+      requestAnimationFrame(gestureLoop);
+      if (now - handSys.lastInfTime < handSys.targetInterval) return;
+
+      const video = document.getElementById('gesture-video');
+      const canvas = document.getElementById('gesture-canvas');
+      if (!video || video.readyState < 2 || !handSys.landmarker) return;
+
+      const t0 = performance.now();
+      const res = handSys.landmarker.detectForVideo(video, now);
+      const infMs = performance.now() - t0;
+      handSys.lastInfTime = now;
+
+      // Adaptive FPS Governor (every 15 frames)
+      handSys.infSamples.push(infMs);
+      if (handSys.infSamples.length >= 15) {
+        const avg = handSys.infSamples.reduce((a, b) => a + b, 0) / handSys.infSamples.length;
+        handSys.infSamples = [];
+        handSys.targetInterval = avg < 18 ? 33 : (avg < 35 ? 50 : 83);
+        const hz = Math.round(1000 / handSys.targetInterval);
+        document.getElementById('gesture-telemetry').textContent = `${Math.round(avg)}ms · ${hz}Hz · 1€`;
+      }
+
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      if (!res.landmarks || res.landmarks.length === 0) {
+        document.getElementById('gesture-active-badge').textContent = 'Show Hand to Control';
+        setDwellProgress(0);
+        handSys.prevPinch = handSys.prevPeaceY = handSys.prevFistX = null;
+        return;
+      }
+
+      const lm = res.landmarks[0];
+      // Draw 21-point hand skeleton
+      ctx.fillStyle = '#6EE7B7';
+      lm.forEach((p) => { ctx.beginPath(); ctx.arc(p.x * canvas.width, p.y * canvas.height, 3, 0, Math.PI * 2); ctx.fill(); });
+
+      // Scale-invariant palm normalization (Wrist #0 to Middle MCP #9)
+      const palm = Math.hypot(lm[9].x - lm[0].x, lm[9].y - lm[0].y) || 0.1;
+      const dThumbIndex = Math.hypot(lm[4].x - lm[8].x, lm[4].y - lm[8].y) / palm;
+      const idxUp = lm[8].y < lm[6].y;
+      const midUp = lm[12].y < lm[10].y;
+      const ringUp = lm[16].y < lm[14].y;
+      const pinkUp = lm[20].y < lm[18].y;
+      const thumbUp = lm[4].y < lm[3].y && lm[4].y < lm[5].y;
+
+      const fx = handSys.filters[0].filter(lm[8].x, now);
+      const fy = handSys.filters[1].filter(lm[8].y, now);
+      const eng = getActive3D();
+
+      // 1. Pinch & Move -> Rotate 3D Organ
+      if (dThumbIndex < 0.36) {
+        document.getElementById('gesture-active-badge').textContent = '🤏 Pinch: Rotate 3D';
+        setDwellProgress(0);
+        if (handSys.prevPinch && eng) {
+          eng.rotateBy((handSys.prevPinch.x - fx) * 6.5, (fy - handSys.prevPinch.y) * 5.0);
+        }
+        handSys.prevPinch = { x: fx, y: fy };
+        handSys.prevPeaceY = handSys.prevFistX = null;
+        return;
+      }
+      handSys.prevPinch = null;
+
+      // 2. Peace Sign -> Zoom 3D Organ
+      if (idxUp && midUp && !ringUp && !pinkUp) {
+        document.getElementById('gesture-active-badge').textContent = '✌️ Peace: Zoom 3D';
+        setDwellProgress(0);
+        if (handSys.prevPeaceY !== null && eng) eng.zoomBy((fy - handSys.prevPeaceY) * 14);
+        handSys.prevPeaceY = fy;
+        handSys.prevFistX = null;
+        return;
+      }
+      handSys.prevPeaceY = null;
+
+      // 3. Closed Fist -> Split / Cutaway 3D Organ
+      if (!idxUp && !midUp && !ringUp && !pinkUp && !thumbUp) {
+        document.getElementById('gesture-active-badge').textContent = '✊ Fist: Split / Cutaway';
+        setDwellProgress(0);
+        if (handSys.prevFistX !== null && eng) {
+          const delta = (handSys.prevFistX - fx) * 180;
+          if (currentSlide === 3) {
+            const nextVal = Math.max(0, Math.min(100, Math.round(eng.clipAmt * 100 + delta)));
+            eng.setClip(nextVal);
+          } else if (currentSlide === 6) {
+            const nextVal = Math.max(0, Math.min(100, Math.round(eng.split * 100 + delta)));
+            eng.setSplit(nextVal);
+          }
+        }
+        handSys.prevFistX = fx;
+        return;
+      }
+      handSys.prevFistX = null;
+
+      // Dwell-based Discrete Gestures (with 950ms cooldown)
+      let detected = null;
+      let holdMs = 550;
+      if (idxUp && !midUp && !ringUp && !pinkUp) {
+        detected = (lm[8].x < lm[5].x - 0.04) ? 'next' : (lm[8].x > lm[5].x + 0.04 ? 'prev' : null);
+      } else if (thumbUp && !idxUp && !midUp && !ringUp && !pinkUp) {
+        detected = 'stage'; holdMs = 600;
+      } else if (idxUp && midUp && ringUp && pinkUp) {
+        detected = 'reset'; holdMs = 700;
+      }
+
+      if (detected) {
+        const labels = { next: '👉 Point Right → Next', prev: '👈 Point Left → Prev', stage: '👍 Thumbs Up → Cycle Stage', reset: '🖐️ Open Palm → Reset 3D' };
+        document.getElementById('gesture-active-badge').textContent = labels[detected];
+        if (handSys.dwellGesture !== detected) {
+          handSys.dwellGesture = detected;
+          handSys.dwellStart = now;
+        }
+        const prog = (now - handSys.dwellStart) / holdMs;
+        setDwellProgress(prog);
+        if (prog >= 1 && now - handSys.lastSlideChange > 950) {
+          handSys.lastSlideChange = now;
+          handSys.dwellStart = now + 9999;
+          setDwellProgress(0);
+          if (detected === 'next') { nextSlide(); showToast('👉 Gesture: Next Slide'); }
+          else if (detected === 'prev') { prevSlide(); showToast('👈 Gesture: Previous Slide'); }
+          else if (detected === 'stage' && eng && eng.cycleStage) { eng.cycleStage(); showToast('👍 Gesture: Next TB Stage'); }
+          else if (detected === 'reset' && eng) { eng.resetView(); showToast('🖐️ Gesture: Reset 3D Camera'); }
+        }
+      } else {
+        handSys.dwellGesture = null;
+        setDwellProgress(0);
+        document.getElementById('gesture-active-badge').textContent = 'Hand Tracked · Neutral';
+      }
+    }
+
+    /* =========================================================================
+       6. CLINICAL INTERACTIVE MODULES (SLIDES 8, 9, 10, 11)
+       ========================================================================= */
+    let spMode = 'normal';
+    window.setSpirometry = function (m) {
+      spMode = m;
+      ['normal', 'cavitary', 'fibrosis'].forEach((k) => {
+        document.getElementById('sp-' + k).className = 'seg-btn' + (k === m ? (m === 'normal' ? ' active-teal' : ' active-crimson') : '');
+      });
+      const stats = {
+        normal:   { fvc: '4.8 L', fev1: '3.9 L', ratio: '81%', tlc: '6.0 L', dlco: '100%' },
+        cavitary: { fvc: '3.4 L ↓', fev1: '2.2 L ↓', ratio: '65% ↓', tlc: '4.7 L ↓', dlco: '58% ↓' },
+        fibrosis: { fvc: '2.9 L ↓', fev1: '2.6 L ↓', ratio: '89% ↑', tlc: '3.8 L ↓', dlco: '48% ↓' }
+      }[m];
+      document.getElementById('m-fvc').textContent = stats.fvc;
+      document.getElementById('m-fev1').textContent = stats.fev1;
+      document.getElementById('m-ratio').textContent = stats.ratio;
+      document.getElementById('m-tlc').textContent = stats.tlc;
+      document.getElementById('m-dlco').textContent = stats.dlco;
+      drawSpirometry();
+    };
+
+    function drawSpirometry() {
+      const c1 = document.getElementById('canvas-fv'), c2 = document.getElementById('canvas-vt');
+      if (!c1 || !c2) return;
+      const ctx1 = c1.getContext('2d'), ctx2 = c2.getContext('2d');
+      ctx1.clearRect(0, 0, c1.width, c1.height);
+      ctx2.clearRect(0, 0, c2.width, c2.height);
+
+      [ctx1, ctx2].forEach((c) => {
+        c.strokeStyle = '#C9C2B6'; c.lineWidth = 1.4;
+        c.beginPath(); c.moveTo(40, 18); c.lineTo(40, 200); c.lineTo(490, 200); c.stroke();
+      });
+
+      // Reference dashed loop
+      ctx1.setLineDash([4, 4]); ctx1.strokeStyle = '#A69E92'; ctx1.lineWidth = 1.5;
+      ctx1.beginPath(); ctx1.moveTo(75, 130); ctx1.quadraticCurveTo(125, 22, 180, 36); ctx1.lineTo(430, 130);
+      ctx1.quadraticCurveTo(250, 198, 75, 130); ctx1.stroke();
+      ctx1.setLineDash([]);
+
+      ctx1.strokeStyle = spMode === 'normal' ? '#246359' : '#9B2B2B';
+      ctx1.lineWidth = 2.6;
+      ctx1.beginPath();
+      if (spMode === 'normal') {
+        ctx1.moveTo(75, 130); ctx1.quadraticCurveTo(125, 22, 180, 36); ctx1.lineTo(430, 130); ctx1.quadraticCurveTo(250, 198, 75, 130);
+      } else if (spMode === 'cavitary') {
+        ctx1.moveTo(145, 130); ctx1.quadraticCurveTo(185, 62, 225, 84); ctx1.quadraticCurveTo(295, 122, 410, 130); ctx1.quadraticCurveTo(280, 178, 145, 130);
+      } else {
+        ctx1.moveTo(215, 130); ctx1.quadraticCurveTo(245, 50, 280, 60); ctx1.lineTo(405, 130); ctx1.quadraticCurveTo(310, 175, 215, 130);
+      }
+      ctx1.stroke();
+
+      // Volume-Time Curve
+      ctx2.strokeStyle = ctx1.strokeStyle; ctx2.lineWidth = 2.6;
+      ctx2.beginPath(); ctx2.moveTo(40, 200);
+      const maxH = spMode === 'normal' ? 155 : (spMode === 'cavitary' ? 108 : 92);
+      const tau = spMode === 'cavitary' ? 1.65 : 0.68;
+      for (let t = 0; t <= 6; t += 0.15) {
+        ctx2.lineTo(40 + (t / 6) * 430, 200 - maxH * (1 - Math.exp(-t / tau)));
+      }
+      ctx2.stroke();
+    }
+
+    const BODY_SITES = {
+      pulmonary: { tag: 'PRIMARY SITE · 80–85% OF CASES', title: 'Pulmonary Tuberculosis', desc: 'Productive cough ≥2–3 weeks, hemoptysis (Rasmussen aneurysm erosion), pleuritic chest pain, and post-tussive apical crackles.' },
+      pleural: { tag: 'EXTRAPULMONARY · PLEURAL SPACE', title: 'Tuberculous Pleural Effusion', desc: 'Unilateral lymphocytic exudative effusion with markedly elevated adenosine deaminase (ADA) and pleuritic pain.' },
+      scrofula: { tag: 'EXTRAPULMONARY · LYMPHATIC', title: 'Cervical Lymphadenitis (Scrofula)', desc: 'Painless, firm, matted cervical lymph nodes that may form chronic draining sinus tracts.' },
+      pott: { tag: 'EXTRAPULMONARY · SKELETAL', title: 'Pott\'s Disease (Spinal TB)', desc: 'Thoracolumbar vertebral osteomyelitis causing anterior vertebral collapse, kyphosis (gibbus), and psoas abscess.' },
+      meningitis: { tag: 'EXTRAPULMONARY · CNS EMERGENCY', title: 'Tuberculous Meningitis', desc: 'Thick basilar meningeal exudate causing cranial nerve palsies, hydrocephalus, low CSF glucose, and high CSF protein.' },
+      miliary: { tag: 'DISSEMINATED · HEMATOGENOUS', title: 'Miliary Tuberculosis', desc: 'Systemic blood-borne spread seeding lungs, liver, spleen, and bone marrow with 1–2 mm millet-seed granulomas.' }
+    };
+    window.selectBodySite = function (k) {
+      const s = BODY_SITES[k];
+      document.getElementById('site-tag').textContent = s.tag;
+      document.getElementById('site-title').textContent = s.title;
+      document.getElementById('site-desc').textContent = s.desc;
+      document.querySelectorAll('#body-site-bar .seg-btn').forEach((b) => {
+        b.className = 'seg-btn' + (b.getAttribute('data-site') === k ? ' active-teal' : '');
+      });
+    };
+
+    window.setCXR = function (k) {
+      ['cav', 'ghon', 'hil', 'mil'].forEach((x) => {
+        document.getElementById('cxr-' + x).style.display = x === k ? 'block' : 'none';
+        const btn = document.getElementById('cxr-b-' + x);
+        btn.className = 'seg-btn' + (x === k ? ' active-crimson' : '');
+        btn.style.color = x === k ? '#fff' : '#CBD5E1';
+      });
+      const caps = {
+        cav: 'Thick-walled apical cavity in right upper lobe — hallmark of active reactivation TB.',
+        ghon: 'Subpleural calcified Ghon focus paired with ipsilateral hilar lymphadenopathy.',
+        hil: 'Prominent bilateral/unilateral hilar adenopathy typical of primary TB.',
+        mil: 'Uniform bilateral 1–2 mm "millet-seed" micronodules from hematogenous spread.'
+      };
+      document.getElementById('cxr-caption').textContent = caps[k];
+    };
+
+    window.updateTST = function () {
+      const mm = parseInt(document.getElementById('tst-range').value, 10);
+      document.getElementById('tst-val').textContent = `${mm} mm`;
+      [5, 10, 15].forEach((c) => {
+        const pos = mm >= c;
+        const box = document.getElementById('tst-r' + c);
+        const lbl = document.getElementById('tst-l' + c);
+        box.style.background = pos ? 'var(--crimson-soft)' : 'var(--teal-soft)';
+        lbl.textContent = pos ? 'POSITIVE' : 'NEGATIVE';
+        lbl.style.color = pos ? 'var(--crimson)' : 'var(--teal)';
+      });
+    };
+
+    const RIPE = {
+      H: { name: 'Isoniazid (INH / H)', moa: 'Inhibits mycolic acid synthesis (InhA) in the mycobacterial cell wall.', ae: 'Peripheral neuropathy — always co-prescribe Vitamin B6 (Pyridoxine); monitor LFTs.' },
+      R: { name: 'Rifampicin (RIF / R)', moa: 'Inhibits bacterial DNA-dependent RNA polymerase (rpoB), halting transcription.', ae: 'Harmless orange-red urine/tears/sweat, hepatotoxicity, and potent CYP450 induction.' },
+      Z: { name: 'Pyrazinamide (PZA / Z)', moa: 'Converted to pyrazinoic acid inside acidic phagolysosomes to kill semi-dormant persisters.', ae: 'Hyperuricemia (gout flares) and hepatotoxicity; essential in first 2 months.' },
+      E: { name: 'Ethambutol (EMB / E)', moa: 'Inhibits arabinosyl transferase, blocking arabinogalactan cell-wall assembly.', ae: 'Retrobulbar optic neuritis (reduced visual acuity & red-green color blindness).' }
+    };
+    window.selectRipe = function (k) {
+      const d = RIPE[k];
+      document.getElementById('ripe-name').textContent = d.name;
+      document.getElementById('ripe-moa').innerHTML = `<strong>Mechanism:</strong> ${d.moa}`;
+      document.getElementById('ripe-ae').innerHTML = `<strong>Adverse Effect &amp; Pearl:</strong> ${d.ae}`;
+      ['H', 'R', 'Z', 'E'].forEach((x) => {
+        const el = document.getElementById('d-' + x);
+        el.className = 'ed-card' + (x === k ? ' accent-top' : '');
+        el.style.background = x === k ? 'var(--crimson-soft)' : 'var(--card)';
+      });
+    };
+
+    /* =========================================================================
+       7. BOOTSTRAP
+       ========================================================================= */
+    window.addEventListener('resize', () => {
+      if (window.thoraxEngine) window.thoraxEngine.resize();
+      if (window.alveolusEngine) window.alveolusEngine.resize();
+    });
+
+    initKineticWords();
+    buildSlideGrid();
+    animateSlideWords(slides[0]);
+    window.thoraxEngine = new ThoraxNIH3DEngine();
+    window.alveolusEngine = new Alveolus3DEngine();
+    window.updateTST();
+    drawSpirometry();
+  </script>
+</body>
+</html>
