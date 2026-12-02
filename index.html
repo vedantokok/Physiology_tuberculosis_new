@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TB AWARE — Pulmonary Anatomy, Respiratory Physiology & Prevention | Vedant Sharma (Group 22)</title>
+  <title>TB AWARE — 3D Pulmonary Anatomy, Alveolar Physiology &amp; Prevention | Vedant Sharma (Group 22)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -68,12 +68,50 @@
       transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    /* Floating Air-Mouse Virtual Cursor */
+    #air-cursor {
+      position: fixed;
+      top: -80px; left: -80px;
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      border: 2.5px solid #38BDF8;
+      background: rgba(56, 189, 248, 0.18);
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.16), 0 6px 18px rgba(0, 0, 0, 0.35);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: width 0.12s ease, height 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+    #air-cursor.visible { display: flex; }
+    #air-cursor .air-core {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 6px #38BDF8;
+    }
+    #air-cursor.hovering {
+      width: 38px; height: 38px;
+      border-color: #22C55E;
+      background: rgba(34, 197, 94, 0.22);
+    }
+    #air-cursor.clicking {
+      width: 22px; height: 22px;
+      border-color: #F43F5E;
+      background: rgba(244, 63, 94, 0.55);
+      box-shadow: 0 0 0 14px rgba(244, 63, 94, 0.18);
+    }
+    .air-hover-highlight {
+      outline: 2.5px solid #22C55E !important;
+      outline-offset: 2px;
+    }
+
     /* Top Floating Navigation Bar */
     .top-bar {
       position: fixed;
-      top: 14px;
-      left: 20px;
-      right: 20px;
+      top: 14px; left: 20px; right: 20px;
       z-index: 150;
       display: flex;
       align-items: center;
@@ -86,7 +124,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      background: rgba(252, 251, 248, 0.88);
+      background: rgba(252, 251, 248, 0.9);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
@@ -96,7 +134,7 @@
     }
     body.dark-slide .brand-pill,
     body.dark-slide .assist-bar {
-      background: rgba(30, 28, 25, 0.86);
+      background: rgba(30, 28, 25, 0.88);
       border-color: rgba(244, 240, 232, 0.16);
       color: var(--ink-light);
     }
@@ -140,36 +178,13 @@
       gap: 6px;
       transition: all 0.2s ease;
     }
-    .pill-btn:hover {
-      background: rgba(24,22,20,0.06);
-      border-color: var(--border-strong);
-    }
-    body.dark-slide .pill-btn {
-      border-color: rgba(244,240,232,0.2);
-    }
-    body.dark-slide .pill-btn:hover {
-      background: rgba(244,240,232,0.1);
-    }
-    .pill-btn.active {
-      background: var(--teal);
-      color: #fff;
-      border-color: var(--teal);
-    }
-    .pill-btn.active-crimson {
-      background: var(--crimson);
-      color: #fff;
-      border-color: var(--crimson);
-    }
-    .status-dot {
-      width: 7px; height: 7px;
-      border-radius: 50%;
-      background: #9CA3AF;
-    }
-    .status-dot.live {
-      background: #22C55E;
-      box-shadow: 0 0 0 3px rgba(34,197,94,0.28);
-      animation: pulseDot 1.6s infinite;
-    }
+    .pill-btn:hover { background: rgba(24,22,20,0.06); border-color: var(--border-strong); }
+    body.dark-slide .pill-btn { border-color: rgba(244,240,232,0.2); }
+    body.dark-slide .pill-btn:hover { background: rgba(244,240,232,0.1); }
+    .pill-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .pill-btn.active-crimson { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #9CA3AF; }
+    .status-dot.live { background: #22C55E; box-shadow: 0 0 0 3px rgba(34,197,94,0.28); animation: pulseDot 1.6s infinite; }
     .status-dot.warn { background: #F59E0B; }
     .status-dot.err { background: #EF4444; }
     @keyframes pulseDot {
@@ -178,17 +193,11 @@
     }
 
     /* Deck Viewport & Discrete Slides */
-    #deck {
-      position: relative;
-      width: 100vw;
-      height: 100vh;
-      overflow: hidden;
-    }
+    #deck { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
     .slide {
       position: absolute;
       inset: 0;
-      width: 100%;
-      height: 100%;
+      width: 100%; height: 100%;
       padding: 72px 42px 86px;
       overflow-y: auto;
       overflow-x: hidden;
@@ -206,22 +215,16 @@
       background: radial-gradient(circle at 20% 20%, #241A18 0%, var(--bg-obsidian) 58%, #0E0D0C 100%);
       color: var(--ink-light);
     }
-    .slide.active {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      transform: translateY(0) scale(1);
-      z-index: 10;
-    }
+    .slide.active { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0) scale(1); z-index: 10; }
 
     .slide-inner {
-      max-width: 1320px;
+      max-width: 1340px;
       margin: 0 auto;
       min-height: calc(100vh - 160px);
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 22px;
+      gap: 20px;
     }
 
     /* Typography */
@@ -241,27 +244,23 @@
 
     h1.display-title {
       font-family: var(--font-display);
-      font-size: clamp(2.6rem, 5.2vw, 4.7rem);
+      font-size: clamp(2.5rem, 5vw, 4.6rem);
       font-weight: 400;
       line-height: 1.03;
       letter-spacing: -0.015em;
     }
     h2.slide-heading {
       font-family: var(--font-display);
-      font-size: clamp(2rem, 3.6vw, 3.15rem);
+      font-size: clamp(1.95rem, 3.4vw, 3.05rem);
       font-weight: 400;
       line-height: 1.08;
       letter-spacing: -0.01em;
     }
-    h1 em, h2 em {
-      font-style: italic;
-      color: var(--crimson);
-    }
+    h1 em, h2 em { font-style: italic; color: var(--crimson); }
     .slide.obsidian h1 em, .slide.obsidian h2 em { color: #E88383; }
-    .teal-em { color: var(--teal) !important; }
 
     .lead-copy {
-      font-size: 15.5px;
+      font-size: 15px;
       line-height: 1.62;
       color: var(--ink-muted);
       max-width: 72ch;
@@ -279,17 +278,10 @@
                   opacity 0.62s ease var(--wd, 0ms),
                   filter 0.62s ease var(--wd, 0ms);
     }
-    .slide.active .k-word.in {
-      opacity: 1;
-      filter: blur(0px);
-      transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
-    }
+    .slide.active .k-word.in { opacity: 1; filter: blur(0px); transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
     .hairline {
-      height: 1px;
-      width: 100%;
-      background: var(--border);
-      transform-origin: left;
-      transform: scaleX(0);
+      height: 1px; width: 100%; background: var(--border);
+      transform-origin: left; transform: scaleX(0);
       transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
     }
     .slide.active .hairline { transform: scaleX(1); }
@@ -298,14 +290,13 @@
     /* Editorial Grids & Cards */
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-    .split-3d { display: grid; grid-template-columns: minmax(0, 1.48fr) minmax(310px, 0.92fr); gap: 20px; align-items: stretch; }
+    .split-3d { display: grid; grid-template-columns: minmax(0, 1.48fr) minmax(325px, 0.94fr); gap: 18px; align-items: stretch; }
 
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 20px 22px;
+      padding: 18px 20px;
       box-shadow: var(--shadow-card);
     }
     .slide.obsidian .card {
@@ -315,9 +306,9 @@
     }
     .card-title {
       font-family: var(--font-serif);
-      font-size: 21px;
+      font-size: 20px;
       font-weight: 700;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -325,7 +316,7 @@
     }
     .tag {
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 600;
       padding: 3px 9px;
       border-radius: 999px;
@@ -338,469 +329,295 @@
     .tag.amber { background: rgba(180,105,14,0.13); color: var(--amber); }
 
     /* Stat Readout Strips */
-    .stat-row {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-    }
+    .stat-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
     .stat-box {
       background: rgba(24,22,20,0.035);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 12px;
+      padding: 9px 11px;
     }
-    .slide.obsidian .stat-box {
-      background: rgba(244,240,232,0.05);
-      border-color: rgba(244,240,232,0.12);
-    }
-    .stat-k {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-    }
+    .slide.obsidian .stat-box { background: rgba(244,240,232,0.05); border-color: rgba(244,240,232,0.12); }
+    .stat-k { font-family: var(--font-mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); }
     .slide.obsidian .stat-k { color: rgba(244,240,232,0.62); }
-    .stat-v {
-      font-family: var(--font-mono);
-      font-size: 18px;
-      font-weight: 600;
-      margin-top: 3px;
-      color: var(--ink);
-    }
+    .stat-v { font-family: var(--font-mono); font-size: 16.5px; font-weight: 600; margin-top: 2px; color: var(--ink); }
     .slide.obsidian .stat-v { color: var(--ink-light); }
     .stat-v.teal { color: var(--teal); }
     .stat-v.crimson { color: var(--crimson); }
 
-    /* 3D Viewport Containers */
+    /* 3D Viewport Containers & Selectable Cutaway Inspector */
     .viewport-3d {
       position: relative;
-      min-height: 495px;
+      min-height: 510px;
       height: 100%;
       border-radius: 20px;
       overflow: hidden;
       border: 1px solid rgba(24,22,20,0.18);
-      background: radial-gradient(circle at 50% 42%, #1E252D 0%, #101419 65%, #090B0E 100%);
+      background: radial-gradient(circle at 50% 42%, #1D252E 0%, #0F141A 65%, #080A0E 100%);
       box-shadow: 0 22px 46px rgba(15, 18, 22, 0.18);
     }
     .viewport-3d canvas { display: block; width: 100% !important; height: 100% !important; cursor: grab; }
     .viewport-3d canvas:active { cursor: grabbing; }
     .vp-overlay-top {
-      position: absolute;
-      top: 12px; left: 12px; right: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      pointer-events: none;
-      gap: 8px;
-      z-index: 5;
+      position: absolute; top: 12px; left: 12px; right: 12px;
+      display: flex; justify-content: space-between; align-items: center;
+      pointer-events: none; gap: 8px; z-index: 6; flex-wrap: wrap;
     }
     .vp-badge {
       pointer-events: auto;
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 10px;
       padding: 5px 11px;
       border-radius: 999px;
-      background: rgba(12, 16, 20, 0.76);
+      background: rgba(12, 16, 20, 0.78);
       color: #E5E7EB;
-      border: 1px solid rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.15);
       backdrop-filter: blur(8px);
     }
     .vp-overlay-bottom {
-      position: absolute;
-      bottom: 12px; left: 12px; right: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      pointer-events: none;
-      gap: 8px;
-      z-index: 5;
+      position: absolute; bottom: 10px; left: 12px; right: 12px;
+      display: flex; justify-content: space-between; align-items: flex-end;
+      pointer-events: none; gap: 8px; z-index: 6;
     }
     .vp-hint {
       font-family: var(--font-mono);
-      font-size: 10px;
-      color: rgba(229,231,235,0.78);
-      background: rgba(12,16,20,0.68);
+      font-size: 9.8px;
+      color: rgba(229,231,235,0.82);
+      background: rgba(12,16,20,0.72);
       padding: 4px 10px;
       border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    /* Interactive 3D Cutaway Deep-Inspection Card */
+    .cutaway-inspector {
+      background: rgba(36, 99, 89, 0.08);
+      border: 1px solid rgba(36, 99, 89, 0.24);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .hotspot-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 6px;
+    }
+    .hotspot-chip {
+      appearance: none;
+      border: 1px solid rgba(24,22,20,0.18);
+      background: #fff;
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .hotspot-chip:hover { border-color: var(--teal); background: var(--teal-soft); }
+    .hotspot-chip.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .hotspot-detail {
+      font-size: 12px;
+      line-height: 1.48;
+      color: var(--ink);
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px dashed rgba(24,22,20,0.15);
     }
 
     /* Controls Panel */
-    .ctrl-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 13px;
-    }
-    .ctrl-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .ctrl-label {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-    .ctrl-label span.mono {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--teal);
-    }
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--crimson);
-      cursor: pointer;
-    }
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
+    .ctrl-panel { display: flex; flex-direction: column; gap: 11px; }
+    .ctrl-group { display: flex; flex-direction: column; gap: 5px; }
+    .ctrl-label { display: flex; justify-content: space-between; align-items: center; font-size: 11.8px; font-weight: 600; color: var(--ink); }
+    .ctrl-label span.mono { font-family: var(--font-mono); font-size: 11px; color: var(--teal); }
+    input[type="range"] { width: 100%; accent-color: var(--crimson); cursor: pointer; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .ui-btn {
       appearance: none;
       border: 1px solid var(--border-strong);
       background: #fff;
       color: var(--ink);
       font-family: var(--font-sans);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 10px;
+      padding: 6px 10px;
+      border-radius: 9px;
       cursor: pointer;
       transition: all 0.18s ease;
     }
     .ui-btn:hover { background: var(--bg-linen); }
-    .ui-btn.active {
-      background: var(--crimson);
-      border-color: var(--crimson);
-      color: #fff;
-    }
-    .ui-btn.teal.active {
-      background: var(--teal);
-      border-color: var(--teal);
-      color: #fff;
-    }
-    .ui-btn.subtle {
-      background: rgba(24,22,20,0.04);
-      border-color: var(--border);
-    }
+    .ui-btn.active { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+    .ui-btn.teal.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+    .ui-btn.subtle { background: rgba(24,22,20,0.04); border-color: var(--border); }
 
     /* Tables */
-    .med-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13.5px;
-    }
-    .med-table th, .med-table td {
-      padding: 10px 12px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-    .med-table th {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-      background: rgba(24,22,20,0.03);
-    }
+    .med-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .med-table th, .med-table td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .med-table th { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); background: rgba(24,22,20,0.03); }
 
     /* Interactive X-Ray Box */
     .cxr-stage {
-      position: relative;
-      background: #080A0D;
-      border-radius: 16px;
-      min-height: 330px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
+      position: relative; background: #080A0D; border-radius: 16px; min-height: 320px;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
       border: 1px solid rgba(255,255,255,0.12);
     }
     .cxr-pin {
-      position: absolute;
-      width: 26px; height: 26px;
-      border-radius: 50%;
-      background: rgba(220, 38, 38, 0.85);
-      border: 2px solid #fff;
-      color: #fff;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      transform: translate(-50%, -50%);
-      box-shadow: 0 0 0 6px rgba(220,38,38,0.28);
-      transition: transform 0.2s ease, background 0.2s ease;
+      position: absolute; width: 28px; height: 28px; border-radius: 50%;
+      background: rgba(220, 38, 38, 0.88); border: 2px solid #fff; color: #fff;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700; cursor: pointer;
+      display: grid; place-items: center; transform: translate(-50%, -50%);
+      box-shadow: 0 0 0 6px rgba(220,38,38,0.28); transition: transform 0.2s ease, background 0.2s ease;
     }
-    .cxr-pin:hover, .cxr-pin.active {
-      transform: translate(-50%, -50%) scale(1.2);
-      background: #F59E0B;
-    }
+    .cxr-pin:hover, .cxr-pin.active { transform: translate(-50%, -50%) scale(1.2); background: #F59E0B; }
 
     /* 3D Myth Flip Cards */
-    .flip-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-    .flip-card {
-      perspective: 1000px;
-      height: 158px;
-      cursor: pointer;
-    }
-    .flip-inner {
-      position: relative;
-      width: 100%; height: 100%;
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-      transform-style: preserve-3d;
-    }
+    .flip-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .flip-card { perspective: 1000px; height: 152px; cursor: pointer; }
+    .flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); transform-style: preserve-3d; }
     .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
     .flip-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      border-radius: 15px;
-      padding: 15px 16px;
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: var(--shadow-card);
+      position: absolute; inset: 0; backface-visibility: hidden; border-radius: 15px;
+      padding: 14px 15px; border: 1px solid var(--border);
+      display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow-card);
     }
     .flip-front { background: var(--bg-card); }
-    .flip-back {
-      background: #1B3B36;
-      color: #F2F7F6;
-      transform: rotateY(180deg);
-      border-color: rgba(255,255,255,0.16);
+    .flip-back { background: #1B3B36; color: #F2F7F6; transform: rotateY(180deg); border-color: rgba(255,255,255,0.16); }
+
+    /* Teacher Showcase Media Grid (Slide 11) */
+    .teacher-media-grid {
+      display: grid;
+      grid-template-columns: 240px 1.25fr 0.72fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+    .mentor-photo-wrap {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-linen);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 290px;
+    }
+    .mentor-photo-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+    .teacher-video-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow-card);
+    }
+    .teacher-video-card video {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 11px;
+      background: #0F1318;
     }
 
     /* Bottom Floating Presenter Capsule */
     .bottom-capsule {
-      position: fixed;
-      bottom: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 160;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(20, 19, 17, 0.92);
-      color: #F4F0E8;
-      padding: 7px 12px;
-      border-radius: 999px;
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 160;
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(20, 19, 17, 0.92); color: #F4F0E8;
+      padding: 7px 12px; border-radius: 999px;
       border: 1px solid rgba(244,240,232,0.14);
       box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
       backdrop-filter: blur(12px);
     }
     .cap-btn {
-      appearance: none;
-      border: none;
-      background: rgba(255,255,255,0.08);
-      color: #F4F0E8;
-      font-family: var(--font-sans);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: background 0.18s ease;
-      white-space: nowrap;
+      appearance: none; border: none; background: rgba(255,255,255,0.08); color: #F4F0E8;
+      font-family: var(--font-sans); font-size: 12px; font-weight: 600;
+      padding: 6px 12px; border-radius: 999px; cursor: pointer;
+      transition: background 0.18s ease; white-space: nowrap;
     }
     .cap-btn:hover { background: rgba(255,255,255,0.18); }
-    .cap-counter {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      padding: 0 8px;
-      color: rgba(244,240,232,0.88);
-      white-space: nowrap;
-    }
+    .cap-counter { font-family: var(--font-mono); font-size: 11.5px; padding: 0 8px; color: rgba(244,240,232,0.88); white-space: nowrap; }
 
     /* Floating Voice Assist HUD */
     #voice-hud {
-      position: fixed;
-      top: 66px;
-      right: 20px;
-      width: 330px;
-      z-index: 180;
-      background: rgba(20, 19, 17, 0.95);
-      color: #F4F0E8;
-      border: 1px solid rgba(244,240,232,0.18);
-      border-radius: 18px;
-      padding: 14px 16px;
-      box-shadow: 0 18px 44px rgba(0,0,0,0.34);
-      backdrop-filter: blur(14px);
-      display: none;
-      flex-direction: column;
-      gap: 10px;
+      position: fixed; top: 66px; right: 20px; width: 345px; z-index: 180;
+      background: rgba(20, 19, 17, 0.96); color: #F4F0E8;
+      border: 1px solid rgba(244,240,232,0.18); border-radius: 18px;
+      padding: 13px 15px; box-shadow: 0 18px 44px rgba(0,0,0,0.34);
+      backdrop-filter: blur(14px); display: none; flex-direction: column; gap: 9px;
     }
     #voice-hud.open { display: flex; }
-    .hud-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      font-weight: 700;
-    }
+    .hud-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; gap: 6px; }
     .hud-transcript {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      background: rgba(255,255,255,0.07);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 10px;
-      padding: 8px 10px;
-      min-height: 38px;
-      color: #A7F3D0;
-      word-break: break-word;
+      font-family: var(--font-mono); font-size: 11px;
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px; padding: 8px 10px; min-height: 44px; max-height: 76px; overflow-y: auto;
+      color: #A7F3D0; word-break: break-word; line-height: 1.45;
     }
-    .hud-test-row {
-      display: flex;
-      gap: 6px;
-    }
+    .hud-test-row { display: flex; gap: 6px; }
     .hud-test-row input {
-      flex: 1;
-      background: rgba(255,255,255,0.09);
-      border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 8px;
-      padding: 6px 9px;
-      color: #fff;
-      font-size: 12px;
-      outline: none;
+      flex: 1; background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 8px; padding: 6px 9px; color: #fff; font-size: 12px; outline: none;
     }
 
-    /* Floating Hand Gesture HUD */
+    /* Floating Hand Gesture & Air-Mouse HUD */
     #gesture-hud {
-      position: fixed;
-      bottom: 76px;
-      right: 20px;
-      width: 280px;
-      z-index: 180;
-      background: rgba(20, 19, 17, 0.95);
-      color: #F4F0E8;
-      border: 1px solid rgba(244,240,232,0.18);
-      border-radius: 18px;
-      padding: 12px;
-      box-shadow: 0 18px 44px rgba(0,0,0,0.36);
-      display: none;
-      flex-direction: column;
-      gap: 8px;
+      position: fixed; bottom: 76px; right: 20px; width: 295px; z-index: 180;
+      background: rgba(20, 19, 17, 0.96); color: #F4F0E8;
+      border: 1px solid rgba(244,240,232,0.18); border-radius: 18px;
+      padding: 12px; box-shadow: 0 18px 44px rgba(0,0,0,0.36);
+      display: none; flex-direction: column; gap: 8px;
     }
     #gesture-hud.open { display: flex; }
     .cam-box {
-      position: relative;
-      width: 100%;
-      height: 155px;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #090A0C;
-      border: 1px solid rgba(255,255,255,0.12);
+      position: relative; width: 100%; height: 156px; border-radius: 12px;
+      overflow: hidden; background: #090A0C; border: 1px solid rgba(255,255,255,0.12);
     }
     #gesture-video, #gesture-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transform: scaleX(-1);
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1);
     }
     #gesture-dwell-ring {
-      position: absolute;
-      bottom: 8px; right: 8px;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(0,0,0,0.75);
-      color: #FDE68A;
+      position: absolute; bottom: 8px; right: 8px;
+      font-family: var(--font-mono); font-size: 10px; padding: 3px 8px;
+      border-radius: 999px; background: rgba(0,0,0,0.78); color: #FDE68A;
     }
-    .sim-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 5px;
+    #gesture-depth-bar-wrap {
+      position: absolute; bottom: 8px; left: 8px; width: 78px; height: 7px;
+      border-radius: 999px; background: rgba(255,255,255,0.18); overflow: hidden;
     }
+    #gesture-depth-bar { height: 100%; width: 25%; background: #38BDF8; transition: width 0.08s linear; }
+    .sim-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
     .sim-gesture-btn {
-      font-size: 10.5px;
-      padding: 5px 4px;
-      border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.16);
-      background: rgba(255,255,255,0.08);
-      color: #F4F0E8;
-      cursor: pointer;
+      font-size: 10.5px; padding: 5px 4px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.08);
+      color: #F4F0E8; cursor: pointer;
     }
     .sim-gesture-btn:hover { background: rgba(255,255,255,0.18); }
 
     /* Slide Overview Modal */
     #slide-grid-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 250;
-      background: rgba(16, 15, 13, 0.78);
-      backdrop-filter: blur(10px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 28px;
+      position: fixed; inset: 0; z-index: 250;
+      background: rgba(16, 15, 13, 0.78); backdrop-filter: blur(10px);
+      display: none; align-items: center; justify-content: center; padding: 28px;
     }
     #slide-grid-modal.open { display: flex; }
     .grid-modal-box {
-      background: var(--bg-ivory);
-      color: var(--ink);
-      width: min(1040px, 100%);
-      max-height: 85vh;
-      overflow-y: auto;
-      border-radius: 22px;
-      padding: 24px;
-      border: 1px solid var(--border);
+      background: var(--bg-ivory); color: var(--ink);
+      width: min(1040px, 100%); max-height: 85vh; overflow-y: auto;
+      border-radius: 22px; padding: 24px; border: 1px solid var(--border);
     }
-    #slide-grid-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 12px;
-      margin-top: 16px;
-    }
+    #slide-grid-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 16px; }
     .grid-item {
-      text-align: left;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      cursor: pointer;
+      text-align: left; background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px; cursor: pointer;
       transition: transform 0.18s ease, border-color 0.18s ease;
     }
     .grid-item:hover { transform: translateY(-2px); border-color: var(--crimson); }
     .grid-item.current { border-color: var(--crimson); background: var(--crimson-soft); }
 
-    /* Teacher Portrait Frame */
-    .mentor-photo-wrap {
-      width: 240px;
-      height: 290px;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-linen);
-      box-shadow: var(--shadow-card);
-      position: relative;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .mentor-photo-wrap img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      object-position: center top;
-    }
-
-    @media (max-width: 1020px) {
+    @media (max-width: 1040px) {
       .slide { padding: 72px 18px 88px; }
-      .split-3d, .grid-2, .grid-3, .grid-4, .flip-grid { grid-template-columns: 1fr; }
+      .split-3d, .grid-2, .grid-3, .flip-grid, .teacher-media-grid { grid-template-columns: 1fr; }
       .viewport-3d { min-height: 360px; }
       .brand-meta { display: none; }
       .stat-row { grid-template-columns: repeat(2, 1fr); }
@@ -810,6 +627,9 @@
 <body>
   <div id="top-progress-wrap"><div id="top-progress-bar"></div></div>
 
+  <!-- 1-Finger Air Mouse Virtual Cursor -->
+  <div id="air-cursor" aria-hidden="true"><div class="air-core"></div></div>
+
   <!-- Top Persistent Bar -->
   <header class="top-bar">
     <div class="brand-pill">
@@ -818,57 +638,58 @@
       <span class="brand-meta">Vedant Sharma • Group 22 • AZMU</span>
     </div>
     <div class="assist-bar">
-      <button id="btn-voice-toggle" class="pill-btn" title="Toggle Voice Assist (say: next, previous, preview slide, zoom in, spread out)">
+      <button id="btn-voice-toggle" class="pill-btn" title="Continuous Speech Voice Assist">
         <span id="voice-status-dot" class="status-dot"></span>🎙️ Voice Assist
       </button>
-      <button id="btn-gesture-toggle" class="pill-btn" title="Toggle Hand Gesture Control (Open Palm = Zoom In, Fist = Zoom Out)">
-        <span id="gesture-status-dot" class="status-dot"></span>✋ Hand Control
+      <button id="btn-gesture-toggle" class="pill-btn" title="1-Finger Air Mouse + 3D & Slide Hand Gestures">
+        <span id="gesture-status-dot" class="status-dot"></span>✋ Air Mouse &amp; Hand
       </button>
       <button id="btn-replay-words" class="pill-btn" title="Replay all-sides word assembly (R)">↺ Words</button>
       <button id="btn-fullscreen" class="pill-btn" title="Fullscreen (F)">⛶</button>
     </div>
   </header>
 
-  <!-- Floating Voice Assist HUD -->
+  <!-- Floating Continuous Voice Assist HUD -->
   <aside id="voice-hud" aria-live="polite">
     <div class="hud-head">
-      <span>🎙️ Voice Assist Engine</span>
+      <span>🎙️ Continuous Voice Assist</span>
       <span id="voice-state-badge" class="tag">Idle</span>
       <button id="btn-voice-close" class="cap-btn" style="padding:2px 8px;">✕</button>
     </div>
-    <div id="voice-live-transcript" class="hud-transcript">Click "Voice Assist" and speak: "next slide", "previous", "preview slide", "zoom in", "spread out", "add heart"...</div>
-    <div id="voice-error-hint" style="font-size:11px;color:#CBD5E1;line-height:1.45;">
-      Say: <b>next / next slide</b> • <b>previous / preview slide</b> • <b>slide 1–12</b> • <b>zoom in / out</b> • <b>spread out / emerge</b> • <b>add / remove heart</b>
+    <div id="voice-live-transcript" class="hud-transcript">Speak naturally while presenting — say "next", "next slide", "previous", "preview slide", "zoom in", "spread out", "add kidney", or "slide 3" mid-sentence.</div>
+    <div id="voice-error-hint" style="font-size:10.8px;color:#CBD5E1;line-height:1.45;">
+      <b>Continuous Mode:</b> Only newly spoken words are scanned so you can lecture uninterrupted and drop commands anytime.
     </div>
     <div class="hud-test-row">
-      <input id="voice-test-input" type="text" placeholder="Type command to test (e.g. next slide)" />
+      <input id="voice-test-input" type="text" placeholder="Test phrase (e.g. so now next slide)" />
       <button id="voice-test-run" class="cap-btn" style="background:var(--teal);">Run</button>
     </div>
   </aside>
 
-  <!-- Floating Hand Gesture HUD -->
+  <!-- Floating Hand Gesture & Air-Mouse HUD -->
   <aside id="gesture-hud">
     <div class="hud-head">
-      <span>✋ Hand Gesture Control</span>
+      <span>✋ Air Mouse &amp; 3D Gestures</span>
       <span id="gesture-state-badge" class="tag">Off</span>
       <button id="btn-gesture-close" class="cap-btn" style="padding:2px 8px;">✕</button>
     </div>
     <div class="cam-box">
       <video id="gesture-video" autoplay playsinline muted></video>
       <canvas id="gesture-canvas"></canvas>
+      <div id="gesture-depth-bar-wrap" title="Push-forward click depth"><div id="gesture-depth-bar"></div></div>
       <div id="gesture-dwell-ring">Ready</div>
     </div>
-    <div id="gesture-action-label" style="font-size:11.5px;color:#E2E8F0;line-height:1.4;">
-      <b>Open Palm:</b> Zoom In • <b>Closed Fist:</b> Zoom Out<br/>
-      <b>1 Finger:</b> Rotate 3D • <b>Pinch:</b> Spread / Emerge<br/>
-      <b>2 Fingers (hold):</b> Next • <b>3 Fingers (hold):</b> Prev
+    <div id="gesture-action-label" style="font-size:11px;color:#E2E8F0;line-height:1.45;">
+      <b>☝️ 1 Finger:</b> Air Mouse • <b>Push Forward/Back:</b> Click!<br/>
+      <b>🤏 Pinch + Move:</b> Rotate/Move 3D • <b>🖐 / ✊:</b> Zoom In/Out<br/>
+      <b>✌️ 2 Fingers:</b> Next • <b>🤟 3 Fingers:</b> Prev • <b>🙌 2 Hands:</b> Spread
     </div>
     <div class="sim-row">
       <button class="sim-gesture-btn" data-sim="prev">🤟 Prev</button>
       <button class="sim-gesture-btn" data-sim="next">✌️ Next</button>
       <button class="sim-gesture-btn" data-sim="zoomIn">🖐 Zoom+</button>
       <button class="sim-gesture-btn" data-sim="zoomOut">✊ Zoom−</button>
-      <button class="sim-gesture-btn" data-sim="spread">🤏 Spread</button>
+      <button class="sim-gesture-btn" data-sim="spread">🙌 Spread</button>
       <button class="sim-gesture-btn" data-sim="emerge">🧲 Emerge</button>
     </div>
   </aside>
@@ -894,12 +715,12 @@
     <section class="slide active" data-slide="1" data-title="Overview & Clinical Thesis">
       <div class="slide-inner">
         <div class="grid-2" style="align-items:center;gap:34px;">
-          <div style="display:flex;flex-direction:column;gap:18px;">
+          <div style="display:flex;flex-direction:column;gap:16px;">
             <div class="eyebrow kinetic">Department of Normal Physiology • Asian International University (AZMU)</div>
             <h1 class="display-title kinetic"><em>Tuberculosis</em>: Pulmonary Anatomy, Respiratory Physiology &amp; Global Prevention</h1>
             <div class="hairline"></div>
             <p class="lead-copy kinetic">
-              An interactive clinical monograph exploring <strong>Mycobacterium tuberculosis</strong> from macro-thoracic lung mechanics down to the <strong>0.5 µm alveolar-capillary gas exchange barrier</strong>—paired with real-time 3D organ dissection, spirometry, diagnosis, DOTS pharmacology, and airborne prevention.
+              An interactive clinical monograph exploring <strong>Mycobacterium tuberculosis</strong> from macro-thoracic lung mechanics and extrapulmonary renal spread down to the <strong>0.5 µm alveolar-capillary gas exchange barrier</strong>—with real-time 3D cutaway inspection, continuous voice navigation, and 1-finger Air Mouse control.
             </p>
             <div class="stat-row">
               <div class="stat-box"><div class="stat-k">Global Burden</div><div class="stat-v crimson">10.8M / yr</div></div>
@@ -907,7 +728,7 @@
               <div class="stat-box"><div class="stat-k">Alveolar Area</div><div class="stat-v">~70 m²</div></div>
               <div class="stat-box"><div class="stat-k">DOTS Cure Rate</div><div class="stat-v teal">&gt;85–90%</div></div>
             </div>
-            <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:4px;">
+            <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">
               <div class="card" style="padding:12px 16px;flex:1;min-width:220px;">
                 <div class="stat-k">Presented By</div>
                 <div style="font-family:var(--font-serif);font-size:19px;font-weight:700;">Vedant Sharma — Group 22</div>
@@ -921,8 +742,8 @@
             </div>
           </div>
 
-          <div class="card" style="padding:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;">
-            <svg viewBox="0 0 380 360" style="width:100%;max-width:360px;height:auto;" aria-label="Architectural Thoracic Respiratory Tree Diagram">
+          <div class="card" style="padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;">
+            <svg viewBox="0 0 380 360" style="width:100%;max-width:355px;height:auto;" aria-label="Thoracic Respiratory Tree Diagram">
               <defs>
                 <linearGradient id="lungR" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0%" stop-color="#D98A82" stop-opacity="0.32"/>
@@ -933,27 +754,21 @@
                   <stop offset="100%" stop-color="#246359" stop-opacity="0.1"/>
                 </linearGradient>
               </defs>
-              <!-- Trachea & Cartilage Rings -->
               <rect x="178" y="22" width="24" height="96" rx="10" fill="#EAE4D8" stroke="#181614" stroke-width="1.6"/>
               <g stroke="#5A554E" stroke-width="1.5">
                 <line x1="181" y1="36" x2="199" y2="36"/><line x1="181" y1="48" x2="199" y2="48"/>
                 <line x1="181" y1="60" x2="199" y2="60"/><line x1="181" y1="72" x2="199" y2="72"/>
                 <line x1="181" y1="84" x2="199" y2="84"/><line x1="181" y1="96" x2="199" y2="96"/>
               </g>
-              <!-- Right Lung (3 Lobes, Apical TB Focus) -->
               <path d="M172 118 C135 88 76 112 58 176 C42 232 52 294 82 308 C118 320 158 304 170 278 Z" fill="url(#lungR)" stroke="#9B2B2B" stroke-width="1.8"/>
               <path d="M62 204 Q118 200 170 218" fill="none" stroke="#9B2B2B" stroke-width="1.1" stroke-dasharray="4 4"/>
               <path d="M74 264 Q122 246 169 252" fill="none" stroke="#9B2B2B" stroke-width="1.1" stroke-dasharray="4 4"/>
-              <!-- Apical Cavity Callout -->
               <circle cx="116" cy="144" r="16" fill="rgba(155,43,43,0.22)" stroke="#9B2B2B" stroke-width="1.6"/>
               <circle cx="116" cy="144" r="6" fill="#9B2B2B"/>
-              <!-- Left Lung (2 Lobes, Healthy Reference) -->
               <path d="M208 118 C245 88 304 112 322 176 C338 232 328 294 298 308 C264 320 228 300 218 268 C226 244 214 226 208 214 Z" fill="url(#lungL)" stroke="#246359" stroke-width="1.8"/>
               <path d="M214 214 Q268 238 314 266" fill="none" stroke="#246359" stroke-width="1.1" stroke-dasharray="4 4"/>
-              <!-- Bronchial Tree -->
               <path d="M190 112 L152 152 M152 152 L116 144 M152 152 L118 196 M152 152 L134 248" fill="none" stroke="#181614" stroke-width="2" stroke-linecap="round"/>
               <path d="M190 112 L228 152 M228 152 L268 148 M228 152 L264 202 M228 152 L248 256" fill="none" stroke="#181614" stroke-width="2" stroke-linecap="round"/>
-              <!-- Annotations -->
               <text x="16" y="138" font-family="JetBrains Mono" font-size="9.5" fill="#9B2B2B" font-weight="600">WEST ZONE 1</text>
               <text x="16" y="150" font-family="JetBrains Mono" font-size="8.5" fill="#5A554E">High PAO₂ • Apical TB</text>
               <text x="256" y="102" font-family="JetBrains Mono" font-size="9.5" fill="#246359" font-weight="600">NORMAL LUNG</text>
@@ -961,23 +776,24 @@
               <text x="190" y="344" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#5A554E">FIG 1.1 — PULMONARY ARCHITECTURE &amp; APICAL PREDILECTION</text>
             </svg>
             <div style="font-size:12px;color:var(--ink-muted);text-align:center;">
-              Navigate with <b>← / →</b> keys, <b>🎙️ Voice Assist</b> ("next slide", "preview slide"), or <b>✋ Hand Gestures</b>.
+              Hands-free presenting: <b>🎙️ Continuous Voice</b> + <b>☝️ 1-Finger Air Mouse</b> (push forward/back to click).
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 02: 3D PRIMARY LUNGS EXPLORER ==================== -->
-    <section class="slide alt" data-slide="2" data-title="3D Human Lungs & TB Stages">
+    <!-- ==================== SLIDE 02: 3D PRIMARY LUNGS + OPTIONAL HEART & KIDNEY ==================== -->
+    <section class="slide alt" data-slide="2" data-title="3D Human Lungs & Cutaway Lab">
       <div class="slide-inner">
         <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;">
           <div>
             <div class="eyebrow kinetic">Interactive 3D Organ Lab • NIH HuBMAP Visible Human Reference</div>
-            <h2 class="slide-heading kinetic">Primary 3D <em>Human Lungs</em> Explorer</h2>
+            <h2 class="slide-heading kinetic">Primary 3D <em>Human Lungs</em> &amp; Cutaway Dissection</h2>
           </div>
           <div class="btn-row">
             <button id="btn-toggle-heart" class="ui-btn teal">+ Add Heart</button>
+            <button id="btn-toggle-kidney" class="ui-btn teal">+ Add Kidney (Renal TB)</button>
             <label class="ui-btn subtle" style="cursor:pointer;">
               ⬆ Load .GLB <input id="lungs-glb-input" type="file" accept=".glb,.gltf" hidden />
             </label>
@@ -988,24 +804,17 @@
         <div class="split-3d">
           <div id="lungs-canvas-wrap" class="viewport-3d">
             <div class="vp-overlay-top">
-              <span id="lungs-load-badge" class="vp-badge">Loading NIH HuBMAP VH_M_Lung.glb…</span>
-              <span class="vp-badge">Lungs Primary • Heart Optional</span>
+              <span id="lungs-load-badge" class="vp-badge">Fetching NIH HuBMAP VH_M_Lung.glb…</span>
+              <span class="vp-badge">Lungs Primary • Heart &amp; Kidney Optional</span>
             </div>
             <div class="vp-overlay-bottom">
-              <span class="vp-hint">Drag: 360° Rotate • Scroll / Palm-Fist: Zoom • Pinch: Spread/Emerge</span>
+              <span class="vp-hint">🤏 Pinch+Move: Rotate 3D • 🖐/✊: Zoom • Select Cutaway Zones on right to inspect deeply</span>
             </div>
           </div>
 
           <div class="card ctrl-panel">
-            <div>
-              <div class="card-title">Pulmonary Dissection &amp; TB State <span class="tag crimson">Live 3D</span></div>
-              <p style="font-size:12.5px;color:var(--ink-muted);line-height:1.5;">
-                Inspect the anatomical lobes, bronchial bifurcation, and pleural surface. Toggle TB stages to observe cavitary destruction, pleural compliance loss, and tachypnea.
-              </p>
-            </div>
-
             <div class="ctrl-group">
-              <div class="ctrl-label"><span>Clinical TB Stage</span></div>
+              <div class="ctrl-label"><span>Clinical TB Stage</span><span class="tag crimson">Live 3D</span></div>
               <div id="lungs-stage-btns" class="btn-row">
                 <button class="ui-btn teal active stage-btn" data-stage="healthy">Healthy</button>
                 <button class="ui-btn stage-btn" data-stage="ghon">Primary Ghon</button>
@@ -1015,26 +824,36 @@
             </div>
 
             <div class="ctrl-group">
-              <div class="ctrl-label"><span>Spread Out ↔ Emerge Lobes</span><span id="lungs-spread-val" class="mono">0%</span></div>
+              <div class="ctrl-label"><span>Spread Out ↔ Emerge Organs</span><span id="lungs-spread-val" class="mono">0%</span></div>
               <input id="lungs-spread-slider" type="range" min="0" max="100" value="0" />
             </div>
 
             <div class="ctrl-group">
-              <div class="ctrl-label"><span>Camera Zoom (Hand Palm / Fist)</span><span class="mono">Explore</span></div>
-              <input id="lungs-zoom-slider" type="range" min="18" max="65" value="38" />
-            </div>
-
-            <div class="ctrl-group">
               <div class="ctrl-label">
-                <span>Anatomical Cross-Section Cutaway</span>
+                <span>Open Cutaway Section</span>
                 <select id="lungs-cut-axis" style="font-size:11px;border-radius:6px;padding:2px 6px;border:1px solid var(--border-strong);">
-                  <option value="none">Off</option>
-                  <option value="z">Coronal Cut</option>
-                  <option value="x">Sagittal Cut</option>
-                  <option value="y">Axial Cut</option>
+                  <option value="none">Closed (Exterior)</option>
+                  <option value="z">Coronal Cutaway (Front)</option>
+                  <option value="x">Sagittal Cutaway (Side)</option>
+                  <option value="y">Axial Cutaway (Top)</option>
                 </select>
               </div>
-              <input id="lungs-cut-slider" type="range" min="-100" max="100" value="100" />
+              <input id="lungs-cut-slider" type="range" min="-60" max="90" value="45" />
+            </div>
+
+            <!-- Selectable Deep-Inspection Cutaway Regions -->
+            <div class="cutaway-inspector">
+              <div class="ctrl-label"><span>🔍 Deep-Inspect Cutaway Structures</span><span class="mono">Click to Zoom</span></div>
+              <div class="hotspot-bar" id="lungs-hotspot-bar">
+                <button class="hotspot-chip active" data-lfocus="overview">Full Thorax</button>
+                <button class="hotspot-chip" data-lfocus="apex">Apical Cavity</button>
+                <button class="hotspot-chip" data-lfocus="bronchi">Bronchial Tree</button>
+                <button class="hotspot-chip" data-lfocus="hilum">Hilar Nodes</button>
+                <button class="hotspot-chip" data-lfocus="kidney">Renal TB (Kidney)</button>
+              </div>
+              <div id="lungs-hotspot-detail" class="hotspot-detail">
+                <b>Full Thoracic View:</b> Right lung has 3 lobes (upper, middle, lower); left lung has 2 lobes with cardiac notch. Select any structure above to open the cutaway and zoom in deeply.
+              </div>
             </div>
 
             <div class="stat-row" style="grid-template-columns:repeat(2,1fr);">
@@ -1048,13 +867,13 @@
       </div>
     </section>
 
-    <!-- ==================== SLIDE 03: 3D ALVEOLAR ACINUS & FLOWING RBCs ==================== -->
-    <section class="slide" data-slide="3" data-title="3D Alveoli, Capillaries & RBCs">
+    <!-- ==================== SLIDE 03: ULTRA-REALISTIC 3D ALVEOLAR ACINUS & FLOWING RBCs ==================== -->
+    <section class="slide" data-slide="3" data-title="3D Alveoli, Barrier & Flowing RBCs">
       <div class="slide-inner">
         <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;">
           <div>
-            <div class="eyebrow teal kinetic">Micro-Anatomical 5-Layer PBR Dissection • Gas Exchange &amp; Granuloma</div>
-            <h2 class="slide-heading kinetic">3D <em>Alveolar Acinus</em> &amp; Flowing Red Blood Cells</h2>
+            <div class="eyebrow teal kinetic">Micro-Anatomical 5-Layer PBR Acinus • Trilaminar Barrier &amp; 160 Flowing RBCs</div>
+            <h2 class="slide-heading kinetic">Realistic 3D <em>Alveolar Acinus</em> &amp; Deep Cutaway Lab</h2>
           </div>
           <div class="btn-row">
             <label class="ui-btn subtle" style="cursor:pointer;">
@@ -1067,24 +886,17 @@
         <div class="split-3d">
           <div id="alveoli-canvas-wrap" class="viewport-3d">
             <div class="vp-overlay-top">
-              <span id="alveoli-load-badge" class="vp-badge">5-Layer Anatomical PBR Alveolus • 140 Flowing RBCs</span>
-              <span class="vp-badge">Venous Indigo → Arterial Scarlet</span>
+              <span id="alveoli-load-badge" class="vp-badge">Sculpted Voronoi Alveoli • 160 Biconcave RBCs • Elastic Mesh</span>
+              <span class="vp-badge">Deoxy-Hb Indigo → Oxy-Hb Scarlet</span>
             </div>
             <div class="vp-overlay-bottom">
-              <span class="vp-hint">Scroll / Palm-Fist: Zoom Inside Alveolus • Spread Slider: Explode 5 Tissue Layers</span>
+              <span class="vp-hint">🤏 Pinch+Move: Rotate • 🖐/✊: Zoom • Click Cutaway Regions on right to dive inside the alveolus</span>
             </div>
           </div>
 
           <div class="card ctrl-panel">
-            <div>
-              <div class="card-title">Alveolar-Capillary Barrier <span class="tag">Fick's Law</span></div>
-              <p id="alveoli-stage-desc" style="font-size:12.5px;color:var(--ink-muted);line-height:1.5;">
-                Normal respiratory acinus: thin Type I pneumocytes, surfactant-producing Type II cells, Pores of Kohn, and biconcave RBCs oxygenating across a 0.5 µm membrane.
-              </p>
-            </div>
-
             <div class="ctrl-group">
-              <div class="ctrl-label"><span>Alveolar TB Pathogenesis Stage</span></div>
+              <div class="ctrl-label"><span>Alveolar TB Pathogenesis Stage</span><span class="tag">Fick's Law</span></div>
               <div id="alveoli-stage-btns" class="btn-row">
                 <button class="ui-btn teal active alv-stage-btn" data-alv-stage="0">Healthy Exchange</button>
                 <button class="ui-btn alv-stage-btn" data-alv-stage="1">Bacilli + Macrophage</button>
@@ -1094,18 +906,29 @@
             </div>
 
             <div class="ctrl-group">
-              <div class="ctrl-label"><span>Spread Out ↔ Emerge 5 Layers</span><span id="alveoli-spread-val" class="mono">0%</span></div>
+              <div class="ctrl-label"><span>Spread Out ↔ Emerge 5 Tissue Layers</span><span id="alveoli-spread-val" class="mono">0%</span></div>
               <input id="alveoli-spread-slider" type="range" min="0" max="100" value="0" />
             </div>
 
             <div class="ctrl-group">
-              <div class="ctrl-label"><span>Microscope Zoom (Palm / Fist)</span><span class="mono">0.5 µm Scale</span></div>
-              <input id="alveoli-zoom-slider" type="range" min="22" max="75" value="46" />
+              <div class="ctrl-label"><span>Open Alveolar Cutaway Wall</span><span id="alveoli-cut-val" class="mono">55%</span></div>
+              <input id="alveoli-cut-slider" type="range" min="0" max="100" value="55" />
             </div>
 
-            <div class="ctrl-group">
-              <div class="ctrl-label"><span>Cutaway Primary Alveolus Wall</span><span class="mono">Interior</span></div>
-              <input id="alveoli-cut-slider" type="range" min="0" max="100" value="45" />
+            <!-- Selectable Deep-Inspection Cutaway Regions inside the Alveolus -->
+            <div class="cutaway-inspector">
+              <div class="ctrl-label"><span>🔬 Select Cutaway Feature to Inspect Deeply</span></div>
+              <div class="hotspot-bar" id="alveoli-hotspot-bar">
+                <button class="hotspot-chip active" data-afocus="acinus">Full Acinus</button>
+                <button class="hotspot-chip" data-afocus="barrier">0.5 µm Barrier</button>
+                <button class="hotspot-chip" data-afocus="rbc">Capillary RBCs</button>
+                <button class="hotspot-chip" data-afocus="type2">Type II Surfactant</button>
+                <button class="hotspot-chip" data-afocus="pores">Pores of Kohn</button>
+                <button class="hotspot-chip" data-afocus="granuloma">TB Granuloma</button>
+              </div>
+              <div id="alveoli-hotspot-detail" class="hotspot-detail">
+                <b>Respiratory Acinus:</b> Terminal bronchiole wrapped in smooth muscle opening into polyhedral alveoli encircled by elastic fibers and an anastomosing pulmonary capillary plexus.
+              </div>
             </div>
 
             <div class="stat-row" style="grid-template-columns:repeat(2,1fr);">
@@ -1133,7 +956,7 @@
         <div class="grid-2">
           <div class="card" style="display:flex;flex-direction:column;gap:14px;">
             <div class="card-title">Live Airborne Droplet Nuclei Simulator <span class="tag crimson">Interactive</span></div>
-            <canvas id="aerosol-canvas" width="560" height="250" style="width:100%;height:245px;border-radius:14px;background:#12161B;border:1px solid var(--border);"></canvas>
+            <canvas id="aerosol-canvas" width="560" height="245" style="width:100%;height:240px;border-radius:14px;background:#12161B;border:1px solid var(--border);"></canvas>
             <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;font-size:12.5px;">
               <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" id="chk-n95" /> <b>N95 / FFP2 Respirator</b> (−95%)</label>
               <label style="display:flex;align-items:center;gap:7px;cursor:pointer;"><input type="checkbox" id="chk-vent" /> <b>Cross-Ventilation ≥12 ACH</b></label>
@@ -1235,7 +1058,7 @@
             </div>
             <div id="symp-score-box" class="stat-box" style="margin-top:auto;">
               <div class="stat-k">Triage Guidance</div>
-              <div style="font-size:13px;margin-top:4px;">Check symptoms above to simulate WHO screening advice. Remember extrapulmonary TB can also affect <b>pleura, lymph nodes (scrofula), spine (Pott's disease), and meninges</b>.</div>
+              <div style="font-size:13px;margin-top:4px;">Check symptoms above to simulate WHO screening advice. Extrapulmonary TB also involves <b>pleura, lymph nodes, kidneys (sterile pyuria), spine (Pott's disease), and meninges</b>.</div>
             </div>
           </div>
         </div>
@@ -1263,7 +1086,7 @@
                 <button class="ui-btn spiro-mode-btn" data-mode="obstructive">Post-TB Obstructive</button>
               </div>
             </div>
-            <canvas id="spiro-canvas" width="560" height="310" style="width:100%;height:300px;background:#FAF8F3;border-radius:12px;border:1px solid var(--border);"></canvas>
+            <canvas id="spiro-canvas" width="560" height="305" style="width:100%;height:295px;background:#FAF8F3;border-radius:12px;border:1px solid var(--border);"></canvas>
           </div>
 
           <div class="card" style="display:flex;flex-direction:column;gap:14px;">
@@ -1276,7 +1099,7 @@
             </div>
             <ul style="padding-left:18px;font-size:13.5px;line-height:1.65;">
               <li><b>Normal Loop:</b> Sharp Peak Expiratory Flow (PEF ~9 L/s), linear descending limb, symmetric semicircular inspiratory curve.</li>
-              <li><b>TB Restrictive Pattern:</b> Fibrotic scarring reduces Total Lung Capacity (TLC) and FVC; loop shifts right ("witch's hat") while <b>FEV₁/FVC stays normal or rises (&ge;80%)</b>.</li>
+              <li><b>TB Restrictive Pattern:</b> Fibrotic scarring reduces Total Lung Capacity (TLC) and FVC; loop shifts right while <b>FEV₁/FVC stays normal or rises (&ge;80%)</b>.</li>
               <li><b>Post-TB Obstructive Pattern:</b> Airway distortion causes concave "scooped-out" expiratory flow, air trapping (↑ RV), and <b>FEV₁/FVC &lt; 70%</b>.</li>
             </ul>
           </div>
@@ -1299,27 +1122,21 @@
           </div>
         </div>
 
-        <!-- Tab 1: Chest X-Ray -->
         <div class="dx-panel grid-2" data-dx-panel="cxr">
           <div class="cxr-stage">
             <svg viewBox="0 0 340 300" style="width:100%;max-width:340px;height:auto;opacity:0.9;">
               <ellipse cx="170" cy="152" rx="125" ry="128" fill="#131920" stroke="#334155" stroke-width="2"/>
               <path d="M162 42 C110 42 74 96 70 175 C68 230 96 254 152 248 Z" fill="#0B0F14" stroke="#475569" stroke-width="1.5"/>
               <path d="M178 42 C230 42 266 96 270 175 C272 230 242 256 188 242 Z" fill="#0B0F14" stroke="#475569" stroke-width="1.5"/>
-              <!-- Spine & Cardiac Shadow -->
               <rect x="160" y="25" width="20" height="245" rx="6" fill="#273240"/>
               <path d="M164 155 C195 150 226 188 214 234 C194 246 164 238 158 215 Z" fill="#334155" opacity="0.88"/>
-              <!-- Apical Cavity Opacity -->
               <circle cx="116" cy="86" r="18" fill="rgba(226,232,240,0.28)" stroke="#E2E8F0" stroke-width="2"/>
               <circle cx="116" cy="86" r="8" fill="#090D12"/>
-              <!-- Hilar Node -->
               <ellipse cx="144" cy="144" rx="14" ry="18" fill="rgba(203,213,225,0.34)"/>
-              <!-- Miliary Dots -->
               <g fill="#CBD5E1" opacity="0.55">
                 <circle cx="215" cy="96" r="2"/><circle cx="232" cy="112" r="2"/><circle cx="204" cy="128" r="2"/>
                 <circle cx="242" cy="146" r="2"/><circle cx="222" cy="166" r="2"/><circle cx="248" cy="182" r="2"/>
               </g>
-              <!-- Pleural Effusion Meniscus -->
               <path d="M72 214 Q102 228 148 246 L94 252 Q70 246 72 214 Z" fill="rgba(203,213,225,0.45)"/>
             </svg>
             <button class="cxr-pin active" data-cxr="cavity" style="left:36%;top:29%;">1</button>
@@ -1333,11 +1150,10 @@
             <p id="cxr-info-desc" style="font-size:14.5px;line-height:1.68;color:var(--ink);">
               Thick-walled radiolucent cavity with surrounding patchy consolidation in the apical-posterior segment of the right upper lobe—classic hallmark of post-primary infectious pulmonary TB driven by high apical P<sub>A</sub>O₂.
             </p>
-            <div style="font-size:12px;color:var(--ink-muted);">Click numbered pins <b>1–4</b> on the radiograph to inspect Hilar Lymphadenopathy, Miliary Nodules, and Pleural Effusion.</div>
+            <div style="font-size:12px;color:var(--ink-muted);">Click (or Air-Mouse tap) numbered pins <b>1–4</b> to inspect Hilar Lymphadenopathy, Miliary Nodules, and Pleural Effusion.</div>
           </div>
         </div>
 
-        <!-- Tab 2: Mantoux Simulator -->
         <div class="dx-panel grid-2" data-dx-panel="mantoux" style="display:none;">
           <div class="card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;">
             <div style="width:100%;height:170px;border-radius:16px;background:linear-gradient(135deg,#F3D5BE,#E4BC9E);position:relative;display:grid;place-items:center;border:1px solid var(--border);">
@@ -1360,7 +1176,6 @@
           </div>
         </div>
 
-        <!-- Tab 3: AFB & GeneXpert -->
         <div class="dx-panel grid-2" data-dx-panel="micro" style="display:none;">
           <div class="card">
             <div class="card-title">Ziehl-Neelsen Acid-Fast Microscopy <span class="tag crimson">Sputum AFB</span></div>
@@ -1475,7 +1290,7 @@
 
           <div class="flip-card"><div class="flip-inner">
             <div class="flip-face flip-front"><span class="tag crimson">Myth #3 • Click to Flip</span><p style="font-weight:600;font-size:13.5px;">"Tuberculosis only infects the lungs."</p><span style="font-size:11px;color:var(--ink-muted);">Tap for medical fact →</span></div>
-            <div class="flip-face flip-back"><span class="tag" style="background:rgba(255,255,255,0.16);color:#fff;">Fact</span><p style="font-size:13px;line-height:1.5;">Extrapulmonary TB (~15–20%) affects lymph nodes, pleura, spine (Pott's disease), kidneys, and meninges.</p></div>
+            <div class="flip-face flip-back"><span class="tag" style="background:rgba(255,255,255,0.16);color:#fff;">Fact</span><p style="font-size:13px;line-height:1.5;">Extrapulmonary TB (~15–20%) affects lymph nodes, pleura, kidneys, spine (Pott's disease), and meninges.</p></div>
           </div></div>
 
           <div class="flip-card"><div class="flip-inner">
@@ -1496,33 +1311,49 @@
       </div>
     </section>
 
-    <!-- ==================== SLIDE 11: ARCHIVAL MENTOR TRIBUTE ==================== -->
+    <!-- ==================== SLIDE 11: FACULTY DEDICATION WITH PHOTO + BOTH MP4 VIDEOS ==================== -->
     <section class="slide" data-slide="11" data-title="Faculty Dedication">
       <div class="slide-inner">
-        <div class="card" style="padding:32px;display:flex;gap:30px;align-items:center;flex-wrap:wrap;">
-          <div class="mentor-photo-wrap">
-            <img src="./13376.jpg" alt="Ykyval Taalaibekovna Taalaibekova" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
-            <div style="display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;color:var(--ink-muted);">
-              <div style="font-size:42px;margin-bottom:8px;">🏛️</div>
-              <div style="font-family:var(--font-serif);font-size:18px;font-weight:700;color:var(--ink);">Department of Normal Physiology</div>
-              <div style="font-size:11px;margin-top:4px;">Asian International University</div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;">
+          <div>
+            <div class="eyebrow teal kinetic">Academic Acknowledgement • Best Teacher of Central Asia</div>
+            <h2 class="slide-heading kinetic" style="font-size:clamp(1.85rem,3vw,2.65rem);"><em>Ykyval Taalaibekovna Taalaibekova</em></h2>
+            <div style="font-family:var(--font-serif);font-size:18px;color:var(--ink-muted);font-style:italic;">
+              Таалайбекова Ыкывал Таалайбековна • Department of Normal Physiology • AZMU
             </div>
           </div>
-          <div style="flex:1;min-width:260px;display:flex;flex-direction:column;gap:12px;">
-            <div class="eyebrow teal kinetic">Academic Acknowledgement • Department of Normal Physiology</div>
-            <h2 class="slide-heading kinetic" style="font-size:clamp(1.9rem,3.2vw,2.75rem);"><em>Ykyval Taalaibekovna Taalaibekova</em></h2>
-            <div style="font-family:var(--font-serif);font-size:19px;color:var(--ink-muted);font-style:italic;">
-              Таалайбекова Ыкывал Таалайбековна • Asian International University (AZMU), Kyrgyzstan
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <span class="tag">Normal Physiology</span>
+            <span class="tag crimson">Group 22 • MBBS</span>
+            <span class="tag amber">Vedant Sharma</span>
+          </div>
+        </div>
+
+        <div class="teacher-media-grid">
+          <div class="mentor-photo-wrap">
+            <img src="./13376.jpg" alt="Ykyval Taalaibekovna Taalaibekova" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+            <div style="display:none;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center;color:var(--ink-muted);">
+              <div style="font-size:38px;margin-bottom:8px;">🏛️</div>
+              <div style="font-family:var(--font-serif);font-size:17px;font-weight:700;color:var(--ink);">Upload 13376.jpg</div>
             </div>
-            <div class="hairline"></div>
-            <p class="lead-copy kinetic">
-              With sincere gratitude for inspiring first-year MBBS students to bridge foundational <strong>Normal Physiology</strong> with real-world preventive medicine and public health awareness.
-            </p>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;">
-              <span class="tag">Normal Physiology</span>
-              <span class="tag crimson">Group 22 • MBBS</span>
-              <span class="tag amber">Prepared by Vedant Sharma</span>
+          </div>
+
+          <div class="teacher-video-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-family:var(--font-serif);font-size:17px;font-weight:700;">Classroom &amp; Physiology Moments</span>
+              <span class="tag crimson">Video 1</span>
             </div>
+            <video src="./13377.mp4" controls playsinline preload="metadata"></video>
+            <div style="font-size:12px;color:var(--ink-muted);">Inspiring first-year MBBS students to connect Normal Physiology with preventive medicine.</div>
+          </div>
+
+          <div class="teacher-video-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-family:var(--font-serif);font-size:17px;font-weight:700;">Highlight Reel</span>
+              <span class="tag">Video 2</span>
+            </div>
+            <video src="./13378.mp4" controls playsinline preload="metadata"></video>
+            <div style="font-size:12px;color:var(--ink-muted);">With gratitude from Vedant Sharma &amp; Group 22.</div>
           </div>
         </div>
       </div>
@@ -1549,8 +1380,8 @@
             <ul style="padding-left:18px;font-size:12.5px;line-height:1.68;color:rgba(244,240,232,0.8);">
               <li><b>World Health Organization (WHO):</b> Global Tuberculosis Report &amp; Consolidated Guidelines on TB Prevention, Screening &amp; Treatment.</li>
               <li><b>Hall JE &amp; Hall ME:</b> <i>Guyton and Hall Textbook of Medical Physiology</i> (Respiratory Mechanics, Alveolar Diffusion, West Lung Zones).</li>
-              <li><b>HuBMAP Consortium (NIH):</b> Human Reference Atlas 3D Organ Library (<code>VH_M_Lung.glb</code>, <code>VH_M_Heart.glb</code>, CC BY 4.0).</li>
-              <li><b>MediaPipe Vision Tasks (Google Open Source):</b> Real-time 21-Landmark Hand Tracking &amp; Web Speech API Navigation.</li>
+              <li><b>HuBMAP Consortium (NIH):</b> Human Reference Atlas 3D Organ Library (<code>VH_M_Lung.glb</code>, <code>VH_M_Heart.glb</code>, <code>VH_M_Kidney_L.glb</code>, CC BY 4.0).</li>
+              <li><b>MediaPipe Vision Tasks (Google Open Source):</b> 2-Hand 21-Landmark Tracking, 1-Finger Air Mouse &amp; Continuous Web Speech Navigation.</li>
             </ul>
           </div>
         </div>
@@ -1569,7 +1400,7 @@
     <button id="btn-next-slide" class="cap-btn">Next →</button>
   </nav>
 
-<!-- END OF PART 1 — PART 2 CONTINUES AT <script type="module"> -->
+<!-- END OF PART 1 — PASTE PART 2 DIRECTLY BELOW THIS LINE -->
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -1588,7 +1419,6 @@ const titleLabel = document.getElementById('slide-title-label');
 const gridModal = document.getElementById('slide-grid-modal');
 const gridList = document.getElementById('slide-grid-list');
 
-// Split all .kinetic text nodes into individual words while preserving inline tags
 const SCATTER_DIRS = [
   [-95, -24, -7], [95, -24, 7], [0, -72, -4], [0, 72, 4],
   [-82, 54, -6], [82, 54, 6], [-115, 0, -5], [115, 0, 5]
@@ -1634,7 +1464,7 @@ function prepareKineticWords() {
 function triggerSlideWords(slideEl) {
   const words = slideEl.querySelectorAll('.k-word');
   words.forEach((w) => w.classList.remove('in'));
-  void slideEl.offsetWidth; // force clean reflow
+  void slideEl.offsetWidth;
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
       words.forEach((w) => w.classList.add('in'));
@@ -1656,6 +1486,10 @@ function buildSlideGrid() {
 
 function goToSlide(idx) {
   const clamped = Math.max(0, Math.min(totalSlides - 1, idx));
+  // Pause teacher videos if leaving Slide 11
+  if (currentIdx === 10 && clamped !== 10) {
+    slides[10].querySelectorAll('video').forEach((v) => v.pause());
+  }
   slides.forEach((s, i) => s.classList.toggle('active', i === clamped));
   currentIdx = clamped;
   const activeSlide = slides[currentIdx];
@@ -1669,7 +1503,6 @@ function goToSlide(idx) {
   triggerSlideWords(activeSlide);
   buildSlideGrid();
 
-  // Resize WebGL viewports when entering 3D slides
   if (currentIdx === 1 && lungsLab) setTimeout(() => lungsLab.resize(), 60);
   if (currentIdx === 2 && alveoliLab) setTimeout(() => alveoliLab.resize(), 60);
   if (currentIdx === 6) drawSpirometry(currentSpiroMode);
@@ -1697,34 +1530,49 @@ window.addEventListener('keydown', (e) => {
 });
 
 /* =========================================================================
-   2. PROCEDURAL ANATOMICAL TEXTURES HELPER (FOR REALISTIC PBR SURFACES)
+   2. PROCEDURAL ANATOMICAL PBR TEXTURES (PLEURA, VORONOI ALVEOLI, RENAL)
    ========================================================================= */
-function createOrganicTexture(baseHex, veinHex, spotHex) {
+function createOrganicTexture(baseHex, veinHex, spotHex, cells = false) {
   const c = document.createElement('canvas');
   c.width = 512; c.height = 512;
   const ctx = c.getContext('2d');
   ctx.fillStyle = baseHex;
   ctx.fillRect(0, 0, 512, 512);
 
-  // Subtle polygonal pulmonary lobules / cellular mottling
-  for (let i = 0; i < 240; i++) {
-    const x = Math.random() * 512, y = Math.random() * 512, r = 8 + Math.random() * 26;
-    const g = ctx.createRadialGradient(x, y, 1, x, y, r);
-    g.addColorStop(0, spotHex);
-    g.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = g;
-    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  if (cells) {
+    // Micro-alveolar cellular honeycomb / Voronoi mottling
+    for (let y = 0; y < 512; y += 36) {
+      for (let x = 0; x < 512; x += 36) {
+        const cx = x + (Math.random() - 0.5) * 14;
+        const cy = y + (Math.random() - 0.5) * 14;
+        const r = 14 + Math.random() * 11;
+        const g = ctx.createRadialGradient(cx, cy, 2, cx, cy, r);
+        g.addColorStop(0, spotHex);
+        g.addColorStop(0.75, 'rgba(255,255,255,0.03)');
+        g.addColorStop(1, veinHex);
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+  } else {
+    for (let i = 0; i < 240; i++) {
+      const x = Math.random() * 512, y = Math.random() * 512, r = 8 + Math.random() * 26;
+      const g = ctx.createRadialGradient(x, y, 1, x, y, r);
+      g.addColorStop(0, spotHex);
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    }
   }
-  // Fine capillary/septal reticulation
   ctx.strokeStyle = veinHex;
   ctx.lineWidth = 1.2;
-  for (let i = 0; i < 85; i++) {
+  for (let i = 0; i < 95; i++) {
     ctx.beginPath();
     let x = Math.random() * 512, y = Math.random() * 512;
     ctx.moveTo(x, y);
     for (let s = 0; s < 4; s++) {
-      x += (Math.random() - 0.5) * 70;
-      y += (Math.random() - 0.5) * 70;
+      x += (Math.random() - 0.5) * 65;
+      y += (Math.random() - 0.5) * 65;
       ctx.lineTo(x, y);
     }
     ctx.stroke();
@@ -1735,8 +1583,24 @@ function createOrganicTexture(baseHex, veinHex, spotHex) {
   return tex;
 }
 
+// Displace sphere vertices organically to sculpt polyhedral alveoli & anatomical organs
+function sculptOrganicSphere(radius, detail, noiseAmp, freq = 3.2) {
+  const geo = new THREE.IcosahedronGeometry(radius, detail);
+  const pos = geo.attributes.position;
+  const v = new THREE.Vector3();
+  for (let i = 0; i < pos.count; i++) {
+    v.fromBufferAttribute(pos, i);
+    const n = Math.sin(v.x * freq) * Math.cos(v.y * freq) * Math.sin(v.z * freq)
+            + 0.45 * Math.cos((v.x + v.y) * freq * 1.7);
+    v.multiplyScalar(1 + n * noiseAmp);
+    pos.setXYZ(i, v.x, v.y, v.z);
+  }
+  geo.computeVertexNormals();
+  return geo;
+}
+
 /* =========================================================================
-   3. SLIDE 02 — PRIMARY 3D HUMAN LUNGS EXPLORER (NIH HuBMAP + OPTIONAL HEART)
+   3. SLIDE 02 — PRIMARY 3D HUMAN LUNGS + OPTIONAL HEART & KIDNEY (HuBMAP)
    ========================================================================= */
 const LUNGS_STAGES = {
   healthy:  { vt: '500 mL', rr: '14 /min', cl: '200 mL/cmH₂O', spo2: '99%', rate: 1.5, amp: 0.048, tint: 0xd98b88 },
@@ -1745,407 +1609,36 @@ const LUNGS_STAGES = {
   miliary:  { vt: '310 mL', rr: '28 /min', cl: '98 mL/cmH₂O',  spo2: '86%', rate: 3.1, amp: 0.026, tint: 0x8f5b5d }
 };
 
+const LUNGS_FOCUS_PRESETS = {
+  overview: {
+    cam: [0, 0.25, 3.85], target: [0, 0, 0], cutAxis: 'none', cutVal: 45,
+    detail: '<b>Full Thoracic View:</b> Right lung has 3 lobes (upper, middle, lower); left lung has 2 lobes with cardiac notch. Select any structure above to open the cutaway and zoom deeply inside.'
+  },
+  apex: {
+    cam: [-0.85, 0.78, 1.85], target: [-0.62, 0.56, 0.15], cutAxis: 'z', cutVal: 22, stage: 'cavitary',
+    detail: '<b>Right Apical Cavity (West Zone 1):</b> High ventilation-perfusion ratio (V/Q ≈ 3.3) and PAO₂ (~132 mmHg) allow obligate aerobic M. tuberculosis to liquefy granulomas into thick-walled cavities.'
+  },
+  bronchi: {
+    cam: [0.05, 0.55, 2.05], target: [0, 0.35, -0.05], cutAxis: 'z', cutVal: 8,
+    detail: '<b>Cartilaginous Bronchial Tree (Open Cutaway):</b> C-shaped hyaline cartilage rings keep the trachea and primary bronchi patent; mucociliary clearance fails against 1–5 µm TB droplet nuclei.'
+  },
+  hilum: {
+    cam: [-0.45, 0.15, 1.95], target: [-0.28, 0.12, 0.1], cutAxis: 'z', cutVal: 18, stage: 'ghon',
+    detail: '<b>Hilar Lymph Nodes (Primary Ghon Complex):</b> Bacilli drain via pulmonary lymphatics to ipsilateral hilar nodes, causing caseous lymphadenopathy visible on pediatric/primary TB Chest X-Rays.'
+  },
+  kidney: {
+    cam: [1.55, -0.95, 2.15], target: [1.15, -1.05, 0.15], cutAxis: 'z', cutVal: 20, showKidney: true,
+    detail: '<b>Extrapulmonary Renal TB (NIH HuBMAP Kidney):</b> Hematogenous seeding targets the oxygen-rich renal cortex, forming caseating cortical granulomas, papillary necrosis, and classic <i>sterile pyuria</i>.'
+  }
+};
+
 function initLungsLab() {
   const wrap = document.getElementById('lungs-canvas-wrap');
   const badge = document.getElementById('lungs-load-badge');
   const scene = new THREE.Scene();
 
   const camera = new THREE.PerspectiveCamera(40, wrap.clientWidth / Math.max(wrap.clientHeight, 1), 0.1, 100);
-  camera.position.set(0, 0.25, 3.8);
-
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.setSize(wrap.clientWidth, wrap.clientHeight);
-  renderer.localClippingEnabled = true;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.15;
-  wrap.appendChild(renderer.domElement);
-
-  const controls = new OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true;
-  controls.dampingFactor = 0.06;
-  controls.minDistance = 1.6;
-  controls.maxDistance = 6.8;
-
-  // Studio Medical Lighting
-  scene.add(new THREE.AmbientLight(0xdce6f5, 0.75));
-  const keyLight = new THREE.DirectionalLight(0xfff6eb, 2.2);
-  keyLight.position.set(4, 6, 5);
-  scene.add(keyLight);
-  const rimLight = new THREE.DirectionalLight(0x63b3ed, 1.25);
-  rimLight.position.set(-5, 2, -4);
-  scene.add(rimLight);
-  const fillLight = new THREE.PointLight(0xffb4a2, 0.9, 12);
-  fillLight.position.set(0, -3, 3);
-  scene.add(fillLight);
-
-  const clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 10);
-  const activeClips = [];
-
-  const rootGroup = new THREE.Group();
-  scene.add(rootGroup);
-
-  const rightLungGroup = new THREE.Group();
-  const leftLungGroup = new THREE.Group();
-  const airwayGroup = new THREE.Group();
-  const pathologyGroup = new THREE.Group();
-  const heartGroup = new THREE.Group();
-  heartGroup.visible = false;
-
-  rootGroup.add(rightLungGroup, leftLungGroup, airwayGroup, pathologyGroup, heartGroup);
-
-  const pleuralTex = createOrganicTexture('#cf7e7c', 'rgba(85,28,38,0.28)', 'rgba(244,186,178,0.22)');
-  const lungMat = new THREE.MeshPhysicalMaterial({
-    map: pleuralTex,
-    bumpMap: pleuralTex,
-    bumpScale: 0.025,
-    color: 0xd98b88,
-    roughness: 0.36,
-    metalness: 0.04,
-    clearcoat: 0.55,
-    clearcoatRoughness: 0.25,
-    side: THREE.DoubleSide,
-    clippingPlanes: activeClips
-  });
-
-  // Procedural Anatomical Lungs (Instant Load & Fallback)
-  function buildProceduralLung(isRight) {
-    const g = new THREE.Group();
-    const dir = isRight ? -1 : 1; // anatomical right is viewer's left (-X)
-    const upper = new THREE.Mesh(new THREE.SphereGeometry(0.56, 36, 32), lungMat);
-    upper.scale.set(0.84, 1.15, 0.85);
-    upper.position.set(dir * 0.62, 0.34, 0);
-
-    const lower = new THREE.Mesh(new THREE.SphereGeometry(0.64, 36, 32), lungMat);
-    lower.scale.set(0.95, 1.18, 0.92);
-    lower.position.set(dir * 0.72, -0.34, -0.04);
-
-    g.add(upper, lower);
-    if (isRight) {
-      const middle = new THREE.Mesh(new THREE.SphereGeometry(0.46, 30, 26), lungMat);
-      middle.scale.set(0.95, 0.72, 0.9);
-      middle.position.set(dir * 0.66, -0.05, 0.16);
-      g.add(middle);
-    }
-    return g;
-  }
-
-  const procRight = buildProceduralLung(true);
-  const procLeft = buildProceduralLung(false);
-  rightLungGroup.add(procRight);
-  leftLungGroup.add(procLeft);
-
-  // Cartilaginous Trachea & Main Bronchi
-  const trachMat = new THREE.MeshPhysicalMaterial({
-    color: 0xe8dfd5, roughness: 0.45, clearcoat: 0.2, clippingPlanes: activeClips
-  });
-  const trachea = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.12, 0.95, 24), trachMat);
-  trachea.position.set(0, 0.95, -0.05);
-  airwayGroup.add(trachea);
-  for (let i = 0; i < 8; i++) {
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.116, 0.014, 10, 24), trachMat);
-    ring.rotation.x = Math.PI / 2;
-    ring.position.set(0, 0.56 + i * 0.105, -0.05);
-    airwayGroup.add(ring);
-  }
-  const rBronch = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.072, 0.56, 18), trachMat);
-  rBronch.position.set(-0.24, 0.36, -0.05); rBronch.rotation.z = -0.82;
-  const lBronch = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.068, 0.62, 18), trachMat);
-  lBronch.position.set(0.26, 0.34, -0.05); lBronch.rotation.z = 0.88;
-  airwayGroup.add(rBronch, lBronch);
-
-  // TB Pathology Overlays (Ghon Complex, Apical Cavity, Miliary Seeds)
-  const ghonMesh = new THREE.Group();
-  const ghonFocus = new THREE.Mesh(
-    new THREE.SphereGeometry(0.11, 20, 20),
-    new THREE.MeshStandardMaterial({ color: 0xe6d38a, roughness: 0.7, emissive: 0x452b00 })
-  );
-  ghonFocus.position.set(-0.82, -0.18, 0.38);
-  const hilarNode = new THREE.Mesh(
-    new THREE.SphereGeometry(0.13, 20, 20),
-    new THREE.MeshStandardMaterial({ color: 0x9b2b2b, roughness: 0.55 })
-  );
-  hilarNode.position.set(-0.28, 0.14, 0.22);
-  ghonMesh.add(ghonFocus, hilarNode);
-  ghonMesh.visible = false;
-
-  const cavityMesh = new THREE.Group();
-  const cavWall = new THREE.Mesh(
-    new THREE.TorusGeometry(0.17, 0.06, 18, 32),
-    new THREE.MeshStandardMaterial({ color: 0xd9c282, roughness: 0.85, emissive: 0x3b1808 })
-  );
-  cavWall.position.set(-0.62, 0.58, 0.34);
-  const cavCore = new THREE.Mesh(
-    new THREE.SphereGeometry(0.14, 20, 20),
-    new THREE.MeshStandardMaterial({ color: 0x2a0808, roughness: 0.95 })
-  );
-  cavCore.position.set(-0.62, 0.58, 0.30);
-  cavityMesh.add(cavWall, cavCore);
-  cavityMesh.visible = false;
-
-  const miliaryMesh = new THREE.Group();
-  const seedGeo = new THREE.SphereGeometry(0.028, 10, 10);
-  const seedMat = new THREE.MeshStandardMaterial({ color: 0xf4e4a6, emissive: 0x5c3c00, roughness: 0.6 });
-  for (let i = 0; i < 65; i++) {
-    const s = new THREE.Mesh(seedGeo, seedMat);
-    const side = i % 2 === 0 ? -1 : 1;
-    s.position.set(side * (0.35 + Math.random() * 0.72), -0.78 + Math.random() * 1.55, (Math.random() - 0.5) * 0.75);
-    miliaryMesh.add(s);
-  }
-  miliaryMesh.visible = false;
-  pathologyGroup.add(ghonMesh, cavityMesh, miliaryMesh);
-
-  // Optional Procedural Anatomical Heart (Hidden until user toggles "+ Add Heart")
-  const heartTex = createOrganicTexture('#99242c', 'rgba(36,70,130,0.45)', 'rgba(180,60,65,0.25)');
-  const heartMat = new THREE.MeshPhysicalMaterial({
-    map: heartTex, color: 0xa62c34, roughness: 0.3, clearcoat: 0.6, clippingPlanes: activeClips
-  });
-  const procHeart = new THREE.Group();
-  const vent = new THREE.Mesh(new THREE.SphereGeometry(0.38, 30, 26), heartMat);
-  vent.scale.set(0.92, 1.18, 0.85);
-  vent.rotation.z = -0.35;
-  const aorta = new THREE.Mesh(
-    new THREE.TorusGeometry(0.17, 0.055, 14, 28, Math.PI * 1.15),
-    new THREE.MeshPhysicalMaterial({ color: 0xc53030, roughness: 0.32, clearcoat: 0.45, clippingPlanes: activeClips })
-  );
-  aorta.position.set(-0.02, 0.38, -0.02);
-  procHeart.add(vent, aorta);
-  procHeart.position.set(0.12, -0.26, 0.24);
-  heartGroup.add(procHeart);
-
-  // Fetch Real NIH HuBMAP Visible Human 3D Organ Meshes (CC BY 4.0)
-  const gltfLoader = new GLTFLoader();
-  let hubmapLungsModel = null;
-  let heartGlbLoaded = false;
-
-  const LUNG_URLS = [
-    'https://cdn.jsdelivr.net/gh/hubmapconsortium/ccf-releases@v1.4/v1.4/models/VH_M_Lung.glb',
-    'https://cdn.jsdelivr.net/gh/hubmapconsortium/ccf-releases@v1.2/v1.2/models/VH_M_Lung.glb'
-  ];
-  const HEART_URLS = [
-    'https://cdn.jsdelivr.net/gh/hubmapconsortium/ccf-releases@v1.4/v1.4/models/VH_M_Heart.glb',
-    'https://cdn.jsdelivr.net/gh/hubmapconsortium/ccf-releases@v1.2/v1.2/models/VH_M_Heart.glb'
-  ];
-
-  function normalizeAndInstallLungs(gltfScene, labelText) {
-    const box = new THREE.Box3().setFromObject(gltfScene);
-    const size = box.getSize(new THREE.Vector3());
-    const center = box.getCenter(new THREE.Vector3());
-    const maxDim = Math.max(size.x, size.y, size.z) || 1;
-    const scale = 2.35 / maxDim;
-
-    gltfScene.scale.setScalar(scale);
-    gltfScene.position.sub(center.multiplyScalar(scale));
-
-    // Apply enhanced PBR pleural material & clipping
-    const meshes = [];
-    gltfScene.traverse((child) => {
-      if (child.isMesh) {
-        child.material = lungMat;
-        child.userData.origPos = child.position.clone();
-        // Estimate left/right side for spread explosion
-        const mb = new THREE.Box3().setFromObject(child);
-        const mc = mb.getCenter(new THREE.Vector3());
-        child.userData.sideX = mc.x < -0.05 ? -1 : (mc.x > 0.05 ? 1 : 0);
-        meshes.push(child);
-      }
-    });
-
-    if (hubmapLungsModel) rootGroup.remove(hubmapLungsModel);
-    procRight.visible = false;
-    procLeft.visible = false;
-    airwayGroup.visible = false;
-    hubmapLungsModel = gltfScene;
-    hubmapLungsModel.userData.meshes = meshes;
-    rootGroup.add(hubmapLungsModel);
-    badge.textContent = labelText;
-  }
-
-  function tryLoadUrlList(urls, idx, onSuccess, onFail) {
-    if (idx >= urls.length) { onFail(); return; }
-    gltfLoader.load(urls[idx], onSuccess, undefined, () => tryLoadUrlList(urls, idx + 1, onSuccess, onFail));
-  }
-
-  tryLoadUrlList(
-    LUNG_URLS, 0,
-    (gltf) => normalizeAndInstallLungs(gltf.scene, 'NIH HuBMAP Visible Human Lung (CC BY 4.0) ✓'),
-    () => { badge.textContent = 'Anatomical PBR Lungs Ready (Offline/Fallback)'; }
-  );
-
-  function loadHeartGlbIfNeeded() {
-    if (heartGlbLoaded) return;
-    heartGlbLoaded = true;
-    tryLoadUrlList(HEART_URLS, 0, (gltf) => {
-      const s = gltf.scene;
-      const box = new THREE.Box3().setFromObject(s);
-      const size = box.getSize(new THREE.Vector3());
-      const center = box.getCenter(new THREE.Vector3());
-      const scale = 0.92 / (Math.max(size.x, size.y, size.z) || 1);
-      s.scale.setScalar(scale);
-      s.position.sub(center.multiplyScalar(scale));
-      s.position.add(new THREE.Vector3(0.1, -0.22, 0.28));
-      s.traverse((c) => { if (c.isMesh) c.material = heartMat; });
-      procHeart.visible = false;
-      heartGroup.add(s);
-    }, () => {});
-  }
-
-  // State & Controls
-  let currentStage = 'healthy';
-  let spreadVal = 0;
-
-  function setStage(stageKey) {
-    if (!LUNGS_STAGES[stageKey]) return;
-    currentStage = stageKey;
-    const st = LUNGS_STAGES[stageKey];
-    lungMat.color.setHex(st.tint);
-    ghonMesh.visible = stageKey === 'ghon';
-    cavityMesh.visible = stageKey === 'cavitary';
-    miliaryMesh.visible = stageKey === 'miliary';
-
-    document.getElementById('lungs-vt').textContent = st.vt;
-    document.getElementById('lungs-rr').textContent = st.rr;
-    document.getElementById('lungs-cl').textContent = st.cl;
-    document.getElementById('lungs-spo2').textContent = st.spo2;
-
-    document.querySelectorAll('.stage-btn').forEach((b) => {
-      b.classList.toggle('active', b.dataset.stage === stageKey);
-    });
-  }
-
-  function setSpread(pct) {
-    spreadVal = Math.max(0, Math.min(100, pct));
-    const t = spreadVal / 100;
-    document.getElementById('lungs-spread-slider').value = Math.round(spreadVal);
-    document.getElementById('lungs-spread-val').textContent = `${Math.round(spreadVal)}%`;
-
-    rightLungGroup.position.x = -t * 0.65;
-    leftLungGroup.position.x = t * 0.65;
-    airwayGroup.position.y = t * 0.35;
-    heartGroup.position.z = t * 0.72;
-    pathologyGroup.position.x = -t * 0.65;
-
-    if (hubmapLungsModel && hubmapLungsModel.userData.meshes) {
-      hubmapLungsModel.userData.meshes.forEach((m) => {
-        m.position.x = m.userData.origPos.x + (m.userData.sideX || 0) * t * 0.08;
-      });
-    }
-  }
-
-  function setZoomDistance(dist) {
-    const clamped = Math.max(1.8, Math.min(6.5, dist));
-    const dir = camera.position.clone().sub(controls.target).normalize();
-    camera.position.copy(controls.target).addScaledVector(dir, clamped);
-    document.getElementById('lungs-zoom-slider').value = Math.round(clamped * 10);
-  }
-
-  function toggleHeart(forceState) {
-    const next = typeof forceState === 'boolean' ? forceState : !heartGroup.visible;
-    heartGroup.visible = next;
-    const btn = document.getElementById('btn-toggle-heart');
-    btn.textContent = next ? '− Remove Heart' : '+ Add Heart';
-    btn.classList.toggle('active', next);
-    if (next) loadHeartGlbIfNeeded();
-  }
-
-  // Bind UI Events
-  document.querySelectorAll('.stage-btn').forEach((b) => b.addEventListener('click', () => setStage(b.dataset.stage)));
-  document.getElementById('lungs-spread-slider').addEventListener('input', (e) => setSpread(Number(e.target.value)));
-  document.getElementById('lungs-zoom-slider').addEventListener('input', (e) => setZoomDistance(Number(e.target.value) / 10));
-  document.getElementById('btn-toggle-heart').addEventListener('click', () => toggleHeart());
-
-  function updateCutaway() {
-    const axis = document.getElementById('lungs-cut-axis').value;
-    const val = Number(document.getElementById('lungs-cut-slider').value) / 60;
-    activeClips.length = 0;
-    if (axis !== 'none') {
-      clipPlane.normal.set(axis === 'x' ? -1 : 0, axis === 'y' ? -1 : 0, axis === 'z' ? -1 : 0);
-      clipPlane.constant = val;
-      activeClips.push(clipPlane);
-    }
-  }
-  document.getElementById('lungs-cut-axis').addEventListener('change', updateCutaway);
-  document.getElementById('lungs-cut-slider').addEventListener('input', updateCutaway);
-
-  document.getElementById('btn-lungs-reset').addEventListener('click', () => {
-    setSpread(0);
-    setStage('healthy');
-    document.getElementById('lungs-cut-axis').value = 'none';
-    updateCutaway();
-    controls.target.set(0, 0, 0);
-    camera.position.set(0, 0.25, 3.8);
-    document.getElementById('lungs-zoom-slider').value = 38;
-  });
-
-  document.getElementById('lungs-glb-input').addEventListener('change', (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const url = URL.createObjectURL(file);
-    gltfLoader.load(url, (gltf) => {
-      normalizeAndInstallLungs(gltf.scene, `Custom Model: ${file.name}`);
-      URL.revokeObjectURL(url);
-    });
-  });
-
-  // Breathing & Render Loop
-  const clock = new THREE.Clock();
-  function animate() {
-    requestAnimationFrame(animate);
-    if (currentIdx !== 1) return;
-    const t = clock.getElapsedTime();
-    const st = LUNGS_STAGES[currentStage];
-    const breath = 1 + Math.sin(t * st.rate) * st.amp;
-    rootGroup.scale.set(breath, 1 + (breath - 1) * 0.72, breath);
-    if (heartGroup.visible) {
-      const beat = 1 + Math.pow(Math.max(0, Math.sin(t * 4.5)), 6) * 0.075;
-      heartGroup.scale.setScalar(beat);
-    }
-    controls.update();
-    renderer.render(scene, camera);
-  }
-  animate();
-
-  return {
-    resize() {
-      const w = wrap.clientWidth, h = Math.max(wrap.clientHeight, 320);
-      camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h);
-    },
-    zoomBy(delta) { setZoomDistance(camera.position.distanceTo(controls.target) + delta); },
-    rotateBy(dx, dy) { rootGroup.rotation.y += dx; rootGroup.rotation.x = Math.max(-0.7, Math.min(0.7, rootGroup.rotation.x + dy)); },
-    setSpread, getSpread: () => spreadVal, setStage, toggleHeart,
-    reset: () => document.getElementById('btn-lungs-reset').click()
-  };
-}
-
-/* =========================================================================
-   4. SLIDE 03 — 5-LAYER ANATOMICAL PBR ALVEOLAR ACINUS + 140 FLOWING RBCs
-   ========================================================================= */
-const ALVEOLI_STAGES = [
-  {
-    desc: 'Healthy Alveolar Acinus: ultra-thin Type I pneumocytes, Pores of Kohn, surfactant lining, and 140 biconcave RBCs shifting from venous indigo to arterial scarlet across the 0.5 µm membrane.',
-    area: '70 m²', thick: '0.5 µm', dlco: '25 mL/min/mmHg', pao2: '96 mmHg'
-  },
-  {
-    desc: 'Bacillary Invasion: inhaled M. tuberculosis rods replicate inside alveolar macrophages after mycolic-acid sulfatides arrest phagosome-lysosome fusion.',
-    area: '64 m²', thick: '1.1 µm', dlco: '20 mL/min/mmHg', pao2: '88 mmHg'
-  },
-  {
-    desc: 'Caseating Granuloma: Th1 CD4+ cells and IFN-γ recruit epithelioid histiocytes and Langhans giant cells around a necrotic cheese-like core, thickening Fick diffusion barrier (T).',
-    area: '48 m²', thick: '3.4 µm', dlco: '13 mL/min/mmHg', pao2: '76 mmHg'
-  },
-  {
-    desc: 'Cavitary Liquefaction: central necrosis ruptures alveolar septa and capillary plexus—destroying gas-exchange surface area (A) and aerosolizing millions of bacilli.',
-    area: '34 m²', thick: '5.2 µm', dlco: '8.5 mL/min/mmHg', pao2: '64 mmHg'
-  }
-];
-
-function initAlveoliLab() {
-  const wrap = document.getElementById('alveoli-canvas-wrap');
-  const badge = document.getElementById('alveoli-load-badge');
-  const scene = new THREE.Scene();
-
-  const camera = new THREE.PerspectiveCamera(42, wrap.clientWidth / Math.max(wrap.clientHeight, 1), 0.1, 100);
-  camera.position.set(0, 0.3, 4.6);
+  camera.position.set(0, 0.25, 3.85);
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -2158,20 +1651,447 @@ function initAlveoliLab() {
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
   controls.dampingFactor = 0.06;
-  controls.minDistance = 1.8;
+  controls.minDistance = 1.1;
+  controls.maxDistance = 6.8;
+
+  scene.add(new THREE.AmbientLight(0xdce6f5, 0.8));
+  const keyLight = new THREE.DirectionalLight(0xfff6eb, 2.25); keyLight.position.set(4, 6, 5); scene.add(keyLight);
+  const rimLight = new THREE.DirectionalLight(0x63b3ed, 1.3); rimLight.position.set(-5, 2, -4); scene.add(rimLight);
+  const fillLight = new THREE.PointLight(0xffb4a2, 1.0, 14); fillLight.position.set(0, -3, 3.2); scene.add(fillLight);
+
+  const clipPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 10);
+  const activeClips = [];
+
+  const rootGroup = new THREE.Group();
+  scene.add(rootGroup);
+
+  const rightLungGroup = new THREE.Group();
+  const leftLungGroup = new THREE.Group();
+  const airwayGroup = new THREE.Group();
+  const internalTreeGroup = new THREE.Group(); // stays visible inside cutaway!
+  const pathologyGroup = new THREE.Group();
+  const heartGroup = new THREE.Group(); heartGroup.visible = false;
+  const kidneyGroup = new THREE.Group(); kidneyGroup.visible = false;
+
+  rootGroup.add(rightLungGroup, leftLungGroup, airwayGroup, internalTreeGroup, pathologyGroup, heartGroup, kidneyGroup);
+
+  const pleuralTex = createOrganicTexture('#cf7e7c', 'rgba(85,28,38,0.32)', 'rgba(244,186,178,0.24)');
+  const lungMat = new THREE.MeshPhysicalMaterial({
+    map: pleuralTex, bumpMap: pleuralTex, bumpScale: 0.028,
+    color: 0xd98b88, roughness: 0.34, metalness: 0.04,
+    clearcoat: 0.58, clearcoatRoughness: 0.24, side: THREE.DoubleSide,
+    clippingPlanes: activeClips
+  });
+
+  // Procedural Multi-Lobed Lungs (Instant Display + Fallback)
+  function buildProceduralLung(isRight) {
+    const g = new THREE.Group();
+    const dir = isRight ? -1 : 1;
+    const upper = new THREE.Mesh(sculptOrganicSphere(0.56, 4, 0.04), lungMat);
+    upper.scale.set(0.84, 1.15, 0.86); upper.position.set(dir * 0.62, 0.34, 0);
+    const lower = new THREE.Mesh(sculptOrganicSphere(0.64, 4, 0.04), lungMat);
+    lower.scale.set(0.95, 1.18, 0.92); lower.position.set(dir * 0.72, -0.34, -0.04);
+    g.add(upper, lower);
+    if (isRight) {
+      const middle = new THREE.Mesh(sculptOrganicSphere(0.46, 3, 0.03), lungMat);
+      middle.scale.set(0.95, 0.72, 0.9); middle.position.set(dir * 0.66, -0.05, 0.16);
+      g.add(middle);
+    }
+    return g;
+  }
+  const procRight = buildProceduralLung(true);
+  const procLeft = buildProceduralLung(false);
+  rightLungGroup.add(procRight);
+  leftLungGroup.add(procLeft);
+
+  // Internal Bronchial Tree (Always unclipped so opening the cutaway reveals deep airways!)
+  const trachMat = new THREE.MeshPhysicalMaterial({ color: 0xede4d8, roughness: 0.42, clearcoat: 0.25 });
+  const branchMat = new THREE.MeshStandardMaterial({ color: 0xd8b4a0, roughness: 0.5 });
+  const trachea = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.115, 0.92, 24), trachMat);
+  trachea.position.set(0, 0.92, -0.05);
+  airwayGroup.add(trachea);
+  for (let i = 0; i < 8; i++) {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.112, 0.013, 10, 24), trachMat);
+    ring.rotation.x = Math.PI / 2; ring.position.set(0, 0.54 + i * 0.102, -0.05);
+    airwayGroup.add(ring);
+  }
+  const branchDefs = [
+    [[0, 0.48, -0.05], [-0.32, 0.28, -0.04], 0.07], [[0, 0.48, -0.05], [0.34, 0.25, -0.04], 0.068],
+    [[-0.32, 0.28, -0.04], [-0.62, 0.52, 0.06], 0.045], [[-0.32, 0.28, -0.04], [-0.72, -0.05, 0.04], 0.044],
+    [[-0.32, 0.28, -0.04], [-0.65, -0.48, -0.04], 0.042], [[0.34, 0.25, -0.04], [0.64, 0.48, 0.05], 0.044],
+    [[0.34, 0.25, -0.04], [0.74, -0.12, 0.02], 0.044], [[0.34, 0.25, -0.04], [0.66, -0.52, -0.04], 0.04]
+  ];
+  branchDefs.forEach(([a, b, r]) => {
+    const curve = new THREE.LineCurve3(new THREE.Vector3(...a), new THREE.Vector3(...b));
+    internalTreeGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 8, r, 12, false), branchMat));
+  });
+
+  // TB Pathology Overlays
+  const ghonMesh = new THREE.Group();
+  const ghonFocus = new THREE.Mesh(new THREE.SphereGeometry(0.11, 20, 20), new THREE.MeshStandardMaterial({ color: 0xe6d38a, roughness: 0.7, emissive: 0x452b00 }));
+  ghonFocus.position.set(-0.82, -0.18, 0.22);
+  const hilarNode = new THREE.Mesh(new THREE.SphereGeometry(0.14, 20, 20), new THREE.MeshStandardMaterial({ color: 0x9b2b2b, roughness: 0.5, emissive: 0x380808 }));
+  hilarNode.position.set(-0.28, 0.14, 0.12);
+  ghonMesh.add(ghonFocus, hilarNode); ghonMesh.visible = false;
+
+  const cavityMesh = new THREE.Group();
+  const cavWall = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.058, 18, 32), new THREE.MeshStandardMaterial({ color: 0xe2c782, roughness: 0.85, emissive: 0x4a2008 }));
+  cavWall.position.set(-0.62, 0.56, 0.18);
+  const cavCore = new THREE.Mesh(new THREE.SphereGeometry(0.14, 20, 20), new THREE.MeshStandardMaterial({ color: 0x260606, roughness: 0.95 }));
+  cavCore.position.set(-0.62, 0.56, 0.14);
+  cavityMesh.add(cavWall, cavCore); cavityMesh.visible = false;
+
+  const miliaryMesh = new THREE.Group();
+  const seedGeo = new THREE.SphereGeometry(0.028, 10, 10);
+  const seedMat = new THREE.MeshStandardMaterial({ color: 0xf4e4a6, emissive: 0x5c3c00, roughness: 0.6 });
+  for (let i = 0; i < 70; i++) {
+    const s = new THREE.Mesh(seedGeo, seedMat);
+    const side = i % 2 === 0 ? -1 : 1;
+    s.position.set(side * (0.32 + Math.random() * 0.74), -0.78 + Math.random() * 1.55, (Math.random() - 0.5) * 0.72);
+    miliaryMesh.add(s);
+  }
+  miliaryMesh.visible = false;
+  pathologyGroup.add(ghonMesh, cavityMesh, miliaryMesh);
+
+  // Optional Heart Group
+  const heartTex = createOrganicTexture('#99242c', 'rgba(36,70,130,0.45)', 'rgba(180,60,65,0.25)');
+  const heartMat = new THREE.MeshPhysicalMaterial({ map: heartTex, color: 0xa62c34, roughness: 0.3, clearcoat: 0.62, clippingPlanes: activeClips });
+  const procHeart = new THREE.Group();
+  const vent = new THREE.Mesh(sculptOrganicSphere(0.37, 3, 0.03), heartMat);
+  vent.scale.set(0.92, 1.18, 0.85); vent.rotation.z = -0.35;
+  const aorta = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.055, 14, 28, Math.PI * 1.15), new THREE.MeshPhysicalMaterial({ color: 0xc53030, roughness: 0.32, clearcoat: 0.45, clippingPlanes: activeClips }));
+  aorta.position.set(-0.02, 0.38, -0.02);
+  procHeart.add(vent, aorta); procHeart.position.set(0.12, -0.26, 0.24);
+  heartGroup.add(procHeart);
+
+  // Optional Kidney Group (Extrapulmonary Renal TB — NIH HuBMAP VH_M_Kidney_L.glb + Procedural Medullary Fallback)
+  const kidneyTex = createOrganicTexture('#7f2a2a', 'rgba(40,12,18,0.4)', 'rgba(165,75,65,0.25)');
+  const kidneyMat = new THREE.MeshPhysicalMaterial({ map: kidneyTex, color: 0x8f3432, roughness: 0.34, clearcoat: 0.58, side: THREE.DoubleSide, clippingPlanes: activeClips });
+  const procKidney = new THREE.Group();
+  const kUpper = new THREE.Mesh(sculptOrganicSphere(0.28, 3, 0.03), kidneyMat);
+  kUpper.scale.set(0.88, 1.15, 0.72); kUpper.position.set(0, 0.18, 0);
+  const kLower = new THREE.Mesh(sculptOrganicSphere(0.27, 3, 0.03), kidneyMat);
+  kLower.scale.set(0.88, 1.12, 0.72); kLower.position.set(0, -0.18, 0);
+  const kBody = new THREE.Mesh(sculptOrganicSphere(0.26, 3, 0.02), kidneyMat);
+  kBody.scale.set(0.78, 1.32, 0.7); kBody.position.set(0.08, 0, 0);
+  const ureter = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.024, 0.55, 12), new THREE.MeshStandardMaterial({ color: 0xe6d5c3, roughness: 0.5 }));
+  ureter.position.set(-0.18, -0.35, 0); ureter.rotation.z = 0.22;
+  // Renal TB cortical caseating granuloma (visible inside cutaway!)
+  const renalGranuloma = new THREE.Mesh(new THREE.SphereGeometry(0.085, 16, 16), new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0x5c3600, roughness: 0.75 }));
+  renalGranuloma.position.set(0.1, 0.16, 0.04);
+  procKidney.add(kUpper, kLower, kBody, ureter, renalGranuloma);
+  kidneyGroup.add(procKidney);
+  kidneyGroup.position.set(1.15, -1.05, 0.15);
+
+  // Fetch Real Open-Source NIH HuBMAP Visible Human 3D Organ Meshes (CC BY 4.0)
+  const gltfLoader = new GLTFLoader();
+  let hubmapLungsModel = null, heartGlbLoaded = false, kidneyGlbLoaded = false;
+
+  const LUNG_URLS = [
+    'https://ccf-ontology.hubmapconsortium.org/objects/v1.2/VH_M_Lung.glb',
+    'https://cdn.jsdelivr.net/gh/hubmapconsortium/ccf-releases@main/v1.4/models/VH_M_Lung.glb',
+    'https://cdn.jsdelivr.net/gh/hubmapconsortium/ccf-releases@v1.4/v1.4/models/VH_M_Lung.glb'
+  ];
+  const HEART_URLS = [
+    'https://ccf-ontology.hubmapconsortium.org/objects/v1.2/VH_M_Heart.glb',
+    'https://cdn.jsdelivr.net/gh/hubmapconsortium/ccf-releases@main/v1.4/models/VH_M_Heart.glb'
+  ];
+  const KIDNEY_URLS = [
+    'https://ccf-ontology.hubmapconsortium.org/objects/v1.2/VH_M_Kidney_L.glb',
+    'https://cdn.jsdelivr.net/gh/hubmapconsortium/ccf-releases@main/v1.4/models/VH_M_Kidney_L.glb'
+  ];
+
+  function tryLoadUrlList(urls, idx, onSuccess, onFail) {
+    if (idx >= urls.length) { onFail(); return; }
+    gltfLoader.load(urls[idx], onSuccess, undefined, () => tryLoadUrlList(urls, idx + 1, onSuccess, onFail));
+  }
+
+  function normalizeAndInstallLungs(gltfScene, labelText) {
+    const box = new THREE.Box3().setFromObject(gltfScene);
+    const size = box.getSize(new THREE.Vector3());
+    const center = box.getCenter(new THREE.Vector3());
+    const scale = 2.38 / (Math.max(size.x, size.y, size.z) || 1);
+    gltfScene.scale.setScalar(scale);
+    gltfScene.position.sub(center.multiplyScalar(scale));
+
+    const meshes = [];
+    gltfScene.traverse((child) => {
+      if (child.isMesh) {
+        child.material = lungMat;
+        child.userData.origPos = child.position.clone();
+        const mc = new THREE.Box3().setFromObject(child).getCenter(new THREE.Vector3());
+        child.userData.sideX = mc.x < -0.05 ? -1 : (mc.x > 0.05 ? 1 : 0);
+        meshes.push(child);
+      }
+    });
+
+    if (hubmapLungsModel) rootGroup.remove(hubmapLungsModel);
+    procRight.visible = false; procLeft.visible = false; airwayGroup.visible = false;
+    hubmapLungsModel = gltfScene;
+    hubmapLungsModel.userData.meshes = meshes;
+    rootGroup.add(hubmapLungsModel);
+    badge.textContent = labelText;
+  }
+
+  tryLoadUrlList(
+    LUNG_URLS, 0,
+    (gltf) => normalizeAndInstallLungs(gltf.scene, 'NIH HuBMAP Visible Human Lung (CC BY 4.0) ✓'),
+    () => { badge.textContent = 'Sculpted Anatomical PBR Lungs Ready'; }
+  );
+
+  function loadHeartGlbIfNeeded() {
+    if (heartGlbLoaded) return;
+    heartGlbLoaded = true;
+    tryLoadUrlList(HEART_URLS, 0, (gltf) => {
+      const s = gltf.scene;
+      const b = new THREE.Box3().setFromObject(s);
+      const sc = 0.92 / (Math.max(...b.getSize(new THREE.Vector3()).toArray()) || 1);
+      s.scale.setScalar(sc);
+      s.position.sub(b.getCenter(new THREE.Vector3()).multiplyScalar(sc)).add(new THREE.Vector3(0.1, -0.22, 0.28));
+      s.traverse((c) => { if (c.isMesh) c.material = heartMat; });
+      procHeart.visible = false;
+      heartGroup.add(s);
+    }, () => {});
+  }
+
+  function loadKidneyGlbIfNeeded() {
+    if (kidneyGlbLoaded) return;
+    kidneyGlbLoaded = true;
+    tryLoadUrlList(KIDNEY_URLS, 0, (gltf) => {
+      const s = gltf.scene;
+      const b = new THREE.Box3().setFromObject(s);
+      const sc = 0.82 / (Math.max(...b.getSize(new THREE.Vector3()).toArray()) || 1);
+      s.scale.setScalar(sc);
+      s.position.sub(b.getCenter(new THREE.Vector3()).multiplyScalar(sc));
+      s.traverse((c) => { if (c.isMesh) c.material = kidneyMat; });
+      kUpper.visible = false; kLower.visible = false; kBody.visible = false;
+      kidneyGroup.add(s);
+      badge.textContent = 'NIH HuBMAP Lung + Kidney Loaded (CC BY 4.0) ✓';
+    }, () => {});
+  }
+
+  // Smooth Camera Focus Tweening
+  let camTween = null;
+  function flyTo(camPos, targetPos) {
+    camTween = {
+      startCam: camera.position.clone(), endCam: new THREE.Vector3(...camPos),
+      startTgt: controls.target.clone(), endTgt: new THREE.Vector3(...targetPos),
+      t: 0
+    };
+  }
+
+  let currentStage = 'healthy', spreadVal = 0;
+
+  function setStage(stageKey) {
+    if (!LUNGS_STAGES[stageKey]) return;
+    currentStage = stageKey;
+    const st = LUNGS_STAGES[stageKey];
+    lungMat.color.setHex(st.tint);
+    ghonMesh.visible = stageKey === 'ghon';
+    cavityMesh.visible = stageKey === 'cavitary';
+    miliaryMesh.visible = stageKey === 'miliary';
+    document.getElementById('lungs-vt').textContent = st.vt;
+    document.getElementById('lungs-rr').textContent = st.rr;
+    document.getElementById('lungs-cl').textContent = st.cl;
+    document.getElementById('lungs-spo2').textContent = st.spo2;
+    document.querySelectorAll('.stage-btn').forEach((b) => b.classList.toggle('active', b.dataset.stage === stageKey));
+  }
+
+  function setSpread(pct) {
+    spreadVal = Math.max(0, Math.min(100, pct));
+    const t = spreadVal / 100;
+    document.getElementById('lungs-spread-slider').value = Math.round(spreadVal);
+    document.getElementById('lungs-spread-val').textContent = `${Math.round(spreadVal)}%`;
+    rightLungGroup.position.x = -t * 0.65;
+    leftLungGroup.position.x = t * 0.65;
+    airwayGroup.position.y = t * 0.35;
+    heartGroup.position.z = t * 0.72;
+    kidneyGroup.position.set(1.15 + t * 0.45, -1.05 - t * 0.25, 0.15 + t * 0.35);
+    pathologyGroup.position.x = -t * 0.65;
+    if (hubmapLungsModel?.userData.meshes) {
+      hubmapLungsModel.userData.meshes.forEach((m) => {
+        m.position.x = m.userData.origPos.x + (m.userData.sideX || 0) * t * 0.08;
+      });
+    }
+  }
+
+  function updateCutaway() {
+    const axis = document.getElementById('lungs-cut-axis').value;
+    const val = Number(document.getElementById('lungs-cut-slider').value) / 60;
+    activeClips.length = 0;
+    if (axis !== 'none') {
+      clipPlane.normal.set(axis === 'x' ? -1 : 0, axis === 'y' ? -1 : 0, axis === 'z' ? -1 : 0);
+      clipPlane.constant = val;
+      activeClips.push(clipPlane);
+    }
+  }
+
+  function toggleHeart(forceState) {
+    const next = typeof forceState === 'boolean' ? forceState : !heartGroup.visible;
+    heartGroup.visible = next;
+    const btn = document.getElementById('btn-toggle-heart');
+    btn.textContent = next ? '− Remove Heart' : '+ Add Heart';
+    btn.classList.toggle('active', next);
+    if (next) loadHeartGlbIfNeeded();
+  }
+
+  function toggleKidney(forceState) {
+    const next = typeof forceState === 'boolean' ? forceState : !kidneyGroup.visible;
+    kidneyGroup.visible = next;
+    const btn = document.getElementById('btn-toggle-kidney');
+    btn.textContent = next ? '− Remove Kidney' : '+ Add Kidney (Renal TB)';
+    btn.classList.toggle('active', next);
+    if (next) loadKidneyGlbIfNeeded();
+  }
+
+  function selectFocus(key) {
+    const p = LUNGS_FOCUS_PRESETS[key];
+    if (!p) return;
+    document.querySelectorAll('#lungs-hotspot-bar .hotspot-chip').forEach((c) => c.classList.toggle('active', c.dataset.lfocus === key));
+    document.getElementById('lungs-hotspot-detail').innerHTML = p.detail;
+    if (p.stage) setStage(p.stage);
+    if (p.showKidney) toggleKidney(true);
+    document.getElementById('lungs-cut-axis').value = p.cutAxis;
+    document.getElementById('lungs-cut-slider').value = p.cutVal;
+    updateCutaway();
+    flyTo(p.cam, p.target);
+  }
+
+  document.querySelectorAll('.stage-btn').forEach((b) => b.addEventListener('click', () => setStage(b.dataset.stage)));
+  document.getElementById('lungs-spread-slider').addEventListener('input', (e) => setSpread(Number(e.target.value)));
+  document.getElementById('lungs-cut-axis').addEventListener('change', updateCutaway);
+  document.getElementById('lungs-cut-slider').addEventListener('input', updateCutaway);
+  document.getElementById('btn-toggle-heart').addEventListener('click', () => toggleHeart());
+  document.getElementById('btn-toggle-kidney').addEventListener('click', () => toggleKidney());
+  document.querySelectorAll('#lungs-hotspot-bar .hotspot-chip').forEach((c) => c.addEventListener('click', () => selectFocus(c.dataset.lfocus)));
+
+  document.getElementById('btn-lungs-reset').addEventListener('click', () => {
+    setSpread(0); setStage('healthy'); rootGroup.rotation.set(0, 0, 0);
+    selectFocus('overview');
+  });
+
+  document.getElementById('lungs-glb-input').addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    gltfLoader.load(url, (gltf) => { normalizeAndInstallLungs(gltf.scene, `Custom Model: ${file.name}`); URL.revokeObjectURL(url); });
+  });
+
+  const clock = new THREE.Clock();
+  function animate() {
+    requestAnimationFrame(animate);
+    if (currentIdx !== 1) return;
+    const dt = Math.min(clock.getDelta(), 0.05);
+    const t = clock.elapsedTime;
+    const st = LUNGS_STAGES[currentStage];
+    const breath = 1 + Math.sin(t * st.rate) * st.amp;
+    rootGroup.scale.set(breath, 1 + (breath - 1) * 0.72, breath);
+    if (heartGroup.visible) heartGroup.scale.setScalar(1 + Math.pow(Math.max(0, Math.sin(t * 4.5)), 6) * 0.075);
+
+    if (camTween) {
+      camTween.t = Math.min(1, camTween.t + dt * 2.4);
+      const ease = 1 - Math.pow(1 - camTween.t, 3);
+      camera.position.lerpVectors(camTween.startCam, camTween.endCam, ease);
+      controls.target.lerpVectors(camTween.startTgt, camTween.endTgt, ease);
+      if (camTween.t >= 1) camTween = null;
+    }
+    controls.update();
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  return {
+    resize() {
+      const w = wrap.clientWidth, h = Math.max(wrap.clientHeight, 320);
+      camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h);
+    },
+    zoomBy(delta) {
+      camTween = null;
+      const dist = THREE.MathUtils.clamp(camera.position.distanceTo(controls.target) + delta, 1.25, 6.5);
+      const dir = camera.position.clone().sub(controls.target).normalize();
+      camera.position.copy(controls.target).addScaledVector(dir, dist);
+    },
+    rotateBy(dx, dy) {
+      camTween = null;
+      rootGroup.rotation.y += dx;
+      rootGroup.rotation.x = Math.max(-0.75, Math.min(0.75, rootGroup.rotation.x + dy));
+    },
+    setSpread, getSpread: () => spreadVal, setStage, toggleHeart, toggleKidney, selectFocus,
+    openCutaway() { document.getElementById('lungs-cut-axis').value = 'z'; document.getElementById('lungs-cut-slider').value = 18; updateCutaway(); },
+    reset: () => document.getElementById('btn-lungs-reset').click()
+  };
+}
+
+/* =========================================================================
+   4. SLIDE 03 — ULTRA-REALISTIC VORONOI 3D ALVEOLAR ACINUS + 160 RBCs
+   ========================================================================= */
+const ALVEOLI_STAGES = [
+  { area: '70 m²', thick: '0.5 µm', dlco: '25 mL/min/mmHg', pao2: '96 mmHg' },
+  { area: '64 m²', thick: '1.1 µm', dlco: '20 mL/min/mmHg', pao2: '88 mmHg' },
+  { area: '48 m²', thick: '3.4 µm', dlco: '13 mL/min/mmHg', pao2: '76 mmHg' },
+  { area: '34 m²', thick: '5.2 µm', dlco: '8.5 mL/min/mmHg', pao2: '64 mmHg' }
+];
+
+const ALVEOLI_FOCUS_PRESETS = {
+  acinus: {
+    cam: [0, 0.35, 4.6], target: [0, 0, 0], cut: 55,
+    detail: '<b>Respiratory Acinus:</b> Terminal bronchiole wrapped in smooth muscle opening into sculpted polyhedral alveoli encircled by elastic fibers and an anastomosing pulmonary capillary basket.'
+  },
+  barrier: {
+    cam: [0.95, 0.2, 2.05], target: [0.65, 0.05, 0.35], cut: 72,
+    detail: '<b>0.5 µm Trilaminar Air-Blood Barrier:</b> Composed of squamous Type I pneumocyte cytoplasm, fused basal lamina, and capillary endothelium. TB edema and fibrosis thicken T, slashing Fick diffusion.'
+  },
+  rbc: {
+    cam: [-0.85, -0.35, 2.25], target: [-0.25, -0.25, 0.85], cut: 45,
+    detail: '<b>Pulmonary Capillary Transit (0.75 s):</b> 160 biconcave RBCs squeeze single-file past the alveolar septum, shifting from deoxygenated indigo (PvO₂ 40 mmHg) to bright scarlet oxyhemoglobin (PaO₂ 96 mmHg).'
+  },
+  type2: {
+    cam: [-0.62, 0.42, 1.85], target: [-0.48, 0.32, 0.14], cut: 75,
+    detail: '<b>Type II Pneumocytes (Golden Cuboidal Cells):</b> Secrete dipalmitoylphosphatidylcholine (DPPC) surfactant that lowers surface tension (Law of Laplace) to stop alveoli from collapsing.'
+  },
+  pores: {
+    cam: [0.05, 0.05, 1.9], target: [0, -0.05, -0.52], cut: 85,
+    detail: '<b>Pores of Kohn (Inter-Alveolar Openings):</b> 10–15 µm apertures equalizing collateral air pressure between adjacent alveoli—also providing pathways for macrophages and TB exudates to spread.'
+  },
+  granuloma: {
+    cam: [0.15, 0.08, 2.05], target: [0, -0.02, 0.14], cut: 78, stage: 2,
+    detail: '<b>Caseating TB Granuloma (Inside Cutaway):</b> Th1 IFN-γ walls off acid-fast bacilli inside a hypoxic yellow caseous core surrounded by epithelioid histiocytes and Langhans giant cells.'
+  }
+};
+
+function initAlveoliLab() {
+  const wrap = document.getElementById('alveoli-canvas-wrap');
+  const badge = document.getElementById('alveoli-load-badge');
+  const scene = new THREE.Scene();
+
+  const camera = new THREE.PerspectiveCamera(42, wrap.clientWidth / Math.max(wrap.clientHeight, 1), 0.1, 100);
+  camera.position.set(0, 0.35, 4.6);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+  renderer.localClippingEnabled = true;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.2;
+  wrap.appendChild(renderer.domElement);
+
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.06;
+  controls.minDistance = 1.25;
   controls.maxDistance = 7.8;
 
-  scene.add(new THREE.AmbientLight(0xd9e8f5, 0.85));
-  const key = new THREE.DirectionalLight(0xfff7ed, 2.2); key.position.set(4, 6, 5); scene.add(key);
-  const rim = new THREE.DirectionalLight(0x38bdf8, 1.35); rim.position.set(-5, -2, -4); scene.add(rim);
-  const warm = new THREE.PointLight(0xfda4af, 1.1, 14); warm.position.set(0, 0.5, 3.2); scene.add(warm);
+  scene.add(new THREE.AmbientLight(0xd9e8f5, 0.88));
+  const key = new THREE.DirectionalLight(0xfff7ed, 2.3); key.position.set(4, 6, 5); scene.add(key);
+  const rim = new THREE.DirectionalLight(0x38bdf8, 1.4); rim.position.set(-5, -2, -4); scene.add(rim);
+  const warm = new THREE.PointLight(0xfda4af, 1.15, 14); warm.position.set(0, 0.5, 3.2); scene.add(warm);
 
-  const cutPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0.25);
+  const cutPlane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0.30);
 
   const acinusRoot = new THREE.Group();
   scene.add(acinusRoot);
 
-  // 5 Explodable Anatomical Tissue Layers
+  // 5 Explodable Tissue Layers
   const layerBronchiole = new THREE.Group();
   const layerAlveoli    = new THREE.Group();
   const layerCapillary  = new THREE.Group();
@@ -2179,140 +2099,157 @@ function initAlveoliLab() {
   const layerPathology  = new THREE.Group();
   acinusRoot.add(layerBronchiole, layerAlveoli, layerCapillary, layerCellsGas, layerPathology);
 
-  const tissueTex = createOrganicTexture('#f3b6b2', 'rgba(180,82,92,0.22)', 'rgba(255,230,226,0.34)');
+  const alvTex = createOrganicTexture('#f0a8a4', 'rgba(155,43,43,0.28)', 'rgba(255,232,226,0.42)', true);
 
-  // --- LAYER 1: Terminal Respiratory Bronchiole + Smooth Muscle Bands ---
-  const bronMat = new THREE.MeshPhysicalMaterial({ map: tissueTex, color: 0xe6a19c, roughness: 0.42, clearcoat: 0.3 });
-  const muscleMat = new THREE.MeshStandardMaterial({ color: 0xc86464, roughness: 0.55 });
-  const bronTube = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.34, 1.35, 28, 1, false), bronMat);
-  bronTube.position.set(0, 1.48, 0);
+  // Layer 1: Respiratory Bronchiole + Helical Smooth Muscle + Elastic Collars
+  const bronMat = new THREE.MeshPhysicalMaterial({ map: alvTex, color: 0xe39995, roughness: 0.4, clearcoat: 0.35 });
+  const muscleMat = new THREE.MeshStandardMaterial({ color: 0xb94a48, roughness: 0.5 });
+  const bronTube = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.36, 1.38, 28), bronMat);
+  bronTube.position.set(0, 1.5, 0);
   layerBronchiole.add(bronTube);
-  for (let i = 0; i < 6; i++) {
-    const band = new THREE.Mesh(new THREE.TorusGeometry(0.26 + i * 0.015, 0.022, 12, 28), muscleMat);
-    band.rotation.x = Math.PI / 2 + 0.12;
-    band.position.set(0, 1.92 - i * 0.17, 0);
+  for (let i = 0; i < 7; i++) {
+    const band = new THREE.Mesh(new THREE.TorusGeometry(0.26 + i * 0.015, 0.021, 12, 28), muscleMat);
+    band.rotation.x = Math.PI / 2 + 0.14;
+    band.position.set(0, 1.98 - i * 0.16, 0);
     layerBronchiole.add(band);
   }
 
-  // --- LAYER 2: Polyhedral Alveolar Sac Cluster + Cutaway Primary Alveolus + Pores of Kohn ---
+  // Layer 2: Sculpted Voronoi Polyhedral Alveoli + Trilaminar Cutaway Wall + Elastic Fiber Basket + Pores of Kohn
   const alvOuterMat = new THREE.MeshPhysicalMaterial({
-    map: tissueTex, bumpMap: tissueTex, bumpScale: 0.018,
-    color: 0xf4b9b5, roughness: 0.32, transmission: 0.22, transparent: true, opacity: 0.9,
-    clearcoat: 0.45, side: THREE.DoubleSide
+    map: alvTex, bumpMap: alvTex, bumpScale: 0.025,
+    color: 0xf2b0ac, roughness: 0.3, clearcoat: 0.5, side: THREE.DoubleSide
   });
   const alvPrimaryMat = new THREE.MeshPhysicalMaterial({
-    map: tissueTex, bumpMap: tissueTex, bumpScale: 0.02,
-    color: 0xf7c2be, roughness: 0.28, transparent: true, opacity: 0.92,
-    clearcoat: 0.55, side: THREE.DoubleSide, clippingPlanes: [cutPlane]
+    map: alvTex, bumpMap: alvTex, bumpScale: 0.028,
+    color: 0xf6b9b5, roughness: 0.26, clearcoat: 0.58,
+    side: THREE.DoubleSide, clippingPlanes: [cutPlane]
   });
 
-  // Primary large cutaway alveolus (center-front)
-  const primaryAlv = new THREE.Mesh(new THREE.SphereGeometry(0.92, 42, 34), alvPrimaryMat);
+  // Primary cutaway alveolus + distinct inner squamous epithelium & surfactant glistening film
+  const primaryAlv = new THREE.Mesh(sculptOrganicSphere(0.94, 4, 0.045, 4.2), alvPrimaryMat);
   primaryAlv.position.set(0, 0.02, 0.24);
-  layerAlveoli.add(primaryAlv);
-
-  // Inner alveolar epithelial lining (slightly smaller concave shell)
-  const innerLining = new THREE.Mesh(
-    new THREE.SphereGeometry(0.86, 36, 28),
-    new THREE.MeshStandardMaterial({ color: 0xd87c82, roughness: 0.65, side: THREE.BackSide, clippingPlanes: [cutPlane] })
+  const innerEpi = new THREE.Mesh(
+    sculptOrganicSphere(0.87, 4, 0.035, 4.2),
+    new THREE.MeshPhysicalMaterial({ color: 0xd46a72, roughness: 0.38, clearcoat: 0.75, side: THREE.BackSide, clippingPlanes: [cutPlane] })
   );
-  innerLining.position.copy(primaryAlv.position);
-  layerAlveoli.add(innerLining);
+  innerEpi.position.copy(primaryAlv.position);
+  // Highlighted Trilaminar Barrier Cross-Section Rim (Yellowish Basal Lamina)
+  const barrierRim = new THREE.Mesh(
+    new THREE.TorusGeometry(0.89, 0.035, 14, 44),
+    new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.45, emissive: 0x3b2800 })
+  );
+  barrierRim.position.set(0, 0.02, 0.30);
+  layerAlveoli.add(primaryAlv, innerEpi, barrierRim);
 
-  // Surrounding grape-like alveolar cluster
+  // Polyhedral cluster of surrounding alveoli
   const sacCoords = [
-    [-0.95, 0.32, -0.25, 0.64], [0.95, 0.34, -0.22, 0.66],
-    [-0.82, -0.62, -0.18, 0.62], [0.84, -0.58, -0.16, 0.64],
-    [0.02, -0.84, -0.35, 0.68], [-0.45, 0.72, -0.58, 0.56],
-    [0.48, 0.70, -0.55, 0.58], [0, 0.05, -0.92, 0.72]
+    [-0.96, 0.32, -0.24, 0.65], [0.96, 0.34, -0.22, 0.66],
+    [-0.84, -0.62, -0.18, 0.63], [0.85, -0.58, -0.16, 0.64],
+    [0.02, -0.86, -0.35, 0.68], [-0.46, 0.74, -0.58, 0.58],
+    [0.48, 0.72, -0.56, 0.59], [0, 0.05, -0.94, 0.74]
   ];
   sacCoords.forEach(([x, y, z, r]) => {
-    const m = new THREE.Mesh(new THREE.SphereGeometry(r, 28, 22), alvOuterMat);
+    const m = new THREE.Mesh(sculptOrganicSphere(r, 3, 0.055, 5.0), alvOuterMat);
     m.position.set(x, y, z);
     layerAlveoli.add(m);
   });
 
-  // Pores of Kohn (dark inter-alveolar openings on back wall)
-  const poreMat = new THREE.MeshBasicMaterial({ color: 0x3b1218 });
-  [[-0.28, 0.22, -0.58], [0.32, -0.15, -0.56], [-0.08, -0.34, -0.57]].forEach(([x, y, z]) => {
-    const pore = new THREE.Mesh(new THREE.CircleGeometry(0.085, 18), poreMat);
-    pore.position.set(x, y, z);
-    layerAlveoli.add(pore);
+  // Fine golden-cream elastic fibers interlaced over alveolar septa
+  const elastinMat = new THREE.MeshStandardMaterial({ color: 0xe6d39c, roughness: 0.45 });
+  for (let i = 0; i < 5; i++) {
+    const fiber = new THREE.Mesh(new THREE.TorusGeometry(0.97, 0.011, 8, 42), elastinMat);
+    fiber.position.copy(primaryAlv.position);
+    fiber.rotation.set(i * 0.55, i * 0.85, i * 0.35);
+    layerAlveoli.add(fiber);
+  }
+
+  // Pores of Kohn (recessed dark inter-alveolar rings on posterior lumen)
+  const poreOuterMat = new THREE.MeshStandardMaterial({ color: 0x9b3b42, roughness: 0.6 });
+  const poreHoleMat = new THREE.MeshBasicMaterial({ color: 0x24070b });
+  [[-0.28, 0.22, -0.56], [0.32, -0.15, -0.54], [-0.08, -0.34, -0.55]].forEach(([x, y, z]) => {
+    const rimMesh = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.018, 10, 20), poreOuterMat);
+    rimMesh.position.set(x, y, z);
+    const hole = new THREE.Mesh(new THREE.CircleGeometry(0.078, 18), poreHoleMat);
+    hole.position.set(x, y, z + 0.005);
+    layerAlveoli.add(rimMesh, hole);
   });
 
-  // --- LAYER 3: Pulmonary Capillary Basket + 140 Instanced True Biconcave 3D RBCs ---
+  // Layer 3: Anastomosing Pulmonary Capillary Basket (6 vessels) + 160 True Biconcave 3D RBCs
   const capPaths = [
     new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-1.65, 0.95, 0.1), new THREE.Vector3(-1.05, 0.65, 0.68),
-      new THREE.Vector3(-0.35, 0.85, 0.96), new THREE.Vector3(0.45, 0.62, 0.92),
-      new THREE.Vector3(1.12, 0.22, 0.62), new THREE.Vector3(1.68, -0.38, 0.15)
+      new THREE.Vector3(-1.68, 0.96, 0.12), new THREE.Vector3(-1.05, 0.66, 0.72),
+      new THREE.Vector3(-0.34, 0.86, 0.98), new THREE.Vector3(0.46, 0.64, 0.94),
+      new THREE.Vector3(1.14, 0.24, 0.64), new THREE.Vector3(1.70, -0.38, 0.16)
     ]),
     new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-1.65, 0.35, 0.22), new THREE.Vector3(-0.98, 0.02, 0.86),
-      new THREE.Vector3(-0.18, -0.45, 1.05), new THREE.Vector3(0.62, -0.42, 0.88),
-      new THREE.Vector3(1.22, -0.78, 0.42), new THREE.Vector3(1.72, -0.95, 0.02)
+      new THREE.Vector3(-1.68, 0.36, 0.24), new THREE.Vector3(-0.98, 0.02, 0.88),
+      new THREE.Vector3(-0.18, -0.45, 1.08), new THREE.Vector3(0.64, -0.42, 0.90),
+      new THREE.Vector3(1.24, -0.78, 0.44), new THREE.Vector3(1.74, -0.96, 0.04)
     ]),
     new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-1.55, -0.32, 0.18), new THREE.Vector3(-0.92, -0.82, 0.56),
-      new THREE.Vector3(-0.08, -1.08, 0.68), new THREE.Vector3(0.82, -0.96, 0.52),
-      new THREE.Vector3(1.52, -0.55, 0.22)
+      new THREE.Vector3(-1.58, -0.32, 0.20), new THREE.Vector3(-0.92, -0.84, 0.58),
+      new THREE.Vector3(-0.08, -1.10, 0.70), new THREE.Vector3(0.84, -0.98, 0.54),
+      new THREE.Vector3(1.56, -0.56, 0.24)
     ]),
     new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-1.45, 0.72, -0.35), new THREE.Vector3(-0.78, 0.98, -0.72),
-      new THREE.Vector3(0.12, 0.88, -0.95), new THREE.Vector3(0.95, 0.65, -0.72),
-      new THREE.Vector3(1.55, 0.15, -0.28)
+      new THREE.Vector3(-1.46, 0.72, -0.35), new THREE.Vector3(-0.78, 0.98, -0.74),
+      new THREE.Vector3(0.12, 0.90, -0.96), new THREE.Vector3(0.96, 0.66, -0.74),
+      new THREE.Vector3(1.56, 0.16, -0.28)
+    ]),
+    new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-1.25, 0.55, 0.56), new THREE.Vector3(-0.52, 0.18, 0.98),
+      new THREE.Vector3(0.28, 0.12, 1.04), new THREE.Vector3(0.96, -0.28, 0.76)
+    ]),
+    new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-1.18, -0.55, -0.48), new THREE.Vector3(-0.35, -0.92, -0.88),
+      new THREE.Vector3(0.45, -0.78, -0.82), new THREE.Vector3(1.25, -0.35, -0.42)
     ])
   ];
 
-  // Semi-transparent capillary endothelial vessels (graded venous blue -> arterial red)
   capPaths.forEach((curve) => {
     const geo = new THREE.TubeGeometry(curve, 64, 0.082, 14, false);
     const pos = geo.attributes.position;
     const cols = new Float32Array(pos.count * 3);
     const cBlue = new THREE.Color(0x3b5bdb);
-    const cRed = new THREE.Color(0xdc2626);
+    const cRed = new THREE.Color(0xe11d48);
     const tmp = new THREE.Color();
     for (let i = 0; i < pos.count; i++) {
-      const t = THREE.MathUtils.clamp((pos.getX(i) + 1.6) / 3.2, 0, 1);
+      const t = THREE.MathUtils.clamp((pos.getX(i) + 1.65) / 3.3, 0, 1);
       tmp.copy(cBlue).lerp(cRed, t);
       cols[i * 3] = tmp.r; cols[i * 3 + 1] = tmp.g; cols[i * 3 + 2] = tmp.b;
     }
     geo.setAttribute('color', new THREE.BufferAttribute(cols, 3));
-    const mat = new THREE.MeshPhysicalMaterial({
-      vertexColors: true, transparent: true, opacity: 0.34, roughness: 0.2, clearcoat: 0.7, depthWrite: false
-    });
-    layerCapillary.add(new THREE.Mesh(geo, mat));
+    layerCapillary.add(new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({
+      vertexColors: true, transparent: true, opacity: 0.34, roughness: 0.18, clearcoat: 0.72, depthWrite: false
+    })));
   });
 
-  // Build authentic Biconcave Disc Red Blood Cell geometry via LatheGeometry
+  // Authentic Biconcave Erythrocyte Geometry (Lathe)
   const rbcProfile = [];
   for (let i = 0; i <= 16; i++) {
     const u = (i / 16) * Math.PI;
-    const r = Math.sin(u) * 0.068;
-    const y = Math.cos(u) * (0.014 + 0.028 * Math.pow(Math.sin(u), 2.1));
+    const r = Math.sin(u) * 0.066;
+    const y = Math.cos(u) * (0.013 + 0.028 * Math.pow(Math.sin(u), 2.1));
     rbcProfile.push(new THREE.Vector2(Math.max(0.001, r), y));
   }
   const rbcGeo = new THREE.LatheGeometry(rbcProfile, 18);
-  const rbcMat = new THREE.MeshPhysicalMaterial({ roughness: 0.28, clearcoat: 0.65, metalness: 0.05 });
+  const rbcMat = new THREE.MeshPhysicalMaterial({ roughness: 0.25, clearcoat: 0.68, metalness: 0.05 });
 
-  const RBC_COUNT = 140;
+  const RBC_COUNT = 160;
   const rbcInstanced = new THREE.InstancedMesh(rbcGeo, rbcMat, RBC_COUNT);
-  const rbcMeta = [];
-  for (let i = 0; i < RBC_COUNT; i++) {
-    rbcMeta.push({
-      pathIdx: i % capPaths.length,
-      u: Math.random(),
-      speed: 0.065 + Math.random() * 0.035,
-      wobble: Math.random() * Math.PI * 2,
-      radialOff: new THREE.Vector3((Math.random() - 0.5) * 0.04, (Math.random() - 0.5) * 0.04, (Math.random() - 0.5) * 0.04)
-    });
-  }
+  const rbcMeta = Array.from({ length: RBC_COUNT }, (_, i) => ({
+    pathIdx: i % capPaths.length,
+    u: Math.random(),
+    speed: 0.062 + Math.random() * 0.036,
+    wobble: Math.random() * Math.PI * 2,
+    radialOff: new THREE.Vector3((Math.random() - 0.5) * 0.036, (Math.random() - 0.5) * 0.036, (Math.random() - 0.5) * 0.036)
+  }));
   layerCapillary.add(rbcInstanced);
 
-  // --- LAYER 4: Type II Surfactant Cells & Diffusing O₂ / CO₂ Gas Particles ---
-  const type2Mat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.4 });
-  [[-0.55, 0.35, 0.12], [0.58, -0.28, 0.08], [0.15, 0.56, -0.28]].forEach(([x, y, z]) => {
-    const cell = new THREE.Mesh(new THREE.DodecahedronGeometry(0.11, 1), type2Mat);
+  // Layer 4: Type II Surfactant Pneumocytes & O₂ / CO₂ Gas Diffusion
+  const type2Mat = new THREE.MeshPhysicalMaterial({ color: 0xfbbf24, roughness: 0.35, clearcoat: 0.5 });
+  [[-0.48, 0.32, 0.14], [0.56, -0.26, 0.08], [0.14, 0.54, -0.28]].forEach(([x, y, z]) => {
+    const cell = new THREE.Mesh(sculptOrganicSphere(0.115, 2, 0.08), type2Mat);
     cell.position.set(x, y, z);
     layerCellsGas.add(cell);
   });
@@ -2321,55 +2258,44 @@ function initAlveoliLab() {
   const o2Mat = new THREE.MeshBasicMaterial({ color: 0x2dd4bf });
   const co2Mat = new THREE.MeshBasicMaterial({ color: 0xfb923c });
   const gasGeo = new THREE.SphereGeometry(0.024, 8, 8);
-  for (let i = 0; i < 42; i++) {
-    const isO2 = i < 24;
+  for (let i = 0; i < 48; i++) {
+    const isO2 = i < 28;
     const p = new THREE.Mesh(gasGeo, isO2 ? o2Mat : co2Mat);
     p.userData = { isO2, phase: Math.random() * Math.PI * 2, angle: Math.random() * Math.PI * 2, yOff: (Math.random() - 0.5) * 0.9 };
     layerCellsGas.add(p);
     gasParticles.push(p);
   }
 
-  // --- LAYER 5: Alveolar Macrophages, M. tuberculosis Rods & Caseating Granuloma ---
+  // Layer 5: Macrophages, M. tuberculosis Rods & Caseating Granuloma
   const macGroup = new THREE.Group();
-  const macMat = new THREE.MeshPhysicalMaterial({ color: 0x818cf8, roughness: 0.4, transparent: true, opacity: 0.82 });
-  const mac1 = new THREE.Mesh(new THREE.IcosahedronGeometry(0.22, 2), macMat);
-  mac1.position.set(-0.22, -0.12, 0.18);
-  const mac2 = new THREE.Mesh(new THREE.IcosahedronGeometry(0.18, 2), macMat);
-  mac2.position.set(0.28, 0.15, 0.12);
+  const macMat = new THREE.MeshPhysicalMaterial({ color: 0x818cf8, roughness: 0.38, transparent: true, opacity: 0.84 });
+  const mac1 = new THREE.Mesh(sculptOrganicSphere(0.21, 2, 0.12), macMat); mac1.position.set(-0.22, -0.12, 0.18);
+  const mac2 = new THREE.Mesh(sculptOrganicSphere(0.18, 2, 0.12), macMat); mac2.position.set(0.28, 0.15, 0.12);
   macGroup.add(mac1, mac2);
 
-  // Crimson Acid-Fast Bacilli Rods
   const bacilliGroup = new THREE.Group();
   const rodGeo = new THREE.CapsuleGeometry(0.018, 0.095, 6, 10);
   const rodMat = new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0x881337, roughness: 0.35 });
-  for (let i = 0; i < 22; i++) {
+  for (let i = 0; i < 24; i++) {
     const rod = new THREE.Mesh(rodGeo, rodMat);
-    rod.position.set((Math.random() - 0.5) * 0.72, (Math.random() - 0.5) * 0.65, 0.05 + (Math.random() - 0.5) * 0.45);
+    rod.position.set((Math.random() - 0.5) * 0.7, (Math.random() - 0.5) * 0.62, 0.05 + (Math.random() - 0.5) * 0.42);
     rod.rotation.set(Math.random() * 3, Math.random() * 3, Math.random() * 3);
     bacilliGroup.add(rod);
   }
 
-  // Concentric Caseating Granuloma
   const granulomaGroup = new THREE.Group();
-  const caseousCore = new THREE.Mesh(
-    new THREE.SphereGeometry(0.36, 26, 22),
-    new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.92, emissive: 0x451a03 })
-  );
-  const epithelioidRing = new THREE.Mesh(
-    new THREE.TorusGeometry(0.46, 0.11, 16, 32),
-    new THREE.MeshStandardMaterial({ color: 0xbe123c, roughness: 0.55 })
-  );
+  const caseousCore = new THREE.Mesh(sculptOrganicSphere(0.35, 3, 0.06), new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.9, emissive: 0x451a03 }));
+  const epithelioidRing = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.105, 16, 32), new THREE.MeshStandardMaterial({ color: 0xbe123c, roughness: 0.52 }));
   granulomaGroup.add(caseousCore, epithelioidRing);
   granulomaGroup.position.set(0, -0.02, 0.14);
-
   layerPathology.add(macGroup, bacilliGroup, granulomaGroup);
 
-  // Optional custom local ./alveoli.glb detection
+  // Auto-detect optional local ./alveoli.glb
   const alvLoader = new GLTFLoader();
   fetch('./alveoli.glb', { method: 'HEAD' }).then((res) => {
     if (res.ok) {
       alvLoader.load('./alveoli.glb', (gltf) => {
-        badge.textContent = 'Loaded Local ./alveoli.glb + 140 Flowing RBCs ✓';
+        badge.textContent = 'Loaded Local ./alveoli.glb + 160 Flowing RBCs ✓';
         const s = gltf.scene;
         const b = new THREE.Box3().setFromObject(s);
         const sc = 2.4 / (Math.max(...b.getSize(new THREE.Vector3()).toArray()) || 1);
@@ -2380,28 +2306,38 @@ function initAlveoliLab() {
     }
   }).catch(() => {});
 
-  // State Management
-  let alvStage = 0;
-  let alvSpread = 0;
+  let alvStage = 0, alvSpread = 0, camTween = null;
+
+  function flyTo(camPos, targetPos) {
+    camTween = {
+      startCam: camera.position.clone(), endCam: new THREE.Vector3(...camPos),
+      startTgt: controls.target.clone(), endTgt: new THREE.Vector3(...targetPos),
+      t: 0
+    };
+  }
+
+  function setCutVal(v) {
+    const clamped = Math.max(0, Math.min(100, v));
+    document.getElementById('alveoli-cut-slider').value = Math.round(clamped);
+    document.getElementById('alveoli-cut-val').textContent = `${Math.round(clamped)}%`;
+    cutPlane.constant = 1.25 - (clamped / 100) * 1.75;
+    barrierRim.position.z = Math.max(-0.4, Math.min(1.0, cutPlane.constant));
+    barrierRim.visible = clamped > 12;
+  }
 
   function setAlvStage(idx) {
     alvStage = idx;
     const info = ALVEOLI_STAGES[idx];
-    document.getElementById('alveoli-stage-desc').textContent = info.desc;
     document.getElementById('fick-area').textContent = info.area;
     document.getElementById('fick-thick').textContent = info.thick;
     document.getElementById('fick-dlco').textContent = info.dlco;
     document.getElementById('fick-pao2').textContent = info.pao2;
-
     macGroup.visible = idx >= 1;
     bacilliGroup.visible = idx >= 1;
     granulomaGroup.visible = idx >= 2;
     caseousCore.scale.setScalar(idx === 3 ? 1.38 : 1.0);
-    alvPrimaryMat.color.setHex(idx === 3 ? 0xb87476 : (idx === 2 ? 0xd99492 : 0xf7c2be));
-
-    document.querySelectorAll('.alv-stage-btn').forEach((b) => {
-      b.classList.toggle('active', Number(b.dataset.alvStage) === idx);
-    });
+    alvPrimaryMat.color.setHex(idx === 3 ? 0xb87476 : (idx === 2 ? 0xd99492 : 0xf6b9b5));
+    document.querySelectorAll('.alv-stage-btn').forEach((b) => b.classList.toggle('active', Number(b.dataset.alvStage) === idx));
   }
 
   function setSpread(pct) {
@@ -2409,37 +2345,31 @@ function initAlveoliLab() {
     const t = alvSpread / 100;
     document.getElementById('alveoli-spread-slider').value = Math.round(alvSpread);
     document.getElementById('alveoli-spread-val').textContent = `${Math.round(alvSpread)}%`;
-
     layerBronchiole.position.y = t * 1.15;
     layerAlveoli.position.z = -t * 0.85;
-    layerCapillary.position.z = t * 1.1;
+    layerCapillary.position.z = t * 1.12;
     layerCellsGas.position.x = -t * 1.05;
     layerPathology.position.set(t * 1.05, 0, t * 0.45);
   }
 
-  function setZoomDistance(dist) {
-    const clamped = Math.max(2.0, Math.min(7.6, dist));
-    const dir = camera.position.clone().sub(controls.target).normalize();
-    camera.position.copy(controls.target).addScaledVector(dir, clamped);
-    document.getElementById('alveoli-zoom-slider').value = Math.round(clamped * 10);
+  function selectFocus(key) {
+    const p = ALVEOLI_FOCUS_PRESETS[key];
+    if (!p) return;
+    document.querySelectorAll('#alveoli-hotspot-bar .hotspot-chip').forEach((c) => c.classList.toggle('active', c.dataset.afocus === key));
+    document.getElementById('alveoli-hotspot-detail').innerHTML = p.detail;
+    if (typeof p.stage === 'number') setAlvStage(p.stage);
+    setCutVal(p.cut);
+    flyTo(p.cam, p.target);
   }
 
   document.querySelectorAll('.alv-stage-btn').forEach((b) => b.addEventListener('click', () => setAlvStage(Number(b.dataset.alvStage))));
   document.getElementById('alveoli-spread-slider').addEventListener('input', (e) => setSpread(Number(e.target.value)));
-  document.getElementById('alveoli-zoom-slider').addEventListener('input', (e) => setZoomDistance(Number(e.target.value) / 10));
-  document.getElementById('alveoli-cut-slider').addEventListener('input', (e) => {
-    const v = Number(e.target.value); // 0 = closed wall, 100 = deep cutaway
-    cutPlane.constant = 1.25 - (v / 100) * 1.75;
-  });
+  document.getElementById('alveoli-cut-slider').addEventListener('input', (e) => setCutVal(Number(e.target.value)));
+  document.querySelectorAll('#alveoli-hotspot-bar .hotspot-chip').forEach((c) => c.addEventListener('click', () => selectFocus(c.dataset.afocus)));
 
   document.getElementById('btn-alveoli-reset').addEventListener('click', () => {
-    setSpread(0);
-    setAlvStage(0);
-    document.getElementById('alveoli-cut-slider').value = 45;
-    cutPlane.constant = 1.25 - 0.45 * 1.75;
-    controls.target.set(0, 0, 0);
-    camera.position.set(0, 0.3, 4.6);
-    document.getElementById('alveoli-zoom-slider').value = 46;
+    setSpread(0); setAlvStage(0); acinusRoot.rotation.set(0, 0, 0);
+    selectFocus('acinus');
   });
 
   document.getElementById('alveoli-glb-input').addEventListener('change', (e) => {
@@ -2452,20 +2382,19 @@ function initAlveoliLab() {
       const sc = 2.4 / (Math.max(...b.getSize(new THREE.Vector3()).toArray()) || 1);
       s.scale.setScalar(sc);
       s.position.sub(b.getCenter(new THREE.Vector3()).multiplyScalar(sc));
-      layerAlveoli.clear();
-      layerAlveoli.add(s);
+      layerAlveoli.clear(); layerAlveoli.add(s);
       badge.textContent = `Custom Alveoli Model: ${file.name}`;
       URL.revokeObjectURL(url);
     });
   });
 
   setAlvStage(0);
+  setCutVal(55);
 
-  // Flowing RBC & Gas Diffusion Animation Loop
   const clock = new THREE.Clock();
   const dummy = new THREE.Object3D();
   const colVenous = new THREE.Color(0x3b4cca);
-  const colArterial = new THREE.Color(0xdc2626);
+  const colArterial = new THREE.Color(0xe11d48);
   const colTmp = new THREE.Color();
 
   function animate() {
@@ -2474,11 +2403,8 @@ function initAlveoliLab() {
     const dt = Math.min(clock.getDelta(), 0.05);
     const t = clock.elapsedTime;
 
-    // Gentle alveolar micro-ventilation expansion
-    const pulse = 1 + Math.sin(t * 1.7) * 0.032;
-    layerAlveoli.scale.setScalar(pulse);
+    layerAlveoli.scale.setScalar(1 + Math.sin(t * 1.7) * 0.028);
 
-    // Stream 140 Biconcave RBCs along pulmonary capillaries with dynamic oxygenation color
     const oxyFactor = alvStage === 3 ? 0.45 : (alvStage === 2 ? 0.72 : 1.0);
     for (let i = 0; i < RBC_COUNT; i++) {
       const m = rbcMeta[i];
@@ -2486,28 +2412,32 @@ function initAlveoliLab() {
       const curve = capPaths[m.pathIdx];
       const pt = curve.getPointAt(m.u);
       const tan = curve.getTangentAt(m.u);
-
       dummy.position.copy(pt).add(m.radialOff);
       dummy.lookAt(pt.clone().add(tan));
       dummy.rotateZ(t * 2.2 + m.wobble);
       dummy.rotateX(Math.sin(t * 3 + m.wobble) * 0.4);
       dummy.updateMatrix();
       rbcInstanced.setMatrixAt(i, dummy.matrix);
-
       colTmp.copy(colVenous).lerp(colArterial, THREE.MathUtils.clamp(m.u * oxyFactor, 0, 1));
       rbcInstanced.setColorAt(i, colTmp);
     }
     rbcInstanced.instanceMatrix.needsUpdate = true;
     if (rbcInstanced.instanceColor) rbcInstanced.instanceColor.needsUpdate = true;
 
-    // Animate O2 (outward into capillaries) & CO2 (inward into lumen)
     gasParticles.forEach((p) => {
       const u = p.userData;
       const cyc = (t * 0.55 + u.phase) % 1;
-      const rad = u.isO2 ? (0.42 + cyc * 0.65) : (1.08 - cyc * 0.65);
+      const rad = u.isO2 ? (0.42 + cyc * 0.68) : (1.10 - cyc * 0.68);
       p.position.set(Math.cos(u.angle) * rad, u.yOff, Math.sin(u.angle) * rad + 0.18);
     });
 
+    if (camTween) {
+      camTween.t = Math.min(1, camTween.t + dt * 2.4);
+      const ease = 1 - Math.pow(1 - camTween.t, 3);
+      camera.position.lerpVectors(camTween.startCam, camTween.endCam, ease);
+      controls.target.lerpVectors(camTween.startTgt, camTween.endTgt, ease);
+      if (camTween.t >= 1) camTween = null;
+    }
     controls.update();
     renderer.render(scene, camera);
   }
@@ -2518,9 +2448,19 @@ function initAlveoliLab() {
       const w = wrap.clientWidth, h = Math.max(wrap.clientHeight, 320);
       camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h);
     },
-    zoomBy(delta) { setZoomDistance(camera.position.distanceTo(controls.target) + delta); },
-    rotateBy(dx, dy) { acinusRoot.rotation.y += dx; acinusRoot.rotation.x = Math.max(-0.7, Math.min(0.7, acinusRoot.rotation.x + dy)); },
-    setSpread, getSpread: () => alvSpread, setAlvStage,
+    zoomBy(delta) {
+      camTween = null;
+      const dist = THREE.MathUtils.clamp(camera.position.distanceTo(controls.target) + delta, 1.35, 7.6);
+      const dir = camera.position.clone().sub(controls.target).normalize();
+      camera.position.copy(controls.target).addScaledVector(dir, dist);
+    },
+    rotateBy(dx, dy) {
+      camTween = null;
+      acinusRoot.rotation.y += dx;
+      acinusRoot.rotation.x = Math.max(-0.75, Math.min(0.75, acinusRoot.rotation.x + dy));
+    },
+    setSpread, getSpread: () => alvSpread, setAlvStage, selectFocus,
+    openCutaway() { setCutVal(78); },
     reset: () => document.getElementById('btn-alveoli-reset').click()
   };
 }
@@ -2536,7 +2476,7 @@ function getActive3DLab() {
 }
 
 /* =========================================================================
-   5. ROCK-SOLID VOICE ASSIST ENGINE (DESKTOP + ANDROID CHROME COMPATIBLE)
+   5. CONTINUOUS SPEECH VOICE MANAGEMENT (MID-SENTENCE COMMAND EXTRACTION)
    ========================================================================= */
 const voiceBtn = document.getElementById('btn-voice-toggle');
 const voiceDot = document.getElementById('voice-status-dot');
@@ -2549,35 +2489,30 @@ const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
 const isAndroid = /Android/i.test(navigator.userAgent);
 let recognition = null;
 let voiceActive = false;
-let lastCmdTime = 0;
-let lastCmdKey = '';
+let lastCmdTime = 0, lastCmdKey = '';
+let processedWordCounts = new Map(); // Tracks words already scanned per utterance index so continuous speech never re-triggers
 
 const WORD_NUMS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
 
-function executeVoiceCommand(rawText) {
-  const txt = (rawText || '').toLowerCase().trim();
+function scanCommandChunk(chunkText) {
+  const txt = (chunkText || '').toLowerCase().trim();
   if (!txt) return false;
 
-  let cmdKey = '';
-  let action = null;
+  let cmdKey = '', action = null;
 
-  // Slide Jump ("slide 4", "slide four")
-  const slideMatch = txt.match(/slide\s+(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)/);
+  const slideMatch = txt.match(/\bslide\s+(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/);
   if (slideMatch) {
     const n = Number(slideMatch[1]) || WORD_NUMS[slideMatch[1]];
-    if (n >= 1 && n <= totalSlides) {
-      cmdKey = `slide-${n}`;
-      action = () => goToSlide(n - 1);
-    }
-  } else if (/\b(next|next slide|forward|advance)\b/.test(txt)) {
+    if (n >= 1 && n <= totalSlides) { cmdKey = `slide-${n}`; action = () => goToSlide(n - 1); }
+  } else if (/\b(next slide|next|forward|advance)\b/.test(txt)) {
     cmdKey = 'next'; action = () => goToSlide(currentIdx + 1);
-  } else if (/\b(previous|previous slide|prev|preview|preview slide|go back|back|last slide)\b/.test(txt)) {
+  } else if (/\b(previous slide|previous|prev|preview slide|preview|go back|last slide)\b/.test(txt)) {
     cmdKey = 'prev'; action = () => goToSlide(currentIdx - 1);
   } else if (/\b(zoom in|closer|magnify)\b/.test(txt)) {
-    cmdKey = 'zoomIn'; action = () => getActive3DLab()?.zoomBy(-0.65);
+    cmdKey = 'zoomIn'; action = () => getActive3DLab()?.zoomBy(-0.7);
   } else if (/\b(zoom out|further|farther)\b/.test(txt)) {
-    cmdKey = 'zoomOut'; action = () => getActive3DLab()?.zoomBy(0.65);
-  } else if (/\b(spread|spread out|explode|split)\b/.test(txt)) {
+    cmdKey = 'zoomOut'; action = () => getActive3DLab()?.zoomBy(0.7);
+  } else if (/\b(spread out|spread|explode|split)\b/.test(txt)) {
     cmdKey = 'spread'; action = () => { const l = getActive3DLab(); if (l) l.setSpread(Math.min(100, l.getSpread() + 45)); };
   } else if (/\b(emerge|merge|combine|assemble)\b/.test(txt)) {
     cmdKey = 'emerge'; action = () => { const l = getActive3DLab(); if (l) l.setSpread(0); };
@@ -2585,32 +2520,35 @@ function executeVoiceCommand(rawText) {
     cmdKey = 'addHeart'; action = () => { goToSlide(1); lungsLab.toggleHeart(true); };
   } else if (/\b(remove heart|hide heart)\b/.test(txt)) {
     cmdKey = 'remHeart'; action = () => lungsLab.toggleHeart(false);
-  } else if (/\b(healthy)\b/.test(txt)) {
-    cmdKey = 'healthy'; action = () => { lungsLab.setStage('healthy'); alveoliLab.setAlvStage(0); };
+  } else if (/\b(add kidney|show kidney|renal)\b/.test(txt)) {
+    cmdKey = 'addKidney'; action = () => { goToSlide(1); lungsLab.selectFocus('kidney'); };
+  } else if (/\b(remove kidney|hide kidney)\b/.test(txt)) {
+    cmdKey = 'remKidney'; action = () => lungsLab.toggleKidney(false);
+  } else if (/\b(cutaway|open section|dissect)\b/.test(txt)) {
+    cmdKey = 'cut'; action = () => getActive3DLab()?.openCutaway();
+  } else if (/\b(click|select|tap)\b/.test(txt)) {
+    cmdKey = 'click'; action = () => triggerAirClick();
   } else if (/\b(cavitary|cavity)\b/.test(txt)) {
     cmdKey = 'cavitary'; action = () => { lungsLab.setStage('cavitary'); alveoliLab.setAlvStage(3); };
   } else if (/\b(granuloma)\b/.test(txt)) {
-    cmdKey = 'granuloma'; action = () => { goToSlide(2); alveoliLab.setAlvStage(2); };
+    cmdKey = 'granuloma'; action = () => { goToSlide(2); alveoliLab.selectFocus('granuloma'); };
   } else if (/\b(miliary)\b/.test(txt)) {
     cmdKey = 'miliary'; action = () => lungsLab.setStage('miliary');
+  } else if (/\b(healthy)\b/.test(txt)) {
+    cmdKey = 'healthy'; action = () => { lungsLab.setStage('healthy'); alveoliLab.setAlvStage(0); };
   } else if (/\b(reset)\b/.test(txt)) {
     cmdKey = 'reset'; action = () => getActive3DLab()?.reset();
-  } else if (/\b(replay|words)\b/.test(txt)) {
+  } else if (/\b(replay words|words)\b/.test(txt)) {
     cmdKey = 'words'; action = () => triggerSlideWords(slides[currentIdx]);
-  } else if (/\b(lungs)\b/.test(txt)) {
-    cmdKey = 'goLungs'; action = () => goToSlide(1);
-  } else if (/\b(alveoli|alveolar)\b/.test(txt)) {
-    cmdKey = 'goAlv'; action = () => goToSlide(2);
   }
 
   if (!action) return false;
-
   const now = Date.now();
-  if (cmdKey === lastCmdKey && now - lastCmdTime < 950) return true; // debounce interim+final
+  if (cmdKey === lastCmdKey && now - lastCmdTime < 900) return false;
   lastCmdKey = cmdKey;
   lastCmdTime = now;
   action();
-  voiceTranscript.textContent = `✓ Executed: "${txt}"`;
+  voiceTranscript.innerHTML = `<span style="color:#6EE7B7;">✓ [${cmdKey.toUpperCase()}]</span> ← "${txt}"`;
   return true;
 }
 
@@ -2619,51 +2557,60 @@ function startVoiceAssist() {
   if (!SpeechRec) {
     voiceBadge.textContent = 'Unsupported';
     voiceDot.className = 'status-dot err';
-    voiceHint.innerHTML = '<b style="color:#FCA5A5;">Web Speech API unavailable in this browser.</b> Use Chrome/Edge over HTTPS (Vercel) or type commands below.';
+    voiceHint.innerHTML = '<b style="color:#FCA5A5;">Web Speech API unavailable here.</b> Open on Chrome over HTTPS (Vercel) or use the test box below.';
     return;
   }
 
-  // IMPORTANT: Do NOT call getUserMedia({audio:true}) alongside SpeechRecognition — it locks the mic on Android Chrome!
   voiceActive = true;
   voiceBtn.classList.add('active');
   voiceDot.className = 'status-dot live';
   voiceBadge.textContent = 'Listening';
+  processedWordCounts.clear();
 
   if (!recognition) {
     recognition = new SpeechRec();
     recognition.lang = 'en-US';
     recognition.interimResults = true;
-    recognition.maxAlternatives = 3;
-    recognition.continuous = !isAndroid; // Android Chrome pauses reliably only when continuous=false + clean restart
+    recognition.maxAlternatives = 1;
+    recognition.continuous = !isAndroid;
 
     recognition.onstart = () => {
+      processedWordCounts.clear();
       voiceBadge.textContent = 'Listening';
       voiceDot.className = 'status-dot live';
-      voiceTranscript.textContent = '🎤 Listening… say "next slide", "previous", "preview slide", "zoom in"…';
+      voiceTranscript.textContent = '🎤 Continuous speech ready — lecture normally & drop "next", "previous", "zoom in", "add kidney" anytime.';
     };
 
     recognition.onresult = (event) => {
-      const res = event.results[event.results.length - 1];
-      let matched = false;
-      for (let i = 0; i < res.length; i++) {
-        const phrase = res[i].transcript.trim();
-        if (i === 0) voiceTranscript.textContent = `Heard: "${phrase}"`;
-        if (executeVoiceCommand(phrase)) { matched = true; break; }
-      }
-      // On continuous desktop mode, restart cleanly on final match to keep latency snappy
-      if (matched && !isAndroid && res.isFinal) {
-        try { recognition.stop(); } catch (_) {}
+      // Scan ONLY newly spoken words at the tail of the latest utterance so continuous speech works seamlessly!
+      const idx = event.results.length - 1;
+      const fullPhrase = event.results[idx][0].transcript.trim();
+      const words = fullPhrase.split(/\s+/).filter(Boolean);
+      const prevCount = processedWordCounts.get(idx) || 0;
+
+      if (words.length > prevCount) {
+        // Keep 1 overlapping previous word so 2-word commands like "next slide" or "add kidney" always match
+        const start = Math.max(0, prevCount - 1);
+        const deltaChunk = words.slice(start).join(' ');
+        const matched = scanCommandChunk(deltaChunk);
+        if (matched) {
+          processedWordCounts.set(idx, words.length);
+        } else {
+          // Show live rolling tail of continuous lecture
+          voiceTranscript.textContent = `🎤 …${words.slice(-9).join(' ')}`;
+          if (event.results[idx].isFinal) processedWordCounts.set(idx, words.length);
+        }
       }
     };
 
     recognition.onerror = (ev) => {
-      if (ev.error === 'no-speech' || ev.error === 'aborted') return; // silently auto-recover in onend
+      if (ev.error === 'no-speech' || ev.error === 'aborted') return;
       if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
         voiceActive = false;
         voiceBtn.classList.remove('active');
         voiceDot.className = 'status-dot err';
         voiceBadge.textContent = 'Blocked';
-        voiceHint.innerHTML = '<b style="color:#FCA5A5;">Microphone blocked.</b> Allow mic access in browser site settings (works best on HTTPS / Vercel).';
+        voiceHint.innerHTML = '<b style="color:#FCA5A5;">Microphone permission denied.</b> Allow mic in Chrome site settings (HTTPS required).';
       } else {
         voiceBadge.textContent = ev.error;
         voiceDot.className = 'status-dot warn';
@@ -2672,17 +2619,13 @@ function startVoiceAssist() {
 
     recognition.onend = () => {
       if (voiceActive) {
-        setTimeout(() => {
-          if (!voiceActive) return;
-          try { recognition.start(); } catch (_) {}
-        }, 280);
+        setTimeout(() => { if (voiceActive) { try { recognition.start(); } catch (_) {} } }, 220);
       } else {
         voiceBadge.textContent = 'Off';
         voiceDot.className = 'status-dot';
       }
     };
   }
-
   try { recognition.start(); } catch (_) {}
 }
 
@@ -2698,7 +2641,7 @@ voiceBtn.addEventListener('click', () => voiceActive ? stopVoiceAssist() : start
 document.getElementById('btn-voice-close').addEventListener('click', () => { stopVoiceAssist(); voiceHud.classList.remove('open'); });
 document.getElementById('voice-test-run').addEventListener('click', () => {
   const inp = document.getElementById('voice-test-input');
-  if (!executeVoiceCommand(inp.value)) voiceTranscript.textContent = `No command matched "${inp.value}"`;
+  if (!scanCommandChunk(inp.value)) voiceTranscript.textContent = `No command matched "${inp.value}"`;
   inp.value = '';
 });
 document.getElementById('voice-test-input').addEventListener('keydown', (e) => {
@@ -2706,7 +2649,7 @@ document.getElementById('voice-test-input').addEventListener('keydown', (e) => {
 });
 
 /* =========================================================================
-   6. MEDIAPIPE HAND GESTURE CONTROL (PALM ZOOM, FIST OUT, PINCH SPREAD)
+   6. 1-FINGER AIR MOUSE (PUSH-FORWARD/BACK CLICK) + 3D & SLIDE HAND GESTURES
    ========================================================================= */
 const gestureBtn = document.getElementById('btn-gesture-toggle');
 const gestureDot = document.getElementById('gesture-status-dot');
@@ -2716,12 +2659,61 @@ const gestureVideo = document.getElementById('gesture-video');
 const gestureCanvas = document.getElementById('gesture-canvas');
 const gestureCtx = gestureCanvas.getContext('2d');
 const dwellBadge = document.getElementById('gesture-dwell-ring');
+const depthBar = document.getElementById('gesture-depth-bar');
+const airCursor = document.getElementById('air-cursor');
 
-let gestureRunning = false;
-let handLandmarker = null;
-let camStream = null;
-let lastVideoTime = -1;
-let dwellType = '', dwellStart = 0, lastNavTime = 0, prevIndexX = null, prevIndexY = null;
+let gestureRunning = false, handLandmarker = null, camStream = null, lastVideoTime = -1;
+let dwellType = '', dwellStart = 0, lastNavTime = 0;
+let prevPinchX = null, prevPinchY = null;
+
+// Air Mouse State (Smooth 1-Finger Cursor + Forward/Backward Depth Tap Click)
+let airX = window.innerWidth / 2, airY = window.innerHeight / 2;
+let hoveredEl = null;
+let baselineDepth = null; // smoothed apparent palm scale + tip Z
+let lastAirClickTime = 0;
+let pushArmed = false;
+
+function clearAirHover() {
+  if (hoveredEl) { hoveredEl.classList.remove('air-hover-highlight'); hoveredEl = null; }
+  airCursor.classList.remove('hovering');
+}
+
+function findInteractiveTarget(x, y) {
+  const stack = document.elementsFromPoint(x, y);
+  for (const el of stack) {
+    if (el.id === 'air-cursor' || el.closest('#gesture-hud')) continue;
+    const hit = el.closest('button, a, label, input, select, .flip-card, .cxr-pin, .hotspot-chip, .grid-item');
+    if (hit) return hit;
+  }
+  return null;
+}
+
+function triggerAirClick() {
+  const now = performance.now();
+  if (now - lastAirClickTime < 650) return;
+  lastAirClickTime = now;
+
+  airCursor.classList.add('clicking');
+  setTimeout(() => airCursor.classList.remove('clicking'), 220);
+
+  const target = findInteractiveTarget(airX, airY);
+  if (!target) {
+    dwellBadge.textContent = '👆 Air Tap (No Button)';
+    return;
+  }
+
+  if (target.tagName === 'INPUT' && target.type === 'range') {
+    const rect = target.getBoundingClientRect();
+    const frac = THREE.MathUtils.clamp((airX - rect.left) / Math.max(rect.width, 1), 0, 1);
+    const min = Number(target.min || 0), max = Number(target.max || 100);
+    target.value = Math.round(min + frac * (max - min));
+    target.dispatchEvent(new Event('input', { bubbles: true }));
+    target.dispatchEvent(new Event('change', { bubbles: true }));
+  } else {
+    target.click();
+  }
+  dwellBadge.textContent = `👆 Clicked!`;
+}
 
 async function startHandGestures() {
   gestureHud.classList.add('open');
@@ -2730,8 +2722,6 @@ async function startHandGestures() {
     dwellBadge.textContent = 'Use Sim Buttons';
     return;
   }
-
-  // Request camera synchronously inside the click gesture so browser triggers permission prompt immediately
   try {
     gestureBadge.textContent = 'Cam Prompt…';
     camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: 320, height: 240 }, audio: false });
@@ -2759,7 +2749,7 @@ async function startHandGestures() {
           delegate: 'GPU'
         },
         runningMode: 'VIDEO',
-        numHands: 1
+        numHands: 2
       };
       try { handLandmarker = await vision.HandLandmarker.createFromOptions(fileset, opts); }
       catch (_) { opts.baseOptions.delegate = 'CPU'; handLandmarker = await vision.HandLandmarker.createFromOptions(fileset, opts); }
@@ -2777,12 +2767,23 @@ function stopHandGestures() {
   gestureBtn.classList.remove('active-crimson');
   gestureDot.className = 'status-dot';
   gestureBadge.textContent = 'Off';
+  airCursor.classList.remove('visible');
+  clearAirHover();
   if (camStream) { camStream.getTracks().forEach((t) => t.stop()); camStream = null; }
   gestureVideo.srcObject = null;
   gestureCtx.clearRect(0, 0, gestureCanvas.width, gestureCanvas.height);
 }
 
 function dist2D(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+
+function getFingerStates(lm) {
+  const wrist = lm[0];
+  const defs = [[8, 6, 5], [12, 10, 9], [16, 14, 13], [20, 18, 17]];
+  return defs.map(([tip, pip, mcp]) =>
+    dist2D(lm[tip], wrist) > dist2D(lm[pip], wrist) * 1.07 &&
+    dist2D(lm[tip], mcp) > dist2D(lm[pip], mcp) * 1.15
+  );
+}
 
 function gestureLoop() {
   if (!gestureRunning) return;
@@ -2796,75 +2797,139 @@ function gestureLoop() {
 
   const res = handLandmarker.detectForVideo(gestureVideo, performance.now());
   if (!res.landmarks?.length) {
-    dwellType = ''; prevIndexX = null; dwellBadge.textContent = 'Show Hand';
+    dwellType = ''; prevPinchX = null; baselineDepth = null; pushArmed = false;
+    airCursor.classList.remove('visible');
+    clearAirHover();
+    dwellBadge.textContent = 'Show Hand';
     return;
   }
 
-  const lm = res.landmarks[0];
-  // Draw compact landmark dots
-  gestureCtx.fillStyle = '#38BDF8';
-  lm.forEach((p) => {
-    gestureCtx.beginPath();
-    gestureCtx.arc(p.x * gestureCanvas.width, p.y * gestureCanvas.height, 3, 0, Math.PI * 2);
-    gestureCtx.fill();
+  // Draw landmarks for detected hands
+  res.landmarks.forEach((hand, hIdx) => {
+    gestureCtx.fillStyle = hIdx === 0 ? '#38BDF8' : '#F472B6';
+    hand.forEach((p) => {
+      gestureCtx.beginPath();
+      gestureCtx.arc(p.x * gestureCanvas.width, p.y * gestureCanvas.height, 3, 0, Math.PI * 2);
+      gestureCtx.fill();
+    });
   });
-
-  const palmSize = Math.max(dist2D(lm[0], lm[9]), 0.05);
-  const tips = [8, 12, 16, 20];
-  const pips = [6, 10, 14, 18];
-  const extended = tips.map((tip, i) => dist2D(lm[tip], lm[0]) > dist2D(lm[pips[i]], lm[0]) * 1.12);
-  const extCount = extended.filter(Boolean).length;
-  const pinchDist = dist2D(lm[4], lm[8]) / palmSize;
-  const openness = tips.reduce((acc, tip) => acc + dist2D(lm[tip], lm[0]) / palmSize, 0) / 4;
 
   const lab = getActive3DLab();
   const now = performance.now();
 
-  if (pinchDist < 0.36 && lab) {
-    // Pinch horizontal sweep = Spread Out <-> Emerge
-    const spreadPct = THREE.MathUtils.clamp((1 - lm[8].x) * 120 - 10, 0, 100);
+  // TWO HANDS DETECTED -> Spread Out <-> Emerge 3D Layers
+  if (res.landmarks.length === 2 && lab) {
+    airCursor.classList.remove('visible'); clearAirHover();
+    const handsDist = dist2D(res.landmarks[0][9], res.landmarks[1][9]);
+    const spreadPct = THREE.MathUtils.clamp((handsDist - 0.16) * 210, 0, 100);
     lab.setSpread(spreadPct);
-    dwellBadge.textContent = `🤏 Spread ${Math.round(spreadPct)}%`;
-    dwellType = '';
-  } else if (extCount === 1 && extended[0] && lab) {
-    // 1 Index Finger = Smooth 360° 3D Rotate
-    if (prevIndexX !== null) {
-      lab.rotateBy(-(lm[8].x - prevIndexX) * 5.2, (lm[8].y - prevIndexY) * 3.8);
+    dwellBadge.textContent = `🙌 Spread ${Math.round(spreadPct)}%`;
+    dwellType = ''; prevPinchX = null;
+    return;
+  }
+
+  const lm = res.landmarks[0];
+  const palmSize = Math.max(dist2D(lm[0], lm[9]), 0.045);
+  const extended = getFingerStates(lm);
+  const extCount = extended.filter(Boolean).length;
+  const pinchDist = dist2D(lm[4], lm[8]) / palmSize;
+  const openness = [8, 12, 16, 20].reduce((acc, tip) => acc + dist2D(lm[tip], lm[0]) / palmSize, 0) / 4;
+
+  // 1) PINCH + MOVE -> Rotate & Move 3D Model
+  if (pinchDist < 0.36 && lab) {
+    airCursor.classList.remove('visible'); clearAirHover();
+    if (prevPinchX !== null) {
+      lab.rotateBy(-(lm[8].x - prevPinchX) * 5.8, (lm[8].y - prevPinchY) * 4.2);
     }
-    prevIndexX = lm[8].x; prevIndexY = lm[8].y;
-    dwellBadge.textContent = '☝️ Rotating 3D';
+    prevPinchX = lm[8].x; prevPinchY = lm[8].y;
+    dwellBadge.textContent = '🤏 Rotating 3D Model';
+    dwellType = ''; baselineDepth = null;
+    return;
+  }
+  prevPinchX = null;
+
+  // 2) 1 INDEX FINGER -> Air Mouse Pointer + Forward/Backward Depth Tap Click
+  if (extCount === 1 && extended[0]) {
     dwellType = '';
-  } else if (extCount === 2 && extended[0] && extended[1] && !extended[2]) {
-    // 2 Fingers held 0.65s = Next Slide
-    prevIndexX = null;
+    // Map inner 76% of camera view to 100% of screen so corners are easy to reach
+    const normX = THREE.MathUtils.clamp((1 - lm[8].x - 0.12) / 0.76, 0, 1);
+    const normY = THREE.MathUtils.clamp((lm[8].y - 0.12) / 0.76, 0, 1);
+    const targetX = normX * window.innerWidth;
+    const targetY = normY * window.innerHeight;
+    airX += (targetX - airX) * 0.34;
+    airY += (targetY - airY) * 0.34;
+
+    airCursor.classList.add('visible');
+    airCursor.style.left = `${airX}px`;
+    airCursor.style.top = `${airY}px`;
+
+    const hit = findInteractiveTarget(airX, airY);
+    if (hit !== hoveredEl) {
+      clearAirHover();
+      if (hit) { hoveredEl = hit; hoveredEl.classList.add('air-hover-highlight'); airCursor.classList.add('hovering'); }
+    }
+
+    // Combined forward-depth metric: apparent scale grows + negative Z grows when moving finger toward camera
+    const depthMetric = palmSize * 1.45 - (lm[8].z || 0) * 1.1;
+    if (baselineDepth === null) baselineDepth = depthMetric;
+    const surge = depthMetric - baselineDepth;
+    // Gently adapt baseline only when not actively pushing forward
+    if (surge < 0.022) baselineDepth = baselineDepth * 0.94 + depthMetric * 0.06;
+
+    const barPct = THREE.MathUtils.clamp(22 + surge * 1450, 8, 100);
+    depthBar.style.width = `${barPct}%`;
+    depthBar.style.background = surge > 0.036 ? '#F43F5E' : '#38BDF8';
+
+    // Forward push arms & fires click; pulling back resets cleanly for next click
+    if (surge > 0.042 && !pushArmed) {
+      pushArmed = true;
+      triggerAirClick();
+    } else if (surge < 0.015) {
+      pushArmed = false;
+      dwellBadge.textContent = hit ? '☝️ Push Forward to Click' : '☝️ Air Mouse Active';
+    }
+    return;
+  }
+
+  // Hide Air Mouse for non-pointing gestures
+  airCursor.classList.remove('visible');
+  clearAirHover();
+  baselineDepth = null;
+  pushArmed = false;
+
+  // 3) 2 FINGERS (HOLD 0.6s) -> Next Slide
+  if (extCount === 2 && extended[0] && extended[1] && !extended[2]) {
     if (dwellType !== 'next') { dwellType = 'next'; dwellStart = now; }
-    const pct = Math.min(100, Math.round(((now - dwellStart) / 650) * 100));
-    dwellBadge.textContent = `✌️ Next ${pct}%`;
-    if (now - dwellStart >= 650 && now - lastNavTime > 1100) {
+    const pct = Math.min(100, Math.round(((now - dwellStart) / 600) * 100));
+    dwellBadge.textContent = `✌️ Next Slide ${pct}%`;
+    if (now - dwellStart >= 600 && now - lastNavTime > 1050) {
       goToSlide(currentIdx + 1); lastNavTime = now; dwellStart = now + 500;
     }
-  } else if (extCount === 3 && extended[0] && extended[1] && extended[2]) {
-    // 3 Fingers held 0.65s = Previous Slide
-    prevIndexX = null;
+  }
+  // 4) 3 FINGERS (HOLD 0.6s) -> Previous Slide
+  else if (extCount === 3 && extended[0] && extended[1] && extended[2]) {
     if (dwellType !== 'prev') { dwellType = 'prev'; dwellStart = now; }
-    const pct = Math.min(100, Math.round(((now - dwellStart) / 650) * 100));
-    dwellBadge.textContent = `🤟 Prev ${pct}%`;
-    if (now - dwellStart >= 650 && now - lastNavTime > 1100) {
+    const pct = Math.min(100, Math.round(((now - dwellStart) / 600) * 100));
+    dwellBadge.textContent = `🤟 Prev Slide ${pct}%`;
+    if (now - dwellStart >= 600 && now - lastNavTime > 1050) {
       goToSlide(currentIdx - 1); lastNavTime = now; dwellStart = now + 500;
     }
-  } else if (openness > 1.72 && extCount >= 4 && lab) {
-    // Open Palm = Zoom In
-    prevIndexX = null; dwellType = '';
-    lab.zoomBy(-0.065);
+  }
+  // 5) OPEN PALM -> Zoom In 3D
+  else if (openness > 1.65 && extCount >= 4 && lab) {
+    dwellType = '';
+    lab.zoomBy(-0.07);
     dwellBadge.textContent = '🖐 Zooming In';
-  } else if (openness < 1.05 && extCount === 0 && lab) {
-    // Closed Fist = Zoom Out
-    prevIndexX = null; dwellType = '';
-    lab.zoomBy(0.065);
+  }
+  // 6) CLOSED FIST -> Zoom Out 3D
+  else if (openness < 1.08 && extCount === 0 && lab) {
+    dwellType = '';
+    lab.zoomBy(0.07);
     dwellBadge.textContent = '✊ Zooming Out';
-  } else {
-    prevIndexX = null; dwellType = '';
-    dwellBadge.textContent = 'Hand Detected';
+  }
+  else {
+    dwellType = '';
+    dwellBadge.textContent = 'Hand Ready';
   }
 }
 
@@ -2893,7 +2958,7 @@ const aeroCanvas = document.getElementById('aerosol-canvas');
 const aeroCtx = aeroCanvas.getContext('2d');
 const droplets = Array.from({ length: 68 }, () => ({
   x: 40 + Math.random() * 480, y: 40 + Math.random() * 170,
-  vx: 0.7 + Math.random() * 1.4, vy: (Math.random() - 0.5) * 0.6, r: 2 + Math.random() * 2.6, alive: true
+  vx: 0.7 + Math.random() * 1.4, vy: (Math.random() - 0.5) * 0.6, r: 2 + Math.random() * 2.6
 }));
 
 function updateAerosolRisk() {
@@ -2921,7 +2986,6 @@ function animateAerosol() {
   const { n95, vent, uv, cough, activeCount } = updateAerosolRisk();
   aeroCtx.clearRect(0, 0, aeroCanvas.width, aeroCanvas.height);
 
-  // Upper-room UV-C glow
   if (uv) {
     const g = aeroCtx.createLinearGradient(0, 0, 0, 95);
     g.addColorStop(0, 'rgba(139, 92, 246, 0.38)');
@@ -2929,7 +2993,6 @@ function animateAerosol() {
     aeroCtx.fillStyle = g;
     aeroCtx.fillRect(0, 0, aeroCanvas.width, 95);
   }
-  // Ventilation airflow streaks
   if (vent) {
     aeroCtx.strokeStyle = 'rgba(45, 212, 191, 0.28)';
     aeroCtx.lineWidth = 1.5;
@@ -2937,7 +3000,6 @@ function animateAerosol() {
       aeroCtx.beginPath(); aeroCtx.moveTo(20, y); aeroCtx.lineTo(540, y - 16); aeroCtx.stroke();
     }
   }
-  // Source & Host silhouettes
   aeroCtx.fillStyle = cough ? '#2DD4BF' : '#F43F5E';
   aeroCtx.fillRect(14, 92, 18, 66);
   aeroCtx.fillStyle = n95 ? '#2DD4BF' : '#94A3B8';
@@ -2946,7 +3008,7 @@ function animateAerosol() {
   droplets.forEach((d, idx) => {
     d.x += d.vx * (vent ? 2.2 : 1.0);
     d.y += d.vy + (vent ? -0.35 : 0);
-    if (d.x > 522 || d.y < 12 || d.y > 238) { d.x = 34; d.y = 105 + (Math.random() - 0.5) * 44; }
+    if (d.x > 522 || d.y < 12 || d.y > 234) { d.x = 34; d.y = 105 + (Math.random() - 0.5) * 44; }
     if (idx >= activeCount) return;
     aeroCtx.fillStyle = (uv && d.y < 85) ? '#A78BFA' : '#FB7185';
     aeroCtx.beginPath(); aeroCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2); aeroCtx.fill();
@@ -3045,36 +3107,29 @@ function drawSpirometry(mode) {
   const ctx = c.getContext('2d');
   ctx.clearRect(0, 0, c.width, c.height);
 
-  // Axes
-  const ox = 60, oy = 185, w = 460;
+  const ox = 60, oy = 180, w = 460;
   ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 1.2;
-  ctx.beginPath(); ctx.moveTo(ox, 25); ctx.lineTo(ox, 285); ctx.moveTo(ox, oy); ctx.lineTo(ox + w, oy); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(ox, 25); ctx.lineTo(ox, 280); ctx.moveTo(ox, oy); ctx.lineTo(ox + w, oy); ctx.stroke();
   ctx.fillStyle = '#5A554E'; ctx.font = '11px JetBrains Mono';
   ctx.fillText('Expiration (+L/s)', ox + 8, 36);
-  ctx.fillText('Inspiration (−L/s)', ox + 8, 276);
+  ctx.fillText('Inspiration (−L/s)', ox + 8, 272);
   ctx.fillText('TLC → Volume (L) → RV', ox + w - 165, oy - 8);
 
-  // Reference Normal dashed outline
   function plotLoop(type, strokeColor, dashed) {
     ctx.save();
     ctx.strokeStyle = strokeColor; ctx.lineWidth = dashed ? 1.6 : 3.2;
     if (dashed) ctx.setLineDash([5, 5]);
     ctx.beginPath();
     if (type === 'normal') {
-      ctx.moveTo(ox + 20, oy);
-      ctx.lineTo(ox + 80, oy - 135);
-      ctx.lineTo(ox + 380, oy);
-      ctx.quadraticCurveTo(ox + 200, oy + 98, ox + 20, oy);
+      ctx.moveTo(ox + 20, oy); ctx.lineTo(ox + 80, oy - 132); ctx.lineTo(ox + 380, oy);
+      ctx.quadraticCurveTo(ox + 200, oy + 96, ox + 20, oy);
     } else if (type === 'restrictive') {
-      ctx.moveTo(ox + 150, oy);
-      ctx.lineTo(ox + 195, oy - 102);
-      ctx.lineTo(ox + 380, oy);
-      ctx.quadraticCurveTo(ox + 265, oy + 68, ox + 150, oy);
+      ctx.moveTo(ox + 150, oy); ctx.lineTo(ox + 195, oy - 100); ctx.lineTo(ox + 380, oy);
+      ctx.quadraticCurveTo(ox + 265, oy + 66, ox + 150, oy);
     } else {
-      ctx.moveTo(ox + 10, oy);
-      ctx.lineTo(ox + 65, oy - 88);
+      ctx.moveTo(ox + 10, oy); ctx.lineTo(ox + 65, oy - 86);
       ctx.quadraticCurveTo(ox + 155, oy - 24, ox + 340, oy);
-      ctx.quadraticCurveTo(ox + 175, oy + 82, ox + 10, oy);
+      ctx.quadraticCurveTo(ox + 175, oy + 80, ox + 10, oy);
     }
     ctx.stroke();
     ctx.restore();
@@ -3085,7 +3140,7 @@ function drawSpirometry(mode) {
 document.querySelectorAll('.spiro-mode-btn').forEach((b) => b.addEventListener('click', () => drawSpirometry(b.dataset.mode)));
 drawSpirometry('normal');
 
-// --- Slide 08: Diagnostic Suite (CXR Pins + Mantoux Slider) ---
+// --- Slide 08: Diagnostic Suite ---
 document.querySelectorAll('.dx-tab-btn').forEach((btn) => {
   btn.addEventListener('click', () => {
     const t = btn.dataset.dx;
@@ -3157,7 +3212,6 @@ function drawKillCurve(mode) {
   for (let m = 0; m <= 6; m++) ctx.fillText(`M${m}`, 46 + m * 74, 224);
   ctx.fillText('Log₁₀ CFU', 6, 34);
 
-  // Rapid Intensive kill (Month 0 -> 2)
   ctx.strokeStyle = '#246359'; ctx.lineWidth = 3.2;
   ctx.beginPath();
   ctx.moveTo(48, 40);
