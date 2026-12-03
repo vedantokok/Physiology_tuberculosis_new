@@ -41,7 +41,11 @@
       --font-mono: 'JetBrains Mono', monospace;
     }
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     html, body {
       height: 100%;
@@ -53,14 +57,19 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Top Progress Hairline */
+    /* =====================================================================
+       TOP PROGRESS HAIRLINE & VIRTUAL 1-FINGER AIR MOUSE CURSOR
+       ===================================================================== */
     #top-progress-wrap {
       position: fixed;
-      top: 0; left: 0; right: 0;
+      top: 0;
+      left: 0;
+      right: 0;
       height: 3px;
-      background: rgba(24,22,20,0.08);
-      z-index: 200;
+      background: rgba(24, 22, 20, 0.08);
+      z-index: 250;
     }
+
     #top-progress-bar {
       height: 100%;
       width: 8.33%;
@@ -68,50 +77,142 @@
       transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Floating Air-Mouse Virtual Cursor */
     #air-cursor {
       position: fixed;
-      top: -80px; left: -80px;
-      width: 30px; height: 30px;
-      border-radius: 50%;
-      border: 2.5px solid #38BDF8;
-      background: rgba(56, 189, 248, 0.18);
-      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.16), 0 6px 18px rgba(0, 0, 0, 0.35);
+      top: -120px;
+      left: -120px;
+      width: 46px;
+      height: 46px;
       transform: translate(-50%, -50%);
       pointer-events: none;
       z-index: 9999;
       display: none;
       align-items: center;
       justify-content: center;
-      transition: width 0.12s ease, height 0.12s ease, border-color 0.12s ease, background 0.12s ease;
     }
-    #air-cursor.visible { display: flex; }
+
+    #air-cursor.visible {
+      display: flex;
+    }
+
+    #air-cursor svg.air-ring-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    #air-cursor .air-ring-bg {
+      fill: rgba(56, 189, 248, 0.14);
+      stroke: rgba(56, 189, 248, 0.65);
+      stroke-width: 2.6;
+      transition: stroke 0.15s ease, fill 0.15s ease;
+    }
+
+    #air-cursor .air-ring-progress {
+      fill: none;
+      stroke: #22C55E;
+      stroke-width: 3.4;
+      stroke-linecap: round;
+      stroke-dasharray: 125.66;
+      stroke-dashoffset: 125.66;
+      transition: stroke-dashoffset 0.05s linear;
+    }
+
     #air-cursor .air-core {
-      width: 7px; height: 7px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      background: #fff;
-      box-shadow: 0 0 6px #38BDF8;
+      background: #ffffff;
+      border: 2px solid #0284C7;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.9);
+      transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
     }
-    #air-cursor.hovering {
-      width: 38px; height: 38px;
-      border-color: #22C55E;
-      background: rgba(34, 197, 94, 0.22);
+
+    #air-cursor.hovering .air-ring-bg {
+      fill: rgba(34, 197, 94, 0.16);
+      stroke: rgba(34, 197, 94, 0.85);
     }
-    #air-cursor.clicking {
-      width: 22px; height: 22px;
-      border-color: #F43F5E;
-      background: rgba(244, 63, 94, 0.55);
-      box-shadow: 0 0 0 14px rgba(244, 63, 94, 0.18);
+
+    #air-cursor.hovering .air-core {
+      transform: scale(1.18);
+      border-color: #16A34A;
     }
+
+    #air-cursor.clicking .air-ring-bg {
+      fill: rgba(244, 63, 94, 0.34);
+      stroke: #F43F5E;
+    }
+
+    #air-cursor.clicking .air-core {
+      transform: scale(1.65);
+      background: #F43F5E;
+      border-color: #ffffff;
+    }
+
+    #air-cursor-label {
+      position: absolute;
+      top: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.88);
+      color: #E2E8F0;
+      white-space: nowrap;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    #air-cursor.hovering #air-cursor-label,
+    #air-cursor.clicking #air-cursor-label {
+      opacity: 1;
+    }
+
     .air-hover-highlight {
       outline: 2.5px solid #22C55E !important;
       outline-offset: 2px;
+      box-shadow: 0 0 0 5px rgba(34, 197, 94, 0.18) !important;
     }
 
-    /* Top Floating Navigation Bar */
+    /* Toast feedback banner for voice & gesture actions */
+    #action-toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 260;
+      background: rgba(20, 19, 17, 0.92);
+      color: #F4F0E8;
+      border: 1px solid rgba(244, 240, 232, 0.18);
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    #action-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =====================================================================
+       TOP PERSISTENT FLOATING NAVIGATION BAR
+       ===================================================================== */
     .top-bar {
       position: fixed;
-      top: 14px; left: 20px; right: 20px;
+      top: 14px;
+      left: 20px;
+      right: 20px;
       z-index: 150;
       display: flex;
       align-items: center;
@@ -119,11 +220,12 @@
       pointer-events: none;
       gap: 10px;
     }
+
     .brand-pill, .assist-bar {
       pointer-events: auto;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       background: rgba(252, 251, 248, 0.9);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
@@ -132,18 +234,22 @@
       padding: 6px 14px;
       box-shadow: 0 8px 24px rgba(24, 22, 20, 0.06);
     }
+
     body.dark-slide .brand-pill,
     body.dark-slide .assist-bar {
       background: rgba(30, 28, 25, 0.88);
       border-color: rgba(244, 240, 232, 0.16);
       color: var(--ink-light);
     }
+
     .brand-dot {
-      width: 9px; height: 9px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: var(--crimson);
       box-shadow: 0 0 0 3px var(--crimson-soft);
     }
+
     .brand-name {
       font-family: var(--font-mono);
       font-size: 11px;
@@ -151,15 +257,17 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
     }
+
     .brand-meta {
       font-size: 11.5px;
       color: var(--ink-muted);
       border-left: 1px solid var(--border);
       padding-left: 10px;
     }
+
     body.dark-slide .brand-meta {
-      color: rgba(244,240,232,0.68);
-      border-left-color: rgba(244,240,232,0.18);
+      color: rgba(244, 240, 232, 0.68);
+      border-left-color: rgba(244, 240, 232, 0.18);
     }
 
     .pill-btn {
@@ -178,26 +286,68 @@
       gap: 6px;
       transition: all 0.2s ease;
     }
-    .pill-btn:hover { background: rgba(24,22,20,0.06); border-color: var(--border-strong); }
-    body.dark-slide .pill-btn { border-color: rgba(244,240,232,0.2); }
-    body.dark-slide .pill-btn:hover { background: rgba(244,240,232,0.1); }
-    .pill-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
-    .pill-btn.active-crimson { background: var(--crimson); color: #fff; border-color: var(--crimson); }
-    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #9CA3AF; }
-    .status-dot.live { background: #22C55E; box-shadow: 0 0 0 3px rgba(34,197,94,0.28); animation: pulseDot 1.6s infinite; }
+
+    .pill-btn:hover {
+      background: rgba(24, 22, 20, 0.06);
+      border-color: var(--border-strong);
+    }
+
+    body.dark-slide .pill-btn {
+      border-color: rgba(244, 240, 232, 0.2);
+    }
+
+    body.dark-slide .pill-btn:hover {
+      background: rgba(244, 240, 232, 0.1);
+    }
+
+    .pill-btn.active {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal);
+    }
+
+    .pill-btn.active-crimson {
+      background: var(--crimson);
+      color: #fff;
+      border-color: var(--crimson);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #9CA3AF;
+    }
+
+    .status-dot.live {
+      background: #22C55E;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.28);
+      animation: pulseDot 1.6s infinite;
+    }
+
     .status-dot.warn { background: #F59E0B; }
     .status-dot.err { background: #EF4444; }
+
     @keyframes pulseDot {
       0%, 100% { transform: scale(1); opacity: 1; }
       50% { transform: scale(1.3); opacity: 0.7; }
     }
 
-    /* Deck Viewport & Discrete Slides */
-    #deck { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+    /* =====================================================================
+       DECK VIEWPORT & DISCRETE SLIDES
+       ===================================================================== */
+    #deck {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
     .slide {
       position: absolute;
       inset: 0;
-      width: 100%; height: 100%;
+      width: 100%;
+      height: 100%;
       padding: 72px 42px 86px;
       overflow-y: auto;
       overflow-x: hidden;
@@ -210,12 +360,23 @@
                   visibility 0.45s;
       background: var(--bg-ivory);
     }
-    .slide.alt { background: var(--bg-linen); }
+
+    .slide.alt {
+      background: var(--bg-linen);
+    }
+
     .slide.obsidian {
       background: radial-gradient(circle at 20% 20%, #241A18 0%, var(--bg-obsidian) 58%, #0E0D0C 100%);
       color: var(--ink-light);
     }
-    .slide.active { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0) scale(1); z-index: 10; }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+      z-index: 10;
+    }
 
     .slide-inner {
       max-width: 1340px;
@@ -227,7 +388,9 @@
       gap: 20px;
     }
 
-    /* Typography */
+    /* =====================================================================
+       ARCHIVAL MONOGRAPH TYPOGRAPHY & ALL-SIDES KINETIC WORDS
+       ===================================================================== */
     .eyebrow {
       font-family: var(--font-mono);
       font-size: 11px;
@@ -239,6 +402,7 @@
       align-items: center;
       gap: 10px;
     }
+
     .eyebrow.teal { color: var(--teal); }
     .slide.obsidian .eyebrow { color: #E27A7A; }
 
@@ -249,6 +413,7 @@
       line-height: 1.03;
       letter-spacing: -0.015em;
     }
+
     h2.slide-heading {
       font-family: var(--font-display);
       font-size: clamp(1.95rem, 3.4vw, 3.05rem);
@@ -256,8 +421,16 @@
       line-height: 1.08;
       letter-spacing: -0.01em;
     }
-    h1 em, h2 em { font-style: italic; color: var(--crimson); }
-    .slide.obsidian h1 em, .slide.obsidian h2 em { color: #E88383; }
+
+    h1 em, h2 em {
+      font-style: italic;
+      color: var(--crimson);
+    }
+
+    .slide.obsidian h1 em,
+    .slide.obsidian h2 em {
+      color: #E88383;
+    }
 
     .lead-copy {
       font-size: 15px;
@@ -265,9 +438,11 @@
       color: var(--ink-muted);
       max-width: 72ch;
     }
-    .slide.obsidian .lead-copy { color: rgba(244, 240, 232, 0.78); }
 
-    /* All-Sides Kinetic Word Assembly Engine */
+    .slide.obsidian .lead-copy {
+      color: rgba(244, 240, 232, 0.78);
+    }
+
     .k-word {
       display: inline-block;
       will-change: transform, opacity, filter;
@@ -278,19 +453,47 @@
                   opacity 0.62s ease var(--wd, 0ms),
                   filter 0.62s ease var(--wd, 0ms);
     }
-    .slide.active .k-word.in { opacity: 1; filter: blur(0px); transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+
+    .slide.active .k-word.in {
+      opacity: 1;
+      filter: blur(0px);
+      transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    }
+
     .hairline {
-      height: 1px; width: 100%; background: var(--border);
-      transform-origin: left; transform: scaleX(0);
+      height: 1px;
+      width: 100%;
+      background: var(--border);
+      transform-origin: left;
+      transform: scaleX(0);
       transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
     }
-    .slide.active .hairline { transform: scaleX(1); }
-    .slide.obsidian .hairline { background: rgba(244,240,232,0.16); }
 
-    /* Editorial Grids & Cards */
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-    .split-3d { display: grid; grid-template-columns: minmax(0, 1.48fr) minmax(325px, 0.94fr); gap: 18px; align-items: stretch; }
+    .slide.active .hairline { transform: scaleX(1); }
+    .slide.obsidian .hairline { background: rgba(244, 240, 232, 0.16); }
+
+    /* =====================================================================
+       EDITORIAL GRIDS, CARDS & TELEMETRY BOXES
+       ===================================================================== */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .split-3d {
+      display: grid;
+      grid-template-columns: minmax(0, 1.48fr) minmax(330px, 0.94fr);
+      gap: 18px;
+      align-items: stretch;
+    }
 
     .card {
       background: var(--bg-card);
@@ -299,11 +502,13 @@
       padding: 18px 20px;
       box-shadow: var(--shadow-card);
     }
+
     .slide.obsidian .card {
       background: var(--bg-obsidian-card);
-      border-color: rgba(244,240,232,0.13);
-      box-shadow: 0 18px 40px rgba(0,0,0,0.4);
+      border-color: rgba(244, 240, 232, 0.13);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
     }
+
     .card-title {
       font-family: var(--font-serif);
       font-size: 20px;
@@ -314,6 +519,7 @@
       justify-content: space-between;
       gap: 8px;
     }
+
     .tag {
       font-family: var(--font-mono);
       font-size: 10px;
@@ -325,43 +531,87 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
     }
-    .tag.crimson { background: var(--crimson-soft); color: var(--crimson); }
-    .tag.amber { background: rgba(180,105,14,0.13); color: var(--amber); }
 
-    /* Stat Readout Strips */
-    .stat-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .tag.crimson { background: var(--crimson-soft); color: var(--crimson); }
+    .tag.amber { background: rgba(180, 105, 14, 0.13); color: var(--amber); }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
     .stat-box {
-      background: rgba(24,22,20,0.035);
+      background: rgba(24, 22, 20, 0.035);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 9px 11px;
     }
-    .slide.obsidian .stat-box { background: rgba(244,240,232,0.05); border-color: rgba(244,240,232,0.12); }
-    .stat-k { font-family: var(--font-mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); }
-    .slide.obsidian .stat-k { color: rgba(244,240,232,0.62); }
-    .stat-v { font-family: var(--font-mono); font-size: 16.5px; font-weight: 600; margin-top: 2px; color: var(--ink); }
+
+    .slide.obsidian .stat-box {
+      background: rgba(244, 240, 232, 0.05);
+      border-color: rgba(244, 240, 232, 0.12);
+    }
+
+    .stat-k {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    .slide.obsidian .stat-k { color: rgba(244, 240, 232, 0.62); }
+
+    .stat-v {
+      font-family: var(--font-mono);
+      font-size: 16.5px;
+      font-weight: 600;
+      margin-top: 2px;
+      color: var(--ink);
+    }
+
     .slide.obsidian .stat-v { color: var(--ink-light); }
     .stat-v.teal { color: var(--teal); }
     .stat-v.crimson { color: var(--crimson); }
 
-    /* 3D Viewport Containers & Selectable Cutaway Inspector */
+    /* =====================================================================
+       3D VIEWPORT CONTAINERS & SELECTABLE CUTAWAY INSPECTOR
+       ===================================================================== */
     .viewport-3d {
       position: relative;
-      min-height: 510px;
+      min-height: 515px;
       height: 100%;
       border-radius: 20px;
       overflow: hidden;
-      border: 1px solid rgba(24,22,20,0.18);
+      border: 1px solid rgba(24, 22, 20, 0.18);
       background: radial-gradient(circle at 50% 42%, #1D252E 0%, #0F141A 65%, #080A0E 100%);
       box-shadow: 0 22px 46px rgba(15, 18, 22, 0.18);
     }
-    .viewport-3d canvas { display: block; width: 100% !important; height: 100% !important; cursor: grab; }
-    .viewport-3d canvas:active { cursor: grabbing; }
-    .vp-overlay-top {
-      position: absolute; top: 12px; left: 12px; right: 12px;
-      display: flex; justify-content: space-between; align-items: center;
-      pointer-events: none; gap: 8px; z-index: 6; flex-wrap: wrap;
+
+    .viewport-3d canvas {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+      cursor: grab;
     }
+
+    .viewport-3d canvas:active { cursor: grabbing; }
+
+    .vp-overlay-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      gap: 8px;
+      z-index: 6;
+      flex-wrap: wrap;
+    }
+
     .vp-badge {
       pointer-events: auto;
       font-family: var(--font-mono);
@@ -370,67 +620,121 @@
       border-radius: 999px;
       background: rgba(12, 16, 20, 0.78);
       color: #E5E7EB;
-      border: 1px solid rgba(255,255,255,0.15);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       backdrop-filter: blur(8px);
     }
+
     .vp-overlay-bottom {
-      position: absolute; bottom: 10px; left: 12px; right: 12px;
-      display: flex; justify-content: space-between; align-items: flex-end;
-      pointer-events: none; gap: 8px; z-index: 6;
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      pointer-events: none;
+      gap: 8px;
+      z-index: 6;
     }
+
     .vp-hint {
       font-family: var(--font-mono);
       font-size: 9.8px;
-      color: rgba(229,231,235,0.82);
-      background: rgba(12,16,20,0.72);
+      color: rgba(229, 231, 235, 0.84);
+      background: rgba(12, 16, 20, 0.74);
       padding: 4px 10px;
       border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.12);
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
 
-    /* Interactive 3D Cutaway Deep-Inspection Card */
     .cutaway-inspector {
       background: rgba(36, 99, 89, 0.08);
       border: 1px solid rgba(36, 99, 89, 0.24);
       border-radius: 12px;
       padding: 10px 12px;
     }
+
     .hotspot-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 5px;
       margin-top: 6px;
     }
+
     .hotspot-chip {
       appearance: none;
-      border: 1px solid rgba(24,22,20,0.18);
+      border: 1px solid rgba(24, 22, 20, 0.18);
       background: #fff;
       color: var(--ink);
       font-size: 11px;
       font-weight: 600;
-      padding: 5px 9px;
+      padding: 6px 10px;
       border-radius: 8px;
       cursor: pointer;
       transition: all 0.18s ease;
     }
-    .hotspot-chip:hover { border-color: var(--teal); background: var(--teal-soft); }
-    .hotspot-chip.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+    .hotspot-chip:hover {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+    }
+
+    .hotspot-chip.active {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal);
+    }
+
     .hotspot-detail {
       font-size: 12px;
       line-height: 1.48;
       color: var(--ink);
       margin-top: 7px;
       padding-top: 7px;
-      border-top: 1px dashed rgba(24,22,20,0.15);
+      border-top: 1px dashed rgba(24, 22, 20, 0.15);
     }
 
     /* Controls Panel */
-    .ctrl-panel { display: flex; flex-direction: column; gap: 11px; }
-    .ctrl-group { display: flex; flex-direction: column; gap: 5px; }
-    .ctrl-label { display: flex; justify-content: space-between; align-items: center; font-size: 11.8px; font-weight: 600; color: var(--ink); }
-    .ctrl-label span.mono { font-family: var(--font-mono); font-size: 11px; color: var(--teal); }
-    input[type="range"] { width: 100%; accent-color: var(--crimson); cursor: pointer; }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ctrl-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .ctrl-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .ctrl-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.8px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .ctrl-label span.mono {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--teal);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--crimson);
+      cursor: pointer;
+      height: 18px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
     .ui-btn {
       appearance: none;
       border: 1px solid var(--border-strong);
@@ -439,56 +743,128 @@
       font-family: var(--font-sans);
       font-size: 11.5px;
       font-weight: 600;
-      padding: 6px 10px;
+      padding: 6px 11px;
       border-radius: 9px;
       cursor: pointer;
       transition: all 0.18s ease;
     }
+
     .ui-btn:hover { background: var(--bg-linen); }
     .ui-btn.active { background: var(--crimson); border-color: var(--crimson); color: #fff; }
     .ui-btn.teal.active { background: var(--teal); border-color: var(--teal); color: #fff; }
-    .ui-btn.subtle { background: rgba(24,22,20,0.04); border-color: var(--border); }
+    .ui-btn.subtle { background: rgba(24, 22, 20, 0.04); border-color: var(--border); }
 
-    /* Tables */
-    .med-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    .med-table th, .med-table td { padding: 9px 11px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
-    .med-table th { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); background: rgba(24,22,20,0.03); }
+    /* =====================================================================
+       TABLES, X-RAY STAGE, 3D FLIP CARDS & TEACHER SHOWCASE
+       ===================================================================== */
+    .med-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
 
-    /* Interactive X-Ray Box */
+    .med-table th, .med-table td {
+      padding: 9px 11px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .med-table th {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      background: rgba(24, 22, 20, 0.03);
+    }
+
     .cxr-stage {
-      position: relative; background: #080A0D; border-radius: 16px; min-height: 320px;
-      display: flex; align-items: center; justify-content: center; overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.12);
+      position: relative;
+      background: #080A0D;
+      border-radius: 16px;
+      min-height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
+
     .cxr-pin {
-      position: absolute; width: 28px; height: 28px; border-radius: 50%;
-      background: rgba(220, 38, 38, 0.88); border: 2px solid #fff; color: #fff;
-      font-family: var(--font-mono); font-size: 11px; font-weight: 700; cursor: pointer;
-      display: grid; place-items: center; transform: translate(-50%, -50%);
-      box-shadow: 0 0 0 6px rgba(220,38,38,0.28); transition: transform 0.2s ease, background 0.2s ease;
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(220, 38, 38, 0.88);
+      border: 2px solid #fff;
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 0 6px rgba(220, 38, 38, 0.28);
+      transition: transform 0.2s ease, background 0.2s ease;
     }
-    .cxr-pin:hover, .cxr-pin.active { transform: translate(-50%, -50%) scale(1.2); background: #F59E0B; }
 
-    /* 3D Myth Flip Cards */
-    .flip-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-    .flip-card { perspective: 1000px; height: 152px; cursor: pointer; }
-    .flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); transform-style: preserve-3d; }
+    .cxr-pin:hover, .cxr-pin.active {
+      transform: translate(-50%, -50%) scale(1.2);
+      background: #F59E0B;
+    }
+
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .flip-card {
+      perspective: 1000px;
+      height: 152px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
     .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
-    .flip-face {
-      position: absolute; inset: 0; backface-visibility: hidden; border-radius: 15px;
-      padding: 14px 15px; border: 1px solid var(--border);
-      display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow-card);
-    }
-    .flip-front { background: var(--bg-card); }
-    .flip-back { background: #1B3B36; color: #F2F7F6; transform: rotateY(180deg); border-color: rgba(255,255,255,0.16); }
 
-    /* Teacher Showcase Media Grid (Slide 11) */
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 15px;
+      padding: 14px 15px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-card);
+    }
+
+    .flip-front { background: var(--bg-card); }
+    .flip-back {
+      background: #1B3B36;
+      color: #F2F7F6;
+      transform: rotateY(180deg);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
     .teacher-media-grid {
       display: grid;
-      grid-template-columns: 240px 1.25fr 0.72fr;
+      grid-template-columns: 245px 1.25fr 0.72fr;
       gap: 16px;
       align-items: stretch;
     }
+
     .mentor-photo-wrap {
       border-radius: 16px;
       overflow: hidden;
@@ -498,9 +874,17 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 290px;
+      min-height: 295px;
     }
-    .mentor-photo-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+
+    .mentor-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
     .teacher-video-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -511,109 +895,324 @@
       gap: 8px;
       box-shadow: var(--shadow-card);
     }
+
     .teacher-video-card video {
       width: 100%;
-      height: 250px;
+      height: 255px;
       object-fit: cover;
       border-radius: 11px;
       background: #0F1318;
     }
 
-    /* Bottom Floating Presenter Capsule */
+    /* =====================================================================
+       BOTTOM PRESENTER CAPSULE, VOICE HUD & ONE-HAND GESTURE HUD
+       ===================================================================== */
     .bottom-capsule {
-      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 160;
-      display: flex; align-items: center; gap: 8px;
-      background: rgba(20, 19, 17, 0.92); color: #F4F0E8;
-      padding: 7px 12px; border-radius: 999px;
-      border: 1px solid rgba(244,240,232,0.14);
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 160;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(20, 19, 17, 0.92);
+      color: #F4F0E8;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 240, 232, 0.14);
       box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
       backdrop-filter: blur(12px);
     }
+
     .cap-btn {
-      appearance: none; border: none; background: rgba(255,255,255,0.08); color: #F4F0E8;
-      font-family: var(--font-sans); font-size: 12px; font-weight: 600;
-      padding: 6px 12px; border-radius: 999px; cursor: pointer;
-      transition: background 0.18s ease; white-space: nowrap;
+      appearance: none;
+      border: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: #F4F0E8;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.18s ease;
+      white-space: nowrap;
     }
-    .cap-btn:hover { background: rgba(255,255,255,0.18); }
-    .cap-counter { font-family: var(--font-mono); font-size: 11.5px; padding: 0 8px; color: rgba(244,240,232,0.88); white-space: nowrap; }
 
-    /* Floating Voice Assist HUD */
+    .cap-btn:hover { background: rgba(255, 255, 255, 0.18); }
+
+    .cap-counter {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 0 8px;
+      color: rgba(244, 240, 232, 0.88);
+      white-space: nowrap;
+    }
+
     #voice-hud {
-      position: fixed; top: 66px; right: 20px; width: 345px; z-index: 180;
-      background: rgba(20, 19, 17, 0.96); color: #F4F0E8;
-      border: 1px solid rgba(244,240,232,0.18); border-radius: 18px;
-      padding: 13px 15px; box-shadow: 0 18px 44px rgba(0,0,0,0.34);
-      backdrop-filter: blur(14px); display: none; flex-direction: column; gap: 9px;
+      position: fixed;
+      top: 66px;
+      right: 20px;
+      width: 350px;
+      z-index: 180;
+      background: rgba(20, 19, 17, 0.96);
+      color: #F4F0E8;
+      border: 1px solid rgba(244, 240, 232, 0.18);
+      border-radius: 18px;
+      padding: 13px 15px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.34);
+      backdrop-filter: blur(14px);
+      display: none;
+      flex-direction: column;
+      gap: 9px;
     }
+
     #voice-hud.open { display: flex; }
-    .hud-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; gap: 6px; }
+
+    .hud-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      gap: 6px;
+    }
+
     .hud-transcript {
-      font-family: var(--font-mono); font-size: 11px;
-      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 10px; padding: 8px 10px; min-height: 44px; max-height: 76px; overflow-y: auto;
-      color: #A7F3D0; word-break: break-word; line-height: 1.45;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 8px 10px;
+      min-height: 44px;
+      max-height: 78px;
+      overflow-y: auto;
+      color: #A7F3D0;
+      word-break: break-word;
+      line-height: 1.45;
     }
-    .hud-test-row { display: flex; gap: 6px; }
+
+    .hud-test-row {
+      display: flex;
+      gap: 6px;
+    }
+
     .hud-test-row input {
-      flex: 1; background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 8px; padding: 6px 9px; color: #fff; font-size: 12px; outline: none;
+      flex: 1;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 8px;
+      padding: 6px 9px;
+      color: #fff;
+      font-size: 12px;
+      outline: none;
     }
 
-    /* Floating Hand Gesture & Air-Mouse HUD */
+    /* One-Hand Gesture & Air Mouse HUD */
     #gesture-hud {
-      position: fixed; bottom: 76px; right: 20px; width: 295px; z-index: 180;
-      background: rgba(20, 19, 17, 0.96); color: #F4F0E8;
-      border: 1px solid rgba(244,240,232,0.18); border-radius: 18px;
-      padding: 12px; box-shadow: 0 18px 44px rgba(0,0,0,0.36);
-      display: none; flex-direction: column; gap: 8px;
+      position: fixed;
+      bottom: 76px;
+      right: 20px;
+      width: 312px;
+      z-index: 180;
+      background: rgba(20, 19, 17, 0.96);
+      color: #F4F0E8;
+      border: 1px solid rgba(244, 240, 232, 0.18);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.36);
+      display: none;
+      flex-direction: column;
+      gap: 8px;
     }
-    #gesture-hud.open { display: flex; }
-    .cam-box {
-      position: relative; width: 100%; height: 156px; border-radius: 12px;
-      overflow: hidden; background: #090A0C; border: 1px solid rgba(255,255,255,0.12);
-    }
-    #gesture-video, #gesture-canvas {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1);
-    }
-    #gesture-dwell-ring {
-      position: absolute; bottom: 8px; right: 8px;
-      font-family: var(--font-mono); font-size: 10px; padding: 3px 8px;
-      border-radius: 999px; background: rgba(0,0,0,0.78); color: #FDE68A;
-    }
-    #gesture-depth-bar-wrap {
-      position: absolute; bottom: 8px; left: 8px; width: 78px; height: 7px;
-      border-radius: 999px; background: rgba(255,255,255,0.18); overflow: hidden;
-    }
-    #gesture-depth-bar { height: 100%; width: 25%; background: #38BDF8; transition: width 0.08s linear; }
-    .sim-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
-    .sim-gesture-btn {
-      font-size: 10.5px; padding: 5px 4px; border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.08);
-      color: #F4F0E8; cursor: pointer;
-    }
-    .sim-gesture-btn:hover { background: rgba(255,255,255,0.18); }
 
-    /* Slide Overview Modal */
-    #slide-grid-modal {
-      position: fixed; inset: 0; z-index: 250;
-      background: rgba(16, 15, 13, 0.78); backdrop-filter: blur(10px);
-      display: none; align-items: center; justify-content: center; padding: 28px;
+    #gesture-hud.open { display: flex; }
+
+    .cam-box {
+      position: relative;
+      width: 100%;
+      height: 168px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #090A0C;
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
-    #slide-grid-modal.open { display: flex; }
+
+    #gesture-video, #gesture-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1);
+    }
+
+    #gesture-dwell-ring {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.8);
+      color: #FDE68A;
+      border: 1px solid rgba(253, 230, 138, 0.25);
+    }
+
+    #gesture-depth-bar-wrap {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      width: 82px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      overflow: hidden;
+    }
+
+    #gesture-depth-bar {
+      height: 100%;
+      width: 20%;
+      background: #38BDF8;
+      transition: width 0.06s linear;
+    }
+
+    /* Live 5-Finger Debug Strip (T I M R P) */
+    .finger-pills {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+
+    .f-pill {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-align: center;
+      padding: 3px 0;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.07);
+      color: rgba(255, 255, 255, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.12s ease;
+    }
+
+    .f-pill.up {
+      background: rgba(34, 197, 94, 0.26);
+      color: #86EFAC;
+      border-color: rgba(34, 197, 94, 0.6);
+      font-weight: 700;
+    }
+
+    .gesture-opts {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      color: #CBD5E1;
+      gap: 8px;
+      padding: 4px 2px;
+    }
+
+    .gesture-opts label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .sim-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .sim-gesture-btn {
+      font-size: 10px;
+      padding: 5px 3px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #F4F0E8;
+      cursor: pointer;
+    }
+
+    .sim-gesture-btn:hover { background: rgba(255, 255, 255, 0.18); }
+
+    /* =====================================================================
+       MODALS (SLIDE OVERVIEW + VOICE & ONE-HAND COMMAND GUIDE)
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 250;
+      background: rgba(16, 15, 13, 0.78);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
     .grid-modal-box {
-      background: var(--bg-ivory); color: var(--ink);
-      width: min(1040px, 100%); max-height: 85vh; overflow-y: auto;
-      border-radius: 22px; padding: 24px; border: 1px solid var(--border);
+      background: var(--bg-ivory);
+      color: var(--ink);
+      width: min(1060px, 100%);
+      max-height: 86vh;
+      overflow-y: auto;
+      border-radius: 22px;
+      padding: 24px;
+      border: 1px solid var(--border);
     }
-    #slide-grid-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 16px; }
+
+    #slide-grid-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
     .grid-item {
-      text-align: left; background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 14px; cursor: pointer;
+      text-align: left;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
       transition: transform 0.18s ease, border-color 0.18s ease;
     }
+
     .grid-item:hover { transform: translateY(-2px); border-color: var(--crimson); }
     .grid-item.current { border-color: var(--crimson); background: var(--crimson-soft); }
+
+    .cmd-list {
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      font-size: 12.5px;
+      margin-top: 10px;
+    }
+
+    .cmd-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .cmd-list code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--crimson);
+      font-weight: 600;
+    }
 
     @media (max-width: 1040px) {
       .slide { padding: 72px 18px 88px; }
@@ -627,8 +1226,18 @@
 <body>
   <div id="top-progress-wrap"><div id="top-progress-bar"></div></div>
 
-  <!-- 1-Finger Air Mouse Virtual Cursor -->
-  <div id="air-cursor" aria-hidden="true"><div class="air-core"></div></div>
+  <!-- Live Action Toast -->
+  <div id="action-toast" aria-live="polite"></div>
+
+  <!-- 1-Finger Air Mouse Virtual Cursor with SVG Dwell Ring -->
+  <div id="air-cursor" aria-hidden="true">
+    <svg class="air-ring-svg" viewBox="0 0 46 46">
+      <circle class="air-ring-bg" cx="23" cy="23" r="20"></circle>
+      <circle id="air-ring-progress" class="air-ring-progress" cx="23" cy="23" r="20"></circle>
+    </svg>
+    <div class="air-core"></div>
+    <div id="air-cursor-label">Push / Hold to Click</div>
+  </div>
 
   <!-- Top Persistent Bar -->
   <header class="top-bar">
@@ -638,12 +1247,13 @@
       <span class="brand-meta">Vedant Sharma • Group 22 • AZMU</span>
     </div>
     <div class="assist-bar">
-      <button id="btn-voice-toggle" class="pill-btn" title="Continuous Speech Voice Assist">
+      <button id="btn-voice-toggle" class="pill-btn" title="Continuous Speech Voice Assist (40+ Commands)">
         <span id="voice-status-dot" class="status-dot"></span>🎙️ Voice Assist
       </button>
-      <button id="btn-gesture-toggle" class="pill-btn" title="1-Finger Air Mouse + 3D & Slide Hand Gestures">
-        <span id="gesture-status-dot" class="status-dot"></span>✋ Air Mouse &amp; Hand
+      <button id="btn-gesture-toggle" class="pill-btn" title="One-Hand Gesture & 1-Finger Air Mouse">
+        <span id="gesture-status-dot" class="status-dot"></span>✋ 1-Hand &amp; Air Mouse
       </button>
+      <button id="btn-commands-modal" class="pill-btn" title="View all Voice & 1-Hand Gesture Commands">? Guide</button>
       <button id="btn-replay-words" class="pill-btn" title="Replay all-sides word assembly (R)">↺ Words</button>
       <button id="btn-fullscreen" class="pill-btn" title="Fullscreen (F)">⛶</button>
     </div>
@@ -652,50 +1262,63 @@
   <!-- Floating Continuous Voice Assist HUD -->
   <aside id="voice-hud" aria-live="polite">
     <div class="hud-head">
-      <span>🎙️ Continuous Voice Assist</span>
+      <span>🎙️ Continuous Voice (40+ Cmds)</span>
       <span id="voice-state-badge" class="tag">Idle</span>
       <button id="btn-voice-close" class="cap-btn" style="padding:2px 8px;">✕</button>
     </div>
-    <div id="voice-live-transcript" class="hud-transcript">Speak naturally while presenting — say "next", "next slide", "previous", "preview slide", "zoom in", "spread out", "add kidney", or "slide 3" mid-sentence.</div>
-    <div id="voice-error-hint" style="font-size:10.8px;color:#CBD5E1;line-height:1.45;">
-      <b>Continuous Mode:</b> Only newly spoken words are scanned so you can lecture uninterrupted and drop commands anytime.
+    <div id="voice-live-transcript" class="hud-transcript">Speak naturally while presenting — say "next", "previous", "zoom in", "rotate right", "spread out", "add kidney", "stage 3", "flip all", or "click" mid-sentence.</div>
+    <div id="voice-error-hint" style="font-size:10.5px;color:#CBD5E1;line-height:1.42;">
+      Tip: Say <b>"show guide"</b> to open the full list of 40+ voice &amp; one-hand gesture commands.
     </div>
     <div class="hud-test-row">
-      <input id="voice-test-input" type="text" placeholder="Test phrase (e.g. so now next slide)" />
+      <input id="voice-test-input" type="text" placeholder="Test phrase (e.g. zoom in, inspect apex)" />
       <button id="voice-test-run" class="cap-btn" style="background:var(--teal);">Run</button>
     </div>
   </aside>
 
-  <!-- Floating Hand Gesture & Air-Mouse HUD -->
+  <!-- Floating One-Hand Gesture & Air Mouse HUD -->
   <aside id="gesture-hud">
     <div class="hud-head">
-      <span>✋ Air Mouse &amp; 3D Gestures</span>
+      <span>✋ 1-Hand Air Mouse &amp; 3D</span>
       <span id="gesture-state-badge" class="tag">Off</span>
       <button id="btn-gesture-close" class="cap-btn" style="padding:2px 8px;">✕</button>
     </div>
     <div class="cam-box">
       <video id="gesture-video" autoplay playsinline muted></video>
       <canvas id="gesture-canvas"></canvas>
-      <div id="gesture-depth-bar-wrap" title="Push-forward click depth"><div id="gesture-depth-bar"></div></div>
+      <div id="gesture-depth-bar-wrap" title="Push-forward click meter"><div id="gesture-depth-bar"></div></div>
       <div id="gesture-dwell-ring">Ready</div>
     </div>
-    <div id="gesture-action-label" style="font-size:11px;color:#E2E8F0;line-height:1.45;">
-      <b>☝️ 1 Finger:</b> Air Mouse • <b>Push Forward/Back:</b> Click!<br/>
-      <b>🤏 Pinch + Move:</b> Rotate/Move 3D • <b>🖐 / ✊:</b> Zoom In/Out<br/>
-      <b>✌️ 2 Fingers:</b> Next • <b>🤟 3 Fingers:</b> Prev • <b>🙌 2 Hands:</b> Spread
+    <div class="finger-pills" aria-label="Detected Finger States">
+      <div id="fp-thumb" class="f-pill">T</div>
+      <div id="fp-index" class="f-pill">I</div>
+      <div id="fp-middle" class="f-pill">M</div>
+      <div id="fp-ring" class="f-pill">R</div>
+      <div id="fp-pinky" class="f-pill">P</div>
+    </div>
+    <div class="gesture-opts">
+      <label><input type="checkbox" id="chk-dwell-click" checked /> Auto-Dwell Click (0.85s)</label>
+      <label><input type="checkbox" id="chk-push-click" checked /> Push/Tap Click</label>
+    </div>
+    <div id="gesture-action-label" style="font-size:10.6px;color:#E2E8F0;line-height:1.42;">
+      <b>☝️ 1 Finger:</b> Air Mouse (Push/Hold = Click) • <b>🤏 Pinch:</b> Rotate 3D<br/>
+      <b>🖐/✊:</b> Zoom In/Out • <b>🤘 Rock:</b> 1-Hand Spread/Emerge<br/>
+      <b>✌️/🤟:</b> Next/Prev • <b>🤙:</b> Cutaway • <b>👍/👎:</b> Stage/Reset
     </div>
     <div class="sim-row">
       <button class="sim-gesture-btn" data-sim="prev">🤟 Prev</button>
       <button class="sim-gesture-btn" data-sim="next">✌️ Next</button>
-      <button class="sim-gesture-btn" data-sim="zoomIn">🖐 Zoom+</button>
-      <button class="sim-gesture-btn" data-sim="zoomOut">✊ Zoom−</button>
-      <button class="sim-gesture-btn" data-sim="spread">🙌 Spread</button>
-      <button class="sim-gesture-btn" data-sim="emerge">🧲 Emerge</button>
+      <button class="sim-gesture-btn" data-sim="zoomIn">🖐 Z+</button>
+      <button class="sim-gesture-btn" data-sim="zoomOut">✊ Z−</button>
+      <button class="sim-gesture-btn" data-sim="spread">🤘 Sprd</button>
+      <button class="sim-gesture-btn" data-sim="emerge">🧲 Emrg</button>
+      <button class="sim-gesture-btn" data-sim="cutaway">🤙 Cut</button>
+      <button class="sim-gesture-btn" data-sim="stage">👍 Stg</button>
     </div>
   </aside>
 
   <!-- Slide Overview Modal -->
-  <div id="slide-grid-modal">
+  <div id="slide-grid-modal" class="modal-backdrop">
     <div class="grid-modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <div>
@@ -705,6 +1328,51 @@
         <button id="btn-close-grid" class="ui-btn">Close (Esc)</button>
       </div>
       <div id="slide-grid-list"></div>
+    </div>
+  </div>
+
+  <!-- Complete Voice & One-Hand Gesture Command Guide Modal -->
+  <div id="commands-modal" class="modal-backdrop">
+    <div class="grid-modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+        <div>
+          <div class="eyebrow teal">Hands-Free Presenter Manual</div>
+          <h2 class="slide-heading" style="font-size:2rem;">One-Hand Gestures &amp; 40+ Voice Commands</h2>
+        </div>
+        <button id="btn-close-commands" class="ui-btn">Close (Esc)</button>
+      </div>
+      <div class="grid-2" style="margin-top:14px;">
+        <div>
+          <div class="card-title" style="font-size:18px;">✋ One-Hand Gesture Control (10 Gestures)</div>
+          <ul class="cmd-list">
+            <li><span><b>☝️ Index Finger Only</b> — Air Mouse Pointer</span><code>Push / Hold = Click</code></li>
+            <li><span><b>🤏 Thumb + Index Pinch</b> — Grab &amp; Move</span><code>360° Rotate 3D</code></li>
+            <li><span><b>🖐️ Open Palm (All 5)</b> — Hold steady</span><code>Zoom In 3D</code></li>
+            <li><span><b>✊ Closed Fist (0)</b> — Hold steady</span><code>Zoom Out 3D</code></li>
+            <li><span><b>🤘 Rock Sign (Index + Pinky)</b> — Sweep L/R</span><code>Spread ↔ Emerge</code></li>
+            <li><span><b>✌️ Peace (2 Fingers)</b> — Hold 0.55s</span><code>Next Slide →</code></li>
+            <li><span><b>🤟 3 Fingers (I+M+R)</b> — Hold 0.55s</span><code>← Prev Slide</code></li>
+            <li><span><b>🤙 Shaka (Thumb + Pinky)</b> — Hold 0.6s</span><code>Toggle Cutaway</code></li>
+            <li><span><b>👍 Thumbs Up</b> — Hold 0.65s</span><code>Next Stage / Mode</code></li>
+            <li><span><b>👎 Thumbs Down</b> — Hold 0.65s</span><code>Reset 3D View</code></li>
+          </ul>
+        </div>
+        <div>
+          <div class="card-title" style="font-size:18px;">🎙️ Continuous Speech Voice Commands</div>
+          <ul class="cmd-list">
+            <li><span>Slide Navigation</span><code>next / prev / preview / slide 1–12 / first / last</code></li>
+            <li><span>3D Zoom &amp; Rotation</span><code>zoom in / out / rotate left / right / spin / stop spin</code></li>
+            <li><span>3D Dissection &amp; Cutaway</span><code>spread out / emerge / open cutaway / coronal / sagittal / axial</code></li>
+            <li><span>3D Organs &amp; Stages</span><code>add heart / add kidney / healthy / ghon / cavitary / miliary</code></li>
+            <li><span>Deep-Inspect Hotspots</span><code>inspect apex / bronchi / hilum / barrier / blood / surfactant / pores</code></li>
+            <li><span>Slide 4 Aerosol Lab</span><code>mask on / ventilation on / uv on / protect all / clear protection</code></li>
+            <li><span>Slide 5 &amp; 7 Labs</span><code>stage 1–4 / normal loop / restrictive / obstructive</code></li>
+            <li><span>Slide 8 Diagnostics</span><code>chest x-ray / mantoux / genexpert / pin 1–4</code></li>
+            <li><span>Slide 9 RIPE Drugs</span><code>rifampicin / isoniazid / pyrazinamide / ethambutol / full dots / stop month 2</code></li>
+            <li><span>Myths, Videos &amp; Global</span><code>flip all / unflip / play video 1–2 / pause / click / fullscreen / reset</code></li>
+          </ul>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -720,7 +1388,7 @@
             <h1 class="display-title kinetic"><em>Tuberculosis</em>: Pulmonary Anatomy, Respiratory Physiology &amp; Global Prevention</h1>
             <div class="hairline"></div>
             <p class="lead-copy kinetic">
-              An interactive clinical monograph exploring <strong>Mycobacterium tuberculosis</strong> from macro-thoracic lung mechanics and extrapulmonary renal spread down to the <strong>0.5 µm alveolar-capillary gas exchange barrier</strong>—with real-time 3D cutaway inspection, continuous voice navigation, and 1-finger Air Mouse control.
+              An interactive clinical monograph exploring <strong>Mycobacterium tuberculosis</strong> from macro-thoracic lung mechanics and extrapulmonary renal spread down to the <strong>0.5 µm alveolar-capillary gas exchange barrier</strong>—with real-time 3D cutaway inspection, continuous voice navigation, and 1-hand Air Mouse control.
             </p>
             <div class="stat-row">
               <div class="stat-box"><div class="stat-k">Global Burden</div><div class="stat-v crimson">10.8M / yr</div></div>
@@ -776,7 +1444,7 @@
               <text x="190" y="344" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#5A554E">FIG 1.1 — PULMONARY ARCHITECTURE &amp; APICAL PREDILECTION</text>
             </svg>
             <div style="font-size:12px;color:var(--ink-muted);text-align:center;">
-              Hands-free presenting: <b>🎙️ Continuous Voice</b> + <b>☝️ 1-Finger Air Mouse</b> (push forward/back to click).
+              Hands-free presenting: <b>🎙️ 40+ Voice Commands</b> + <b>✋ One-Hand Air Mouse &amp; 3D Control</b>.
             </div>
           </div>
         </div>
@@ -794,6 +1462,7 @@
           <div class="btn-row">
             <button id="btn-toggle-heart" class="ui-btn teal">+ Add Heart</button>
             <button id="btn-toggle-kidney" class="ui-btn teal">+ Add Kidney (Renal TB)</button>
+            <button id="btn-lungs-spin" class="ui-btn subtle">⟳ Auto-Spin</button>
             <label class="ui-btn subtle" style="cursor:pointer;">
               ⬆ Load .GLB <input id="lungs-glb-input" type="file" accept=".glb,.gltf" hidden />
             </label>
@@ -808,7 +1477,7 @@
               <span class="vp-badge">Lungs Primary • Heart &amp; Kidney Optional</span>
             </div>
             <div class="vp-overlay-bottom">
-              <span class="vp-hint">🤏 Pinch+Move: Rotate 3D • 🖐/✊: Zoom • Select Cutaway Zones on right to inspect deeply</span>
+              <span class="vp-hint">🤏 Pinch: Rotate • 🖐/✊: Zoom • 🤘 Rock L/R: 1-Hand Spread • 🤙 Shaka: Cutaway</span>
             </div>
           </div>
 
@@ -841,9 +1510,8 @@
               <input id="lungs-cut-slider" type="range" min="-60" max="90" value="45" />
             </div>
 
-            <!-- Selectable Deep-Inspection Cutaway Regions -->
             <div class="cutaway-inspector">
-              <div class="ctrl-label"><span>🔍 Deep-Inspect Cutaway Structures</span><span class="mono">Click to Zoom</span></div>
+              <div class="ctrl-label"><span>🔍 Deep-Inspect Cutaway Structures</span><span class="mono">Click / Air-Tap</span></div>
               <div class="hotspot-bar" id="lungs-hotspot-bar">
                 <button class="hotspot-chip active" data-lfocus="overview">Full Thorax</button>
                 <button class="hotspot-chip" data-lfocus="apex">Apical Cavity</button>
@@ -876,6 +1544,7 @@
             <h2 class="slide-heading kinetic">Realistic 3D <em>Alveolar Acinus</em> &amp; Deep Cutaway Lab</h2>
           </div>
           <div class="btn-row">
+            <button id="btn-alveoli-spin" class="ui-btn subtle">⟳ Auto-Spin</button>
             <label class="ui-btn subtle" style="cursor:pointer;">
               ⬆ Load Alveoli .GLB <input id="alveoli-glb-input" type="file" accept=".glb,.gltf" hidden />
             </label>
@@ -890,7 +1559,7 @@
               <span class="vp-badge">Deoxy-Hb Indigo → Oxy-Hb Scarlet</span>
             </div>
             <div class="vp-overlay-bottom">
-              <span class="vp-hint">🤏 Pinch+Move: Rotate • 🖐/✊: Zoom • Click Cutaway Regions on right to dive inside the alveolus</span>
+              <span class="vp-hint">🤏 Pinch: Rotate • 🖐/✊: Zoom • 🤘 Rock L/R: 1-Hand Explode 5 Layers • 👍: Next Stage</span>
             </div>
           </div>
 
@@ -915,7 +1584,6 @@
               <input id="alveoli-cut-slider" type="range" min="0" max="100" value="55" />
             </div>
 
-            <!-- Selectable Deep-Inspection Cutaway Regions inside the Alveolus -->
             <div class="cutaway-inspector">
               <div class="ctrl-label"><span>🔬 Select Cutaway Feature to Inspect Deeply</span></div>
               <div class="hotspot-bar" id="alveoli-hotspot-bar">
@@ -1150,7 +1818,7 @@
             <p id="cxr-info-desc" style="font-size:14.5px;line-height:1.68;color:var(--ink);">
               Thick-walled radiolucent cavity with surrounding patchy consolidation in the apical-posterior segment of the right upper lobe—classic hallmark of post-primary infectious pulmonary TB driven by high apical P<sub>A</sub>O₂.
             </p>
-            <div style="font-size:12px;color:var(--ink-muted);">Click (or Air-Mouse tap) numbered pins <b>1–4</b> to inspect Hilar Lymphadenopathy, Miliary Nodules, and Pleural Effusion.</div>
+            <div style="font-size:12px;color:var(--ink-muted);">Use your <b>Air Mouse</b> or say <b>"pin 1"–"pin 4"</b> to inspect Hilar Lymphadenopathy, Miliary Nodules, and Pleural Effusion.</div>
           </div>
         </div>
 
@@ -1254,9 +1922,15 @@
     <!-- ==================== SLIDE 10: PREVENTION & MYTH VS FACT ==================== -->
     <section class="slide alt" data-slide="10" data-title="Prevention & Myth vs. Fact">
       <div class="slide-inner">
-        <div>
-          <div class="eyebrow kinetic">Public Health Awareness • Stop TB Stigma</div>
-          <h2 class="slide-heading kinetic">3-Tier <em>Prevention</em> &amp; Myth vs. Fact</h2>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;">
+          <div>
+            <div class="eyebrow kinetic">Public Health Awareness • Stop TB Stigma</div>
+            <h2 class="slide-heading kinetic">3-Tier <em>Prevention</em> &amp; Myth vs. Fact</h2>
+          </div>
+          <div class="btn-row">
+            <button id="btn-flip-all" class="ui-btn teal">Flip All Facts</button>
+            <button id="btn-unflip-all" class="ui-btn subtle">Reset Cards</button>
+          </div>
         </div>
 
         <div class="grid-3">
@@ -1278,32 +1952,32 @@
         </div>
 
         <div class="flip-grid">
-          <div class="flip-card"><div class="flip-inner">
+          <div class="flip-card" data-myth="1"><div class="flip-inner">
             <div class="flip-face flip-front"><span class="tag crimson">Myth #1 • Click to Flip</span><p style="font-weight:600;font-size:13.5px;">"TB spreads by shaking hands or sharing food plates."</p><span style="font-size:11px;color:var(--ink-muted);">Tap for medical fact →</span></div>
             <div class="flip-face flip-back"><span class="tag" style="background:rgba(255,255,255,0.16);color:#fff;">Fact</span><p style="font-size:13px;line-height:1.5;">TB is strictly airborne via microscopic respiratory aerosols—never via utensils, touch, or clothing.</p></div>
           </div></div>
 
-          <div class="flip-card"><div class="flip-inner">
+          <div class="flip-card" data-myth="2"><div class="flip-inner">
             <div class="flip-face flip-front"><span class="tag crimson">Myth #2 • Click to Flip</span><p style="font-weight:600;font-size:13.5px;">"If you feel better after 1 month, you can stop TB pills."</p><span style="font-size:11px;color:var(--ink-muted);">Tap for medical fact →</span></div>
             <div class="flip-face flip-back"><span class="tag" style="background:rgba(255,255,255,0.16);color:#fff;">Fact</span><p style="font-size:13px;line-height:1.5;">Dormant persisters survive early therapy. Stopping early causes relapse and Multidrug-Resistant TB (MDR-TB).</p></div>
           </div></div>
 
-          <div class="flip-card"><div class="flip-inner">
+          <div class="flip-card" data-myth="3"><div class="flip-inner">
             <div class="flip-face flip-front"><span class="tag crimson">Myth #3 • Click to Flip</span><p style="font-weight:600;font-size:13.5px;">"Tuberculosis only infects the lungs."</p><span style="font-size:11px;color:var(--ink-muted);">Tap for medical fact →</span></div>
             <div class="flip-face flip-back"><span class="tag" style="background:rgba(255,255,255,0.16);color:#fff;">Fact</span><p style="font-size:13px;line-height:1.5;">Extrapulmonary TB (~15–20%) affects lymph nodes, pleura, kidneys, spine (Pott's disease), and meninges.</p></div>
           </div></div>
 
-          <div class="flip-card"><div class="flip-inner">
+          <div class="flip-card" data-myth="4"><div class="flip-inner">
             <div class="flip-face flip-front"><span class="tag crimson">Myth #4 • Click to Flip</span><p style="font-weight:600;font-size:13.5px;">"Everyone infected with TB is immediately contagious."</p><span style="font-size:11px;color:var(--ink-muted);">Tap for medical fact →</span></div>
             <div class="flip-face flip-back"><span class="tag" style="background:rgba(255,255,255,0.16);color:#fff;">Fact</span><p style="font-size:13px;line-height:1.5;">People with Latent TB Infection (~25% of the world) have zero symptoms and cannot spread TB to anyone.</p></div>
           </div></div>
 
-          <div class="flip-card"><div class="flip-inner">
+          <div class="flip-card" data-myth="5"><div class="flip-inner">
             <div class="flip-face flip-front"><span class="tag crimson">Myth #5 • Click to Flip</span><p style="font-weight:600;font-size:13.5px;">"TB is hereditary and incurable."</p><span style="font-size:11px;color:var(--ink-muted);">Tap for medical fact →</span></div>
             <div class="flip-face flip-back"><span class="tag" style="background:rgba(255,255,255,0.16);color:#fff;">Fact</span><p style="font-size:13px;line-height:1.5;">TB is a bacterial infection, not genetic. Drug-susceptible TB is completely curable in over 85–90% of patients.</p></div>
           </div></div>
 
-          <div class="flip-card"><div class="flip-inner">
+          <div class="flip-card" data-myth="6"><div class="flip-inner">
             <div class="flip-face flip-front"><span class="tag crimson">Myth #6 • Click to Flip</span><p style="font-weight:600;font-size:13.5px;">"BCG vaccination gives 100% lifelong protection."</p><span style="font-size:11px;color:var(--ink-muted);">Tap for medical fact →</span></div>
             <div class="flip-face flip-back"><span class="tag" style="background:rgba(255,255,255,0.16);color:#fff;">Fact</span><p style="font-size:13px;line-height:1.5;">BCG strongly prevents severe pediatric miliary TB and meningitis, but adult pulmonary protection varies—making early testing vital.</p></div>
           </div></div>
@@ -1343,7 +2017,7 @@
               <span style="font-family:var(--font-serif);font-size:17px;font-weight:700;">Classroom &amp; Physiology Moments</span>
               <span class="tag crimson">Video 1</span>
             </div>
-            <video src="./13377.mp4" controls playsinline preload="metadata"></video>
+            <video id="teacher-video-1" src="./13377.mp4" controls playsinline preload="metadata"></video>
             <div style="font-size:12px;color:var(--ink-muted);">Inspiring first-year MBBS students to connect Normal Physiology with preventive medicine.</div>
           </div>
 
@@ -1352,7 +2026,7 @@
               <span style="font-family:var(--font-serif);font-size:17px;font-weight:700;">Highlight Reel</span>
               <span class="tag">Video 2</span>
             </div>
-            <video src="./13378.mp4" controls playsinline preload="metadata"></video>
+            <video id="teacher-video-2" src="./13378.mp4" controls playsinline preload="metadata"></video>
             <div style="font-size:12px;color:var(--ink-muted);">With gratitude from Vedant Sharma &amp; Group 22.</div>
           </div>
         </div>
@@ -1381,7 +2055,7 @@
               <li><b>World Health Organization (WHO):</b> Global Tuberculosis Report &amp; Consolidated Guidelines on TB Prevention, Screening &amp; Treatment.</li>
               <li><b>Hall JE &amp; Hall ME:</b> <i>Guyton and Hall Textbook of Medical Physiology</i> (Respiratory Mechanics, Alveolar Diffusion, West Lung Zones).</li>
               <li><b>HuBMAP Consortium (NIH):</b> Human Reference Atlas 3D Organ Library (<code>VH_M_Lung.glb</code>, <code>VH_M_Heart.glb</code>, <code>VH_M_Kidney_L.glb</code>, CC BY 4.0).</li>
-              <li><b>MediaPipe Vision Tasks (Google Open Source):</b> 2-Hand 21-Landmark Tracking, 1-Finger Air Mouse &amp; Continuous Web Speech Navigation.</li>
+              <li><b>MediaPipe Vision Tasks (Google Open Source):</b> Single-Hand 21-Landmark Skeleton Tracking, 1-Finger Air Mouse &amp; Continuous Web Speech Engine.</li>
             </ul>
           </div>
         </div>
@@ -1401,10 +2075,23 @@
   </nav>
 
 <!-- END OF PART 1 — PASTE PART 2 DIRECTLY BELOW THIS LINE -->
-<script type="module">
+  <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+/* =========================================================================
+   0. LIVE ACTION TOAST HELPER
+   ========================================================================= */
+const toastEl = document.getElementById('action-toast');
+let toastTimer = null;
+function showToast(msg) {
+  if (!toastEl) return;
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
+}
 
 /* =========================================================================
    1. DECK NAVIGATION & ALL-SIDES KINETIC WORD ASSEMBLY ENGINE
@@ -1418,6 +2105,7 @@ const counterLabel = document.getElementById('slide-counter-label');
 const titleLabel = document.getElementById('slide-title-label');
 const gridModal = document.getElementById('slide-grid-modal');
 const gridList = document.getElementById('slide-grid-list');
+const commandsModal = document.getElementById('commands-modal');
 
 const SCATTER_DIRS = [
   [-95, -24, -7], [95, -24, 7], [0, -72, -4], [0, 72, 4],
@@ -1486,7 +2174,6 @@ function buildSlideGrid() {
 
 function goToSlide(idx) {
   const clamped = Math.max(0, Math.min(totalSlides - 1, idx));
-  // Pause teacher videos if leaving Slide 11
   if (currentIdx === 10 && clamped !== 10) {
     slides[10].querySelectorAll('video').forEach((v) => v.pause());
   }
@@ -1513,6 +2200,8 @@ document.getElementById('btn-prev-slide').addEventListener('click', () => goToSl
 document.getElementById('btn-next-slide').addEventListener('click', () => goToSlide(currentIdx + 1));
 document.getElementById('btn-grid').addEventListener('click', () => gridModal.classList.toggle('open'));
 document.getElementById('btn-close-grid').addEventListener('click', () => gridModal.classList.remove('open'));
+document.getElementById('btn-commands-modal').addEventListener('click', () => commandsModal.classList.toggle('open'));
+document.getElementById('btn-close-commands').addEventListener('click', () => commandsModal.classList.remove('open'));
 document.getElementById('btn-replay-words').addEventListener('click', () => triggerSlideWords(slides[currentIdx]));
 document.getElementById('btn-fullscreen').addEventListener('click', () => {
   if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
@@ -1525,7 +2214,8 @@ window.addEventListener('keydown', (e) => {
   else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); goToSlide(currentIdx - 1); }
   else if (e.key.toLowerCase() === 'r') triggerSlideWords(slides[currentIdx]);
   else if (e.key.toLowerCase() === 'g') gridModal.classList.toggle('open');
-  else if (e.key === 'Escape') gridModal.classList.remove('open');
+  else if (e.key === '?' || e.key.toLowerCase() === 'h') commandsModal.classList.toggle('open');
+  else if (e.key === 'Escape') { gridModal.classList.remove('open'); commandsModal.classList.remove('open'); }
   else if (e.key.toLowerCase() === 'f') document.getElementById('btn-fullscreen').click();
 });
 
@@ -1540,7 +2230,6 @@ function createOrganicTexture(baseHex, veinHex, spotHex, cells = false) {
   ctx.fillRect(0, 0, 512, 512);
 
   if (cells) {
-    // Micro-alveolar cellular honeycomb / Voronoi mottling
     for (let y = 0; y < 512; y += 36) {
       for (let x = 0; x < 512; x += 36) {
         const cx = x + (Math.random() - 0.5) * 14;
@@ -1583,7 +2272,6 @@ function createOrganicTexture(baseHex, veinHex, spotHex, cells = false) {
   return tex;
 }
 
-// Displace sphere vertices organically to sculpt polyhedral alveoli & anatomical organs
 function sculptOrganicSphere(radius, detail, noiseAmp, freq = 3.2) {
   const geo = new THREE.IcosahedronGeometry(radius, detail);
   const pos = geo.attributes.position;
@@ -1602,6 +2290,7 @@ function sculptOrganicSphere(radius, detail, noiseAmp, freq = 3.2) {
 /* =========================================================================
    3. SLIDE 02 — PRIMARY 3D HUMAN LUNGS + OPTIONAL HEART & KIDNEY (HuBMAP)
    ========================================================================= */
+const LUNGS_STAGE_KEYS = ['healthy', 'ghon', 'cavitary', 'miliary'];
 const LUNGS_STAGES = {
   healthy:  { vt: '500 mL', rr: '14 /min', cl: '200 mL/cmH₂O', spo2: '99%', rate: 1.5, amp: 0.048, tint: 0xd98b88 },
   ghon:     { vt: '465 mL', rr: '18 /min', cl: '175 mL/cmH₂O', spo2: '96%', rate: 1.9, amp: 0.042, tint: 0xc97b7a },
@@ -1668,7 +2357,7 @@ function initLungsLab() {
   const rightLungGroup = new THREE.Group();
   const leftLungGroup = new THREE.Group();
   const airwayGroup = new THREE.Group();
-  const internalTreeGroup = new THREE.Group(); // stays visible inside cutaway!
+  const internalTreeGroup = new THREE.Group();
   const pathologyGroup = new THREE.Group();
   const heartGroup = new THREE.Group(); heartGroup.visible = false;
   const kidneyGroup = new THREE.Group(); kidneyGroup.visible = false;
@@ -1683,7 +2372,6 @@ function initLungsLab() {
     clippingPlanes: activeClips
   });
 
-  // Procedural Multi-Lobed Lungs (Instant Display + Fallback)
   function buildProceduralLung(isRight) {
     const g = new THREE.Group();
     const dir = isRight ? -1 : 1;
@@ -1704,7 +2392,6 @@ function initLungsLab() {
   rightLungGroup.add(procRight);
   leftLungGroup.add(procLeft);
 
-  // Internal Bronchial Tree (Always unclipped so opening the cutaway reveals deep airways!)
   const trachMat = new THREE.MeshPhysicalMaterial({ color: 0xede4d8, roughness: 0.42, clearcoat: 0.25 });
   const branchMat = new THREE.MeshStandardMaterial({ color: 0xd8b4a0, roughness: 0.5 });
   const trachea = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.115, 0.92, 24), trachMat);
@@ -1726,7 +2413,6 @@ function initLungsLab() {
     internalTreeGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 8, r, 12, false), branchMat));
   });
 
-  // TB Pathology Overlays
   const ghonMesh = new THREE.Group();
   const ghonFocus = new THREE.Mesh(new THREE.SphereGeometry(0.11, 20, 20), new THREE.MeshStandardMaterial({ color: 0xe6d38a, roughness: 0.7, emissive: 0x452b00 }));
   ghonFocus.position.set(-0.82, -0.18, 0.22);
@@ -1753,7 +2439,7 @@ function initLungsLab() {
   miliaryMesh.visible = false;
   pathologyGroup.add(ghonMesh, cavityMesh, miliaryMesh);
 
-  // Optional Heart Group
+  // Optional Heart
   const heartTex = createOrganicTexture('#99242c', 'rgba(36,70,130,0.45)', 'rgba(180,60,65,0.25)');
   const heartMat = new THREE.MeshPhysicalMaterial({ map: heartTex, color: 0xa62c34, roughness: 0.3, clearcoat: 0.62, clippingPlanes: activeClips });
   const procHeart = new THREE.Group();
@@ -1764,7 +2450,7 @@ function initLungsLab() {
   procHeart.add(vent, aorta); procHeart.position.set(0.12, -0.26, 0.24);
   heartGroup.add(procHeart);
 
-  // Optional Kidney Group (Extrapulmonary Renal TB — NIH HuBMAP VH_M_Kidney_L.glb + Procedural Medullary Fallback)
+  // Optional Kidney (Extrapulmonary Renal TB — NIH HuBMAP VH_M_Kidney_L.glb + Procedural Fallback)
   const kidneyTex = createOrganicTexture('#7f2a2a', 'rgba(40,12,18,0.4)', 'rgba(165,75,65,0.25)');
   const kidneyMat = new THREE.MeshPhysicalMaterial({ map: kidneyTex, color: 0x8f3432, roughness: 0.34, clearcoat: 0.58, side: THREE.DoubleSide, clippingPlanes: activeClips });
   const procKidney = new THREE.Group();
@@ -1776,7 +2462,6 @@ function initLungsLab() {
   kBody.scale.set(0.78, 1.32, 0.7); kBody.position.set(0.08, 0, 0);
   const ureter = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.024, 0.55, 12), new THREE.MeshStandardMaterial({ color: 0xe6d5c3, roughness: 0.5 }));
   ureter.position.set(-0.18, -0.35, 0); ureter.rotation.z = 0.22;
-  // Renal TB cortical caseating granuloma (visible inside cutaway!)
   const renalGranuloma = new THREE.Mesh(new THREE.SphereGeometry(0.085, 16, 16), new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0x5c3600, roughness: 0.75 }));
   renalGranuloma.position.set(0.1, 0.16, 0.04);
   procKidney.add(kUpper, kLower, kBody, ureter, renalGranuloma);
@@ -1870,8 +2555,8 @@ function initLungsLab() {
     }, () => {});
   }
 
-  // Smooth Camera Focus Tweening
   let camTween = null;
+  let autoSpin = false;
   function flyTo(camPos, targetPos) {
     camTween = {
       startCam: camera.position.clone(), endCam: new THREE.Vector3(...camPos),
@@ -1895,6 +2580,12 @@ function initLungsLab() {
     document.getElementById('lungs-cl').textContent = st.cl;
     document.getElementById('lungs-spo2').textContent = st.spo2;
     document.querySelectorAll('.stage-btn').forEach((b) => b.classList.toggle('active', b.dataset.stage === stageKey));
+  }
+
+  function cycleStage() {
+    const nextIdx = (LUNGS_STAGE_KEYS.indexOf(currentStage) + 1) % LUNGS_STAGE_KEYS.length;
+    setStage(LUNGS_STAGE_KEYS[nextIdx]);
+    showToast(`Lungs Stage → ${LUNGS_STAGE_KEYS[nextIdx].toUpperCase()}`);
   }
 
   function setSpread(pct) {
@@ -1926,6 +2617,30 @@ function initLungsLab() {
     }
   }
 
+  function setCutAxis(axis, val = 18) {
+    document.getElementById('lungs-cut-axis').value = axis;
+    document.getElementById('lungs-cut-slider').value = val;
+    updateCutaway();
+  }
+
+  function toggleCutaway() {
+    const sel = document.getElementById('lungs-cut-axis');
+    if (sel.value === 'none') {
+      setCutAxis('z', 18);
+      showToast('Coronal Lung Cutaway Opened');
+    } else {
+      setCutAxis('none', 45);
+      showToast('Lung Cutaway Closed');
+    }
+  }
+
+  function setSpin(force) {
+    autoSpin = typeof force === 'boolean' ? force : !autoSpin;
+    const btn = document.getElementById('btn-lungs-spin');
+    btn.classList.toggle('active', autoSpin);
+    btn.textContent = autoSpin ? '⏸ Stop Spin' : '⟳ Auto-Spin';
+  }
+
   function toggleHeart(forceState) {
     const next = typeof forceState === 'boolean' ? forceState : !heartGroup.visible;
     heartGroup.visible = next;
@@ -1951,9 +2666,7 @@ function initLungsLab() {
     document.getElementById('lungs-hotspot-detail').innerHTML = p.detail;
     if (p.stage) setStage(p.stage);
     if (p.showKidney) toggleKidney(true);
-    document.getElementById('lungs-cut-axis').value = p.cutAxis;
-    document.getElementById('lungs-cut-slider').value = p.cutVal;
-    updateCutaway();
+    setCutAxis(p.cutAxis, p.cutVal);
     flyTo(p.cam, p.target);
   }
 
@@ -1963,10 +2676,11 @@ function initLungsLab() {
   document.getElementById('lungs-cut-slider').addEventListener('input', updateCutaway);
   document.getElementById('btn-toggle-heart').addEventListener('click', () => toggleHeart());
   document.getElementById('btn-toggle-kidney').addEventListener('click', () => toggleKidney());
+  document.getElementById('btn-lungs-spin').addEventListener('click', () => setSpin());
   document.querySelectorAll('#lungs-hotspot-bar .hotspot-chip').forEach((c) => c.addEventListener('click', () => selectFocus(c.dataset.lfocus)));
 
   document.getElementById('btn-lungs-reset').addEventListener('click', () => {
-    setSpread(0); setStage('healthy'); rootGroup.rotation.set(0, 0, 0);
+    setSpread(0); setStage('healthy'); setSpin(false); rootGroup.rotation.set(0, 0, 0);
     selectFocus('overview');
   });
 
@@ -1986,6 +2700,7 @@ function initLungsLab() {
     const st = LUNGS_STAGES[currentStage];
     const breath = 1 + Math.sin(t * st.rate) * st.amp;
     rootGroup.scale.set(breath, 1 + (breath - 1) * 0.72, breath);
+    if (autoSpin) rootGroup.rotation.y += dt * 0.55;
     if (heartGroup.visible) heartGroup.scale.setScalar(1 + Math.pow(Math.max(0, Math.sin(t * 4.5)), 6) * 0.075);
 
     if (camTween) {
@@ -2007,17 +2722,19 @@ function initLungsLab() {
     },
     zoomBy(delta) {
       camTween = null;
-      const dist = THREE.MathUtils.clamp(camera.position.distanceTo(controls.target) + delta, 1.25, 6.5);
+      const dist = THREE.MathUtils.clamp(camera.position.distanceTo(controls.target) + delta, 1.2, 6.5);
       const dir = camera.position.clone().sub(controls.target).normalize();
       camera.position.copy(controls.target).addScaledVector(dir, dist);
     },
     rotateBy(dx, dy) {
       camTween = null;
       rootGroup.rotation.y += dx;
-      rootGroup.rotation.x = Math.max(-0.75, Math.min(0.75, rootGroup.rotation.x + dy));
+      rootGroup.rotation.x = Math.max(-0.8, Math.min(0.8, rootGroup.rotation.x + dy));
     },
-    setSpread, getSpread: () => spreadVal, setStage, toggleHeart, toggleKidney, selectFocus,
-    openCutaway() { document.getElementById('lungs-cut-axis').value = 'z'; document.getElementById('lungs-cut-slider').value = 18; updateCutaway(); },
+    setSpread, getSpread: () => spreadVal, setStage, cycleStage, toggleHeart, toggleKidney, selectFocus,
+    setSpin, setCutAxis, toggleCutaway,
+    openCutaway() { setCutAxis('z', 18); },
+    closeCutaway() { setCutAxis('none', 45); },
     reset: () => document.getElementById('btn-lungs-reset').click()
   };
 }
@@ -2026,10 +2743,10 @@ function initLungsLab() {
    4. SLIDE 03 — ULTRA-REALISTIC VORONOI 3D ALVEOLAR ACINUS + 160 RBCs
    ========================================================================= */
 const ALVEOLI_STAGES = [
-  { area: '70 m²', thick: '0.5 µm', dlco: '25 mL/min/mmHg', pao2: '96 mmHg' },
-  { area: '64 m²', thick: '1.1 µm', dlco: '20 mL/min/mmHg', pao2: '88 mmHg' },
-  { area: '48 m²', thick: '3.4 µm', dlco: '13 mL/min/mmHg', pao2: '76 mmHg' },
-  { area: '34 m²', thick: '5.2 µm', dlco: '8.5 mL/min/mmHg', pao2: '64 mmHg' }
+  { name: 'Healthy Exchange', area: '70 m²', thick: '0.5 µm', dlco: '25 mL/min/mmHg', pao2: '96 mmHg' },
+  { name: 'Bacilli + Macrophage', area: '64 m²', thick: '1.1 µm', dlco: '20 mL/min/mmHg', pao2: '88 mmHg' },
+  { name: 'Caseating Granuloma', area: '48 m²', thick: '3.4 µm', dlco: '13 mL/min/mmHg', pao2: '76 mmHg' },
+  { name: 'Cavitary Rupture', area: '34 m²', thick: '5.2 µm', dlco: '8.5 mL/min/mmHg', pao2: '64 mmHg' }
 ];
 
 const ALVEOLI_FOCUS_PRESETS = {
@@ -2091,7 +2808,6 @@ function initAlveoliLab() {
   const acinusRoot = new THREE.Group();
   scene.add(acinusRoot);
 
-  // 5 Explodable Tissue Layers
   const layerBronchiole = new THREE.Group();
   const layerAlveoli    = new THREE.Group();
   const layerCapillary  = new THREE.Group();
@@ -2101,7 +2817,7 @@ function initAlveoliLab() {
 
   const alvTex = createOrganicTexture('#f0a8a4', 'rgba(155,43,43,0.28)', 'rgba(255,232,226,0.42)', true);
 
-  // Layer 1: Respiratory Bronchiole + Helical Smooth Muscle + Elastic Collars
+  // Layer 1: Terminal Respiratory Bronchiole + Helical Smooth Muscle
   const bronMat = new THREE.MeshPhysicalMaterial({ map: alvTex, color: 0xe39995, roughness: 0.4, clearcoat: 0.35 });
   const muscleMat = new THREE.MeshStandardMaterial({ color: 0xb94a48, roughness: 0.5 });
   const bronTube = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.36, 1.38, 28), bronMat);
@@ -2114,7 +2830,7 @@ function initAlveoliLab() {
     layerBronchiole.add(band);
   }
 
-  // Layer 2: Sculpted Voronoi Polyhedral Alveoli + Trilaminar Cutaway Wall + Elastic Fiber Basket + Pores of Kohn
+  // Layer 2: Sculpted Voronoi Alveoli + Trilaminar Cutaway Wall + Elastic Fibers + Pores of Kohn
   const alvOuterMat = new THREE.MeshPhysicalMaterial({
     map: alvTex, bumpMap: alvTex, bumpScale: 0.025,
     color: 0xf2b0ac, roughness: 0.3, clearcoat: 0.5, side: THREE.DoubleSide
@@ -2125,7 +2841,6 @@ function initAlveoliLab() {
     side: THREE.DoubleSide, clippingPlanes: [cutPlane]
   });
 
-  // Primary cutaway alveolus + distinct inner squamous epithelium & surfactant glistening film
   const primaryAlv = new THREE.Mesh(sculptOrganicSphere(0.94, 4, 0.045, 4.2), alvPrimaryMat);
   primaryAlv.position.set(0, 0.02, 0.24);
   const innerEpi = new THREE.Mesh(
@@ -2133,7 +2848,6 @@ function initAlveoliLab() {
     new THREE.MeshPhysicalMaterial({ color: 0xd46a72, roughness: 0.38, clearcoat: 0.75, side: THREE.BackSide, clippingPlanes: [cutPlane] })
   );
   innerEpi.position.copy(primaryAlv.position);
-  // Highlighted Trilaminar Barrier Cross-Section Rim (Yellowish Basal Lamina)
   const barrierRim = new THREE.Mesh(
     new THREE.TorusGeometry(0.89, 0.035, 14, 44),
     new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.45, emissive: 0x3b2800 })
@@ -2141,7 +2855,6 @@ function initAlveoliLab() {
   barrierRim.position.set(0, 0.02, 0.30);
   layerAlveoli.add(primaryAlv, innerEpi, barrierRim);
 
-  // Polyhedral cluster of surrounding alveoli
   const sacCoords = [
     [-0.96, 0.32, -0.24, 0.65], [0.96, 0.34, -0.22, 0.66],
     [-0.84, -0.62, -0.18, 0.63], [0.85, -0.58, -0.16, 0.64],
@@ -2154,7 +2867,6 @@ function initAlveoliLab() {
     layerAlveoli.add(m);
   });
 
-  // Fine golden-cream elastic fibers interlaced over alveolar septa
   const elastinMat = new THREE.MeshStandardMaterial({ color: 0xe6d39c, roughness: 0.45 });
   for (let i = 0; i < 5; i++) {
     const fiber = new THREE.Mesh(new THREE.TorusGeometry(0.97, 0.011, 8, 42), elastinMat);
@@ -2163,7 +2875,6 @@ function initAlveoliLab() {
     layerAlveoli.add(fiber);
   }
 
-  // Pores of Kohn (recessed dark inter-alveolar rings on posterior lumen)
   const poreOuterMat = new THREE.MeshStandardMaterial({ color: 0x9b3b42, roughness: 0.6 });
   const poreHoleMat = new THREE.MeshBasicMaterial({ color: 0x24070b });
   [[-0.28, 0.22, -0.56], [0.32, -0.15, -0.54], [-0.08, -0.34, -0.55]].forEach(([x, y, z]) => {
@@ -2174,7 +2885,7 @@ function initAlveoliLab() {
     layerAlveoli.add(rimMesh, hole);
   });
 
-  // Layer 3: Anastomosing Pulmonary Capillary Basket (6 vessels) + 160 True Biconcave 3D RBCs
+  // Layer 3: Anastomosing Capillary Basket + 160 True Biconcave RBCs
   const capPaths = [
     new THREE.CatmullRomCurve3([
       new THREE.Vector3(-1.68, 0.96, 0.12), new THREE.Vector3(-1.05, 0.66, 0.72),
@@ -2224,7 +2935,6 @@ function initAlveoliLab() {
     })));
   });
 
-  // Authentic Biconcave Erythrocyte Geometry (Lathe)
   const rbcProfile = [];
   for (let i = 0; i <= 16; i++) {
     const u = (i / 16) * Math.PI;
@@ -2290,7 +3000,6 @@ function initAlveoliLab() {
   granulomaGroup.position.set(0, -0.02, 0.14);
   layerPathology.add(macGroup, bacilliGroup, granulomaGroup);
 
-  // Auto-detect optional local ./alveoli.glb
   const alvLoader = new GLTFLoader();
   fetch('./alveoli.glb', { method: 'HEAD' }).then((res) => {
     if (res.ok) {
@@ -2306,7 +3015,7 @@ function initAlveoliLab() {
     }
   }).catch(() => {});
 
-  let alvStage = 0, alvSpread = 0, camTween = null;
+  let alvStage = 0, alvSpread = 0, alvCutVal = 55, camTween = null, autoSpin = false;
 
   function flyTo(camPos, targetPos) {
     camTween = {
@@ -2317,12 +3026,29 @@ function initAlveoliLab() {
   }
 
   function setCutVal(v) {
-    const clamped = Math.max(0, Math.min(100, v));
-    document.getElementById('alveoli-cut-slider').value = Math.round(clamped);
-    document.getElementById('alveoli-cut-val').textContent = `${Math.round(clamped)}%`;
-    cutPlane.constant = 1.25 - (clamped / 100) * 1.75;
+    alvCutVal = Math.max(0, Math.min(100, v));
+    document.getElementById('alveoli-cut-slider').value = Math.round(alvCutVal);
+    document.getElementById('alveoli-cut-val').textContent = `${Math.round(alvCutVal)}%`;
+    cutPlane.constant = 1.25 - (alvCutVal / 100) * 1.75;
     barrierRim.position.z = Math.max(-0.4, Math.min(1.0, cutPlane.constant));
-    barrierRim.visible = clamped > 12;
+    barrierRim.visible = alvCutVal > 12;
+  }
+
+  function toggleCutaway() {
+    if (alvCutVal < 40) {
+      setCutVal(78);
+      showToast('Alveolus Cutaway Opened (78%)');
+    } else {
+      setCutVal(0);
+      showToast('Alveolus Cutaway Closed');
+    }
+  }
+
+  function setSpin(force) {
+    autoSpin = typeof force === 'boolean' ? force : !autoSpin;
+    const btn = document.getElementById('btn-alveoli-spin');
+    btn.classList.toggle('active', autoSpin);
+    btn.textContent = autoSpin ? '⏸ Stop Spin' : '⟳ Auto-Spin';
   }
 
   function setAlvStage(idx) {
@@ -2338,6 +3064,12 @@ function initAlveoliLab() {
     caseousCore.scale.setScalar(idx === 3 ? 1.38 : 1.0);
     alvPrimaryMat.color.setHex(idx === 3 ? 0xb87476 : (idx === 2 ? 0xd99492 : 0xf6b9b5));
     document.querySelectorAll('.alv-stage-btn').forEach((b) => b.classList.toggle('active', Number(b.dataset.alvStage) === idx));
+  }
+
+  function cycleStage() {
+    const next = (alvStage + 1) % ALVEOLI_STAGES.length;
+    setAlvStage(next);
+    showToast(`Alveolus Stage → ${ALVEOLI_STAGES[next].name}`);
   }
 
   function setSpread(pct) {
@@ -2365,10 +3097,11 @@ function initAlveoliLab() {
   document.querySelectorAll('.alv-stage-btn').forEach((b) => b.addEventListener('click', () => setAlvStage(Number(b.dataset.alvStage))));
   document.getElementById('alveoli-spread-slider').addEventListener('input', (e) => setSpread(Number(e.target.value)));
   document.getElementById('alveoli-cut-slider').addEventListener('input', (e) => setCutVal(Number(e.target.value)));
+  document.getElementById('btn-alveoli-spin').addEventListener('click', () => setSpin());
   document.querySelectorAll('#alveoli-hotspot-bar .hotspot-chip').forEach((c) => c.addEventListener('click', () => selectFocus(c.dataset.afocus)));
 
   document.getElementById('btn-alveoli-reset').addEventListener('click', () => {
-    setSpread(0); setAlvStage(0); acinusRoot.rotation.set(0, 0, 0);
+    setSpread(0); setAlvStage(0); setSpin(false); acinusRoot.rotation.set(0, 0, 0);
     selectFocus('acinus');
   });
 
@@ -2404,6 +3137,7 @@ function initAlveoliLab() {
     const t = clock.elapsedTime;
 
     layerAlveoli.scale.setScalar(1 + Math.sin(t * 1.7) * 0.028);
+    if (autoSpin) acinusRoot.rotation.y += dt * 0.52;
 
     const oxyFactor = alvStage === 3 ? 0.45 : (alvStage === 2 ? 0.72 : 1.0);
     for (let i = 0; i < RBC_COUNT; i++) {
@@ -2457,10 +3191,12 @@ function initAlveoliLab() {
     rotateBy(dx, dy) {
       camTween = null;
       acinusRoot.rotation.y += dx;
-      acinusRoot.rotation.x = Math.max(-0.75, Math.min(0.75, acinusRoot.rotation.x + dy));
+      acinusRoot.rotation.x = Math.max(-0.8, Math.min(0.8, acinusRoot.rotation.x + dy));
     },
-    setSpread, getSpread: () => alvSpread, setAlvStage, selectFocus,
+    setSpread, getSpread: () => alvSpread, setAlvStage, cycleStage, selectFocus, setSpin,
     openCutaway() { setCutVal(78); },
+    closeCutaway() { setCutVal(0); },
+    toggleCutaway,
     reset: () => document.getElementById('btn-alveoli-reset').click()
   };
 }
@@ -2476,7 +3212,57 @@ function getActive3DLab() {
 }
 
 /* =========================================================================
-   5. CONTINUOUS SPEECH VOICE MANAGEMENT (MID-SENTENCE COMMAND EXTRACTION)
+   5. CONTEXT-AWARE STAGE CYCLER (USED BY 👍 THUMBS UP & VOICE "NEXT STAGE")
+   ========================================================================= */
+let currentPathoStep = 0;
+let currentSpiroMode = 'normal';
+let currentDxTab = 'cxr';
+let currentRipeDrug = 'R';
+let currentAdherence = 'full';
+
+function cycleCurrentSlideStage() {
+  if (currentIdx === 1) { lungsLab.cycleStage(); return; }
+  if (currentIdx === 2) { alveoliLab.cycleStage(); return; }
+  if (currentIdx === 4) {
+    currentPathoStep = (currentPathoStep + 1) % 4;
+    renderPathoStep(currentPathoStep);
+    showToast(`Pathogenesis → Stage ${currentPathoStep + 1}`);
+    return;
+  }
+  if (currentIdx === 6) {
+    const order = ['normal', 'restrictive', 'obstructive'];
+    const next = order[(order.indexOf(currentSpiroMode) + 1) % order.length];
+    drawSpirometry(next);
+    showToast(`Spirometry → ${next.toUpperCase()}`);
+    return;
+  }
+  if (currentIdx === 7) {
+    const order = ['cxr', 'mantoux', 'micro'];
+    const next = order[(order.indexOf(currentDxTab) + 1) % order.length];
+    selectDxTab(next);
+    showToast(`Diagnosis Tab → ${next.toUpperCase()}`);
+    return;
+  }
+  if (currentIdx === 8) {
+    const order = ['R', 'I', 'P', 'E'];
+    const next = order[(order.indexOf(currentRipeDrug) + 1) % order.length];
+    selectRipeDrug(next);
+    showToast(`RIPE Drug → ${next}`);
+    return;
+  }
+  if (currentIdx === 9) {
+    const cards = Array.from(document.querySelectorAll('.flip-card'));
+    const allFlipped = cards.every((c) => c.classList.contains('flipped'));
+    cards.forEach((c) => c.classList.toggle('flipped', !allFlipped));
+    showToast(allFlipped ? 'Myth Cards Reset' : 'All Medical Facts Revealed');
+    return;
+  }
+  triggerSlideWords(slides[currentIdx]);
+  showToast('Replayed Kinetic Words');
+}
+
+/* =========================================================================
+   6. EXPANDED CONTINUOUS SPEECH VOICE ENGINE (40+ MID-SENTENCE COMMANDS)
    ========================================================================= */
 const voiceBtn = document.getElementById('btn-voice-toggle');
 const voiceDot = document.getElementById('voice-status-dot');
@@ -2490,56 +3276,223 @@ const isAndroid = /Android/i.test(navigator.userAgent);
 let recognition = null;
 let voiceActive = false;
 let lastCmdTime = 0, lastCmdKey = '';
-let processedWordCounts = new Map(); // Tracks words already scanned per utterance index so continuous speech never re-triggers
+let processedWordCounts = new Map();
 
-const WORD_NUMS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
+const WORD_NUMS = {
+  one: 1, two: 2, three: 3, four: 4, five: 5, six: 6,
+  seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12
+};
 
 function scanCommandChunk(chunkText) {
   const txt = (chunkText || '').toLowerCase().trim();
   if (!txt) return false;
 
-  let cmdKey = '', action = null;
+  let cmdKey = '', label = '', action = null;
 
   const slideMatch = txt.match(/\bslide\s+(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b/);
+  const stageMatch = txt.match(/\bstage\s+(\d+|one|two|three|four)\b/);
+  const pinMatch   = txt.match(/\bpin\s+(\d+|one|two|three|four)\b/);
+  const flipMatch  = txt.match(/\b(?:flip|myth)\s+(\d+|one|two|three|four|five|six)\b/);
+
   if (slideMatch) {
     const n = Number(slideMatch[1]) || WORD_NUMS[slideMatch[1]];
-    if (n >= 1 && n <= totalSlides) { cmdKey = `slide-${n}`; action = () => goToSlide(n - 1); }
-  } else if (/\b(next slide|next|forward|advance)\b/.test(txt)) {
-    cmdKey = 'next'; action = () => goToSlide(currentIdx + 1);
-  } else if (/\b(previous slide|previous|prev|preview slide|preview|go back|last slide)\b/.test(txt)) {
-    cmdKey = 'prev'; action = () => goToSlide(currentIdx - 1);
-  } else if (/\b(zoom in|closer|magnify)\b/.test(txt)) {
-    cmdKey = 'zoomIn'; action = () => getActive3DLab()?.zoomBy(-0.7);
+    if (n >= 1 && n <= totalSlides) { cmdKey = `slide-${n}`; label = `Slide ${n}`; action = () => goToSlide(n - 1); }
+  }
+  // Navigation & Modals
+  else if (/\b(next slide|next|forward|advance)\b/.test(txt)) {
+    cmdKey = 'next'; label = 'Next Slide'; action = () => goToSlide(currentIdx + 1);
+  } else if (/\b(previous slide|previous|prev|preview slide|preview|go back)\b/.test(txt)) {
+    cmdKey = 'prev'; label = 'Previous Slide'; action = () => goToSlide(currentIdx - 1);
+  } else if (/\b(first slide|cover slide|start slide)\b/.test(txt)) {
+    cmdKey = 'first'; label = 'Slide 01'; action = () => goToSlide(0);
+  } else if (/\b(last slide|final slide|closing slide)\b/.test(txt)) {
+    cmdKey = 'last'; label = 'Slide 12'; action = () => goToSlide(totalSlides - 1);
+  } else if (/\b(show guide|open guide|commands|help)\b/.test(txt)) {
+    cmdKey = 'guide'; label = 'Command Guide'; action = () => commandsModal.classList.add('open');
+  } else if (/\b(show index|open index|slide map|overview grid)\b/.test(txt)) {
+    cmdKey = 'grid'; label = 'Slide Index'; action = () => gridModal.classList.add('open');
+  } else if (/\b(close guide|close index|close modal)\b/.test(txt)) {
+    cmdKey = 'closeModal'; label = 'Closed Modal'; action = () => { gridModal.classList.remove('open'); commandsModal.classList.remove('open'); };
+  }
+  // 3D Zoom, Rotate & Spin
+  else if (/\b(zoom in|closer|magnify)\b/.test(txt)) {
+    cmdKey = 'zoomIn'; label = 'Zoom In'; action = () => getActive3DLab()?.zoomBy(-0.75);
   } else if (/\b(zoom out|further|farther)\b/.test(txt)) {
-    cmdKey = 'zoomOut'; action = () => getActive3DLab()?.zoomBy(0.7);
-  } else if (/\b(spread out|spread|explode|split)\b/.test(txt)) {
-    cmdKey = 'spread'; action = () => { const l = getActive3DLab(); if (l) l.setSpread(Math.min(100, l.getSpread() + 45)); };
+    cmdKey = 'zoomOut'; label = 'Zoom Out'; action = () => getActive3DLab()?.zoomBy(0.75);
+  } else if (/\b(rotate left|turn left)\b/.test(txt)) {
+    cmdKey = 'rotL'; label = 'Rotate Left'; action = () => getActive3DLab()?.rotateBy(-0.55, 0);
+  } else if (/\b(rotate right|turn right)\b/.test(txt)) {
+    cmdKey = 'rotR'; label = 'Rotate Right'; action = () => getActive3DLab()?.rotateBy(0.55, 0);
+  } else if (/\b(rotate up|tilt up)\b/.test(txt)) {
+    cmdKey = 'rotU'; label = 'Tilt Up'; action = () => getActive3DLab()?.rotateBy(0, -0.35);
+  } else if (/\b(rotate down|tilt down)\b/.test(txt)) {
+    cmdKey = 'rotD'; label = 'Tilt Down'; action = () => getActive3DLab()?.rotateBy(0, 0.35);
+  } else if (/\b(stop spin|pause spin)\b/.test(txt)) {
+    cmdKey = 'stopSpin'; label = 'Spin Stopped'; action = () => getActive3DLab()?.setSpin(false);
+  } else if (/\b(auto spin|start spin|spin)\b/.test(txt)) {
+    cmdKey = 'spin'; label = 'Auto-Spin On'; action = () => getActive3DLab()?.setSpin(true);
+  }
+  // 3D Spread, Emerge & Cutaways
+  else if (/\b(spread out|spread|explode|split)\b/.test(txt)) {
+    cmdKey = 'spread'; label = 'Spread Layers'; action = () => { const l = getActive3DLab(); if (l) l.setSpread(Math.min(100, l.getSpread() + 45)); };
   } else if (/\b(emerge|merge|combine|assemble)\b/.test(txt)) {
-    cmdKey = 'emerge'; action = () => { const l = getActive3DLab(); if (l) l.setSpread(0); };
-  } else if (/\b(add heart|show heart)\b/.test(txt)) {
-    cmdKey = 'addHeart'; action = () => { goToSlide(1); lungsLab.toggleHeart(true); };
+    cmdKey = 'emerge'; label = 'Emerge Layers'; action = () => { const l = getActive3DLab(); if (l) l.setSpread(0); };
+  } else if (/\b(close cutaway|hide cutaway)\b/.test(txt)) {
+    cmdKey = 'closeCut'; label = 'Cutaway Closed'; action = () => getActive3DLab()?.closeCutaway();
+  } else if (/\b(open cutaway|cutaway|dissect|open section)\b/.test(txt)) {
+    cmdKey = 'openCut'; label = 'Cutaway Opened'; action = () => getActive3DLab()?.openCutaway();
+  } else if (/\b(coronal)\b/.test(txt)) {
+    cmdKey = 'coronal'; label = 'Coronal Cut'; action = () => { goToSlide(1); lungsLab.setCutAxis('z', 18); };
+  } else if (/\b(sagittal)\b/.test(txt)) {
+    cmdKey = 'sagittal'; label = 'Sagittal Cut'; action = () => { goToSlide(1); lungsLab.setCutAxis('x', 18); };
+  } else if (/\b(axial)\b/.test(txt)) {
+    cmdKey = 'axial'; label = 'Axial Cut'; action = () => { goToSlide(1); lungsLab.setCutAxis('y', 18); };
+  }
+  // 3D Organs & Deep-Inspect Hotspots
+  else if (/\b(add heart|show heart)\b/.test(txt)) {
+    cmdKey = 'addHeart'; label = 'Heart Added'; action = () => { goToSlide(1); lungsLab.toggleHeart(true); };
   } else if (/\b(remove heart|hide heart)\b/.test(txt)) {
-    cmdKey = 'remHeart'; action = () => lungsLab.toggleHeart(false);
-  } else if (/\b(add kidney|show kidney|renal)\b/.test(txt)) {
-    cmdKey = 'addKidney'; action = () => { goToSlide(1); lungsLab.selectFocus('kidney'); };
+    cmdKey = 'remHeart'; label = 'Heart Removed'; action = () => lungsLab.toggleHeart(false);
+  } else if (/\b(add kidney|show kidney|renal tb|renal)\b/.test(txt)) {
+    cmdKey = 'addKidney'; label = 'Kidney / Renal TB'; action = () => { goToSlide(1); lungsLab.selectFocus('kidney'); };
   } else if (/\b(remove kidney|hide kidney)\b/.test(txt)) {
-    cmdKey = 'remKidney'; action = () => lungsLab.toggleKidney(false);
-  } else if (/\b(cutaway|open section|dissect)\b/.test(txt)) {
-    cmdKey = 'cut'; action = () => getActive3DLab()?.openCutaway();
-  } else if (/\b(click|select|tap)\b/.test(txt)) {
-    cmdKey = 'click'; action = () => triggerAirClick();
-  } else if (/\b(cavitary|cavity)\b/.test(txt)) {
-    cmdKey = 'cavitary'; action = () => { lungsLab.setStage('cavitary'); alveoliLab.setAlvStage(3); };
+    cmdKey = 'remKidney'; label = 'Kidney Removed'; action = () => lungsLab.toggleKidney(false);
+  } else if (/\b(inspect apex|apical cavity|apex)\b/.test(txt)) {
+    cmdKey = 'apex'; label = 'Inspect Apex'; action = () => { goToSlide(1); lungsLab.selectFocus('apex'); };
+  } else if (/\b(bronchial tree|bronchi)\b/.test(txt)) {
+    cmdKey = 'bronchi'; label = 'Inspect Bronchi'; action = () => { goToSlide(1); lungsLab.selectFocus('bronchi'); };
+  } else if (/\b(hilar nodes|hilum)\b/.test(txt)) {
+    cmdKey = 'hilum'; label = 'Inspect Hilum'; action = () => { goToSlide(1); lungsLab.selectFocus('hilum'); };
+  } else if (/\b(full thorax|thorax overview)\b/.test(txt)) {
+    cmdKey = 'thorax'; label = 'Full Thorax'; action = () => { goToSlide(1); lungsLab.selectFocus('overview'); };
+  } else if (/\b(barrier|air blood barrier)\b/.test(txt)) {
+    cmdKey = 'barrier'; label = 'Inspect 0.5 µm Barrier'; action = () => { goToSlide(2); alveoliLab.selectFocus('barrier'); };
+  } else if (/\b(capillary|red blood|blood cells|rbc)\b/.test(txt)) {
+    cmdKey = 'rbc'; label = 'Inspect Capillary RBCs'; action = () => { goToSlide(2); alveoliLab.selectFocus('rbc'); };
+  } else if (/\b(surfactant|type two|type 2)\b/.test(txt)) {
+    cmdKey = 'type2'; label = 'Inspect Surfactant'; action = () => { goToSlide(2); alveoliLab.selectFocus('type2'); };
+  } else if (/\b(pores|kohn)\b/.test(txt)) {
+    cmdKey = 'pores'; label = 'Inspect Pores of Kohn'; action = () => { goToSlide(2); alveoliLab.selectFocus('pores'); };
   } else if (/\b(granuloma)\b/.test(txt)) {
-    cmdKey = 'granuloma'; action = () => { goToSlide(2); alveoliLab.selectFocus('granuloma'); };
+    cmdKey = 'granuloma'; label = 'Inspect Granuloma'; action = () => { goToSlide(2); alveoliLab.selectFocus('granuloma'); };
+  } else if (/\b(full acinus|acinus)\b/.test(txt)) {
+    cmdKey = 'acinus'; label = 'Full Acinus'; action = () => { goToSlide(2); alveoliLab.selectFocus('acinus'); };
+  }
+  // TB Clinical Stages
+  else if (/\b(next stage|cycle stage)\b/.test(txt)) {
+    cmdKey = 'nextStage'; label = 'Next Stage'; action = () => cycleCurrentSlideStage();
+  } else if (/\b(primary ghon|ghon)\b/.test(txt)) {
+    cmdKey = 'ghon'; label = 'Primary Ghon'; action = () => { lungsLab.setStage('ghon'); alveoliLab.setAlvStage(1); };
+  } else if (/\b(cavitary|cavity)\b/.test(txt)) {
+    cmdKey = 'cavitary'; label = 'Cavitary TB'; action = () => { lungsLab.setStage('cavitary'); alveoliLab.setAlvStage(3); };
   } else if (/\b(miliary)\b/.test(txt)) {
-    cmdKey = 'miliary'; action = () => lungsLab.setStage('miliary');
+    cmdKey = 'miliary'; label = 'Miliary TB'; action = () => lungsLab.setStage('miliary');
   } else if (/\b(healthy)\b/.test(txt)) {
-    cmdKey = 'healthy'; action = () => { lungsLab.setStage('healthy'); alveoliLab.setAlvStage(0); };
+    cmdKey = 'healthy'; label = 'Healthy State'; action = () => { lungsLab.setStage('healthy'); alveoliLab.setAlvStage(0); };
+  }
+  // Slide 04 Aerosol Simulator
+  else if (/\b(protect all|full protection|all protection)\b/.test(txt)) {
+    cmdKey = 'protAll'; label = 'All Protection On'; action = () => { ['chk-n95','chk-vent','chk-uv','chk-cough'].forEach((id) => document.getElementById(id).checked = true); };
+  } else if (/\b(clear protection|no protection|remove protection)\b/.test(txt)) {
+    cmdKey = 'protNone'; label = 'Protection Cleared'; action = () => { ['chk-n95','chk-vent','chk-uv','chk-cough'].forEach((id) => document.getElementById(id).checked = false); };
+  } else if (/\b(mask on|n95 on|respirator on)\b/.test(txt)) {
+    cmdKey = 'n95On'; label = 'N95 Mask On'; action = () => { document.getElementById('chk-n95').checked = true; };
+  } else if (/\b(mask off|n95 off)\b/.test(txt)) {
+    cmdKey = 'n95Off'; label = 'N95 Mask Off'; action = () => { document.getElementById('chk-n95').checked = false; };
+  } else if (/\b(ventilation on)\b/.test(txt)) {
+    cmdKey = 'ventOn'; label = 'Ventilation On'; action = () => { document.getElementById('chk-vent').checked = true; };
+  } else if (/\b(ventilation off)\b/.test(txt)) {
+    cmdKey = 'ventOff'; label = 'Ventilation Off'; action = () => { document.getElementById('chk-vent').checked = false; };
+  } else if (/\b(uv on|light on)\b/.test(txt)) {
+    cmdKey = 'uvOn'; label = 'UV-C Light On'; action = () => { document.getElementById('chk-uv').checked = true; };
+  } else if (/\b(uv off|light off)\b/.test(txt)) {
+    cmdKey = 'uvOff'; label = 'UV-C Light Off'; action = () => { document.getElementById('chk-uv').checked = false; };
+  }
+  // Slide 05 Pathogenesis (or Slide 03 stage 1-4)
+  else if (stageMatch) {
+    const n = Number(stageMatch[1]) || WORD_NUMS[stageMatch[1]];
+    if (n >= 1 && n <= 4) {
+      cmdKey = `stage-${n}`; label = `Stage ${n}`;
+      action = () => {
+        if (currentIdx === 2) alveoliLab.setAlvStage(n - 1);
+        else { goToSlide(4); renderPathoStep(n - 1); }
+      };
+    }
+  }
+  // Slide 07 Spirometry
+  else if (/\b(normal loop|normal spirometry)\b/.test(txt)) {
+    cmdKey = 'spiroN'; label = 'Normal Loop'; action = () => { goToSlide(6); drawSpirometry('normal'); };
+  } else if (/\b(restrictive|fibrosis)\b/.test(txt)) {
+    cmdKey = 'spiroR'; label = 'Restrictive Loop'; action = () => { goToSlide(6); drawSpirometry('restrictive'); };
+  } else if (/\b(obstructive)\b/.test(txt)) {
+    cmdKey = 'spiroO'; label = 'Obstructive Loop'; action = () => { goToSlide(6); drawSpirometry('obstructive'); };
+  }
+  // Slide 08 Diagnostics
+  else if (/\b(chest x-ray|chest xray|x-ray|xray)\b/.test(txt)) {
+    cmdKey = 'dxCxr'; label = 'Chest X-Ray Tab'; action = () => { goToSlide(7); selectDxTab('cxr'); };
+  } else if (/\b(mantoux|skin test)\b/.test(txt)) {
+    cmdKey = 'dxMan'; label = 'Mantoux Lab'; action = () => { goToSlide(7); selectDxTab('mantoux'); };
+  } else if (/\b(genexpert|gene expert|microscopy|sputum)\b/.test(txt)) {
+    cmdKey = 'dxMic'; label = 'AFB & GeneXpert'; action = () => { goToSlide(7); selectDxTab('micro'); };
+  } else if (pinMatch) {
+    const n = Number(pinMatch[1]) || WORD_NUMS[pinMatch[1]];
+    const pinKeys = ['cavity', 'hilar', 'miliary', 'effusion'];
+    if (n >= 1 && n <= 4) {
+      cmdKey = `pin-${n}`; label = `X-Ray Pin ${n}`;
+      action = () => { goToSlide(7); selectDxTab('cxr'); selectCxrPin(pinKeys[n - 1]); };
+    }
+  }
+  // Slide 09 RIPE Drugs & Kill Curve
+  else if (/\b(rifampicin|rifampin)\b/.test(txt)) {
+    cmdKey = 'drugR'; label = 'Rifampicin'; action = () => { goToSlide(8); selectRipeDrug('R'); };
+  } else if (/\b(isoniazid)\b/.test(txt)) {
+    cmdKey = 'drugI'; label = 'Isoniazid'; action = () => { goToSlide(8); selectRipeDrug('I'); };
+  } else if (/\b(pyrazinamide)\b/.test(txt)) {
+    cmdKey = 'drugP'; label = 'Pyrazinamide'; action = () => { goToSlide(8); selectRipeDrug('P'); };
+  } else if (/\b(ethambutol)\b/.test(txt)) {
+    cmdKey = 'drugE'; label = 'Ethambutol'; action = () => { goToSlide(8); selectRipeDrug('E'); };
+  } else if (/\b(full dots|complete therapy)\b/.test(txt)) {
+    cmdKey = 'adhFull'; label = 'Full DOTS Curve'; action = () => { goToSlide(8); drawKillCurve('full'); };
+  } else if (/\b(stop month|stopped|mdr|relapse)\b/.test(txt)) {
+    cmdKey = 'adhStop'; label = 'MDR-TB Rebound'; action = () => { goToSlide(8); drawKillCurve('stopped'); };
+  }
+  // Slide 10 Myth Cards
+  else if (/\b(flip all|show facts|reveal facts)\b/.test(txt)) {
+    cmdKey = 'flipAll'; label = 'All Facts Flipped'; action = () => { goToSlide(9); document.querySelectorAll('.flip-card').forEach((c) => c.classList.add('flipped')); };
+  } else if (/\b(unflip|reset cards)\b/.test(txt)) {
+    cmdKey = 'unflip'; label = 'Cards Reset'; action = () => { document.querySelectorAll('.flip-card').forEach((c) => c.classList.remove('flipped')); };
+  } else if (flipMatch) {
+    const n = Number(flipMatch[1]) || WORD_NUMS[flipMatch[1]];
+    if (n >= 1 && n <= 6) {
+      cmdKey = `flip-${n}`; label = `Flip Myth #${n}`;
+      action = () => { goToSlide(9); document.querySelector(`.flip-card[data-myth="${n}"]`)?.classList.toggle('flipped'); };
+    }
+  }
+  // Slide 11 Teacher Videos
+  else if (/\b(play video one|play video 1|video 1|video one)\b/.test(txt)) {
+    cmdKey = 'vid1'; label = 'Play Video 1'; action = () => { goToSlide(10); document.getElementById('teacher-video-2')?.pause(); document.getElementById('teacher-video-1')?.play(); };
+  } else if (/\b(play video two|play video 2|video 2|video two)\b/.test(txt)) {
+    cmdKey = 'vid2'; label = 'Play Video 2'; action = () => { goToSlide(10); document.getElementById('teacher-video-1')?.pause(); document.getElementById('teacher-video-2')?.play(); };
+  } else if (/\b(pause video|stop video|pause)\b/.test(txt)) {
+    cmdKey = 'vidPause'; label = 'Videos Paused'; action = () => { document.getElementById('teacher-video-1')?.pause(); document.getElementById('teacher-video-2')?.pause(); };
+  }
+  // Quick Slide Shortcuts & Global Actions
+  else if (/\b(click|select|tap)\b/.test(txt)) {
+    cmdKey = 'click'; label = 'Air Click'; action = () => triggerAirClick();
+  } else if (/\b(exit fullscreen)\b/.test(txt)) {
+    cmdKey = 'exitFs'; label = 'Exit Fullscreen'; action = () => document.exitFullscreen?.();
+  } else if (/\b(fullscreen|full screen)\b/.test(txt)) {
+    cmdKey = 'fs'; label = 'Fullscreen'; action = () => document.documentElement.requestFullscreen?.();
   } else if (/\b(reset)\b/.test(txt)) {
-    cmdKey = 'reset'; action = () => getActive3DLab()?.reset();
+    cmdKey = 'reset'; label = 'View Reset'; action = () => getActive3DLab()?.reset();
   } else if (/\b(replay words|words)\b/.test(txt)) {
-    cmdKey = 'words'; action = () => triggerSlideWords(slides[currentIdx]);
+    cmdKey = 'words'; label = 'Words Replayed'; action = () => triggerSlideWords(slides[currentIdx]);
+  } else if (/\b(lungs)\b/.test(txt)) {
+    cmdKey = 'goLungs'; label = '3D Lungs'; action = () => goToSlide(1);
+  } else if (/\b(alveoli|alveolar)\b/.test(txt)) {
+    cmdKey = 'goAlv'; label = '3D Alveoli'; action = () => goToSlide(2);
+  } else if (/\b(teacher|dedication|faculty)\b/.test(txt)) {
+    cmdKey = 'goTeacher'; label = 'Faculty Slide'; action = () => goToSlide(10);
   }
 
   if (!action) return false;
@@ -2548,7 +3501,8 @@ function scanCommandChunk(chunkText) {
   lastCmdKey = cmdKey;
   lastCmdTime = now;
   action();
-  voiceTranscript.innerHTML = `<span style="color:#6EE7B7;">✓ [${cmdKey.toUpperCase()}]</span> ← "${txt}"`;
+  voiceTranscript.innerHTML = `<span style="color:#6EE7B7;">✓ [${label}]</span> ← "${txt}"`;
+  showToast(`🎙️ ${label}`);
   return true;
 }
 
@@ -2578,25 +3532,22 @@ function startVoiceAssist() {
       processedWordCounts.clear();
       voiceBadge.textContent = 'Listening';
       voiceDot.className = 'status-dot live';
-      voiceTranscript.textContent = '🎤 Continuous speech ready — lecture normally & drop "next", "previous", "zoom in", "add kidney" anytime.';
+      voiceTranscript.textContent = '🎤 Continuous speech ready — lecture normally & drop commands anytime.';
     };
 
     recognition.onresult = (event) => {
-      // Scan ONLY newly spoken words at the tail of the latest utterance so continuous speech works seamlessly!
       const idx = event.results.length - 1;
       const fullPhrase = event.results[idx][0].transcript.trim();
       const words = fullPhrase.split(/\s+/).filter(Boolean);
       const prevCount = processedWordCounts.get(idx) || 0;
 
       if (words.length > prevCount) {
-        // Keep 1 overlapping previous word so 2-word commands like "next slide" or "add kidney" always match
-        const start = Math.max(0, prevCount - 1);
+        const start = Math.max(0, prevCount - 2); // 2-word overlap catches 3-word commands like "play video one"
         const deltaChunk = words.slice(start).join(' ');
         const matched = scanCommandChunk(deltaChunk);
         if (matched) {
           processedWordCounts.set(idx, words.length);
         } else {
-          // Show live rolling tail of continuous lecture
           voiceTranscript.textContent = `🎤 …${words.slice(-9).join(' ')}`;
           if (event.results[idx].isFinal) processedWordCounts.set(idx, words.length);
         }
@@ -2610,7 +3561,7 @@ function startVoiceAssist() {
         voiceBtn.classList.remove('active');
         voiceDot.className = 'status-dot err';
         voiceBadge.textContent = 'Blocked';
-        voiceHint.innerHTML = '<b style="color:#FCA5A5;">Microphone permission denied.</b> Allow mic in Chrome site settings (HTTPS required).';
+        voiceHint.innerHTML = '<b style="color:#FCA5A5;">Microphone blocked.</b> Allow mic in Chrome site settings (HTTPS required).';
       } else {
         voiceBadge.textContent = ev.error;
         voiceDot.className = 'status-dot warn';
@@ -2649,7 +3600,11 @@ document.getElementById('voice-test-input').addEventListener('keydown', (e) => {
 });
 
 /* =========================================================================
-   6. 1-FINGER AIR MOUSE (PUSH-FORWARD/BACK CLICK) + 3D & SLIDE HAND GESTURES
+   7. REBUILT ONE-HAND GESTURE & PRECISION 1-FINGER AIR MOUSE ENGINE
+      - 100% Single-Hand Control (10 Distinct Zero-Conflict Gestures)
+      - One-Euro Filter for Rock-Steady Air Mouse Cursor
+      - Dual Click: Forward/Back Push (or Air-Nod Tap) + Auto-Dwell Ring (0.85s)
+      - Full 21-Landmark Hand Skeleton + Live [T I M R P] Finger Pills
    ========================================================================= */
 const gestureBtn = document.getElementById('btn-gesture-toggle');
 const gestureDot = document.getElementById('gesture-status-dot');
@@ -2660,28 +3615,84 @@ const gestureCanvas = document.getElementById('gesture-canvas');
 const gestureCtx = gestureCanvas.getContext('2d');
 const dwellBadge = document.getElementById('gesture-dwell-ring');
 const depthBar = document.getElementById('gesture-depth-bar');
-const airCursor = document.getElementById('air-cursor');
 
-let gestureRunning = false, handLandmarker = null, camStream = null, lastVideoTime = -1;
-let dwellType = '', dwellStart = 0, lastNavTime = 0;
+const airCursor = document.getElementById('air-cursor');
+const airRingProgress = document.getElementById('air-ring-progress');
+const airCursorLabel = document.getElementById('air-cursor-label');
+const RING_CIRCUMFERENCE = 125.66;
+
+const fpEls = {
+  thumb: document.getElementById('fp-thumb'),
+  index: document.getElementById('fp-index'),
+  middle: document.getElementById('fp-middle'),
+  ring: document.getElementById('fp-ring'),
+  pinky: document.getElementById('fp-pinky')
+};
+
+// One-Euro Low-Pass Filter for Ultra-Smooth, Low-Latency Air Mouse
+class OneEuroFilter {
+  constructor(minCutoff = 1.4, beta = 0.015, dCutoff = 1.0) {
+    this.minCutoff = minCutoff; this.beta = beta; this.dCutoff = dCutoff;
+    this.xPrev = null; this.dxPrev = 0; this.tPrev = null;
+  }
+  alpha(cutoff, dt) {
+    const tau = 1 / (2 * Math.PI * cutoff);
+    return 1 / (1 + tau / Math.max(dt, 1e-4));
+  }
+  filter(x, tSec) {
+    if (this.xPrev === null) { this.xPrev = x; this.tPrev = tSec; return x; }
+    const dt = Math.max(tSec - this.tPrev, 0.004);
+    const dx = (x - this.xPrev) / dt;
+    const aD = this.alpha(this.dCutoff, dt);
+    const dxHat = aD * dx + (1 - aD) * this.dxPrev;
+    const cutoff = this.minCutoff + this.beta * Math.abs(dxHat);
+    const a = this.alpha(cutoff, dt);
+    const xHat = a * x + (1 - a) * this.xPrev;
+    this.xPrev = xHat; this.dxPrev = dxHat; this.tPrev = tSec;
+    return xHat;
+  }
+  reset() { this.xPrev = null; this.dxPrev = 0; this.tPrev = null; }
+}
+
+const filterX = new OneEuroFilter(1.6, 0.018);
+const filterY = new OneEuroFilter(1.6, 0.018);
+
+const HAND_CONNECTIONS = [
+  [0,1],[1,2],[2,3],[3,4], [0,5],[5,6],[6,7],[7,8],
+  [5,9],[9,10],[10,11],[11,12], [9,13],[13,14],[14,15],[15,16],
+  [13,17],[17,18],[18,19],[19,20], [0,17]
+];
+
+let gestureRunning = false, handLandmarker = null, camStream = null;
+let lastVideoTime = -1, lastDetectTs = 0;
+let gestureHistory = []; // 4-frame majority vote buffer for rock-solid classification
+
+let dwellType = '', dwellStart = 0, lastActionTime = 0;
 let prevPinchX = null, prevPinchY = null;
 
-// Air Mouse State (Smooth 1-Finger Cursor + Forward/Backward Depth Tap Click)
+// Air Mouse Tracking & Click State
 let airX = window.innerWidth / 2, airY = window.innerHeight / 2;
 let hoveredEl = null;
-let baselineDepth = null; // smoothed apparent palm scale + tip Z
+let dwellHoverStart = 0, dwellAnchorX = 0, dwellAnchorY = 0;
+let baselineDepth = null, prevTipY = null, pushArmed = false;
 let lastAirClickTime = 0;
-let pushArmed = false;
+
+function setAirRing(fraction) {
+  const f = THREE.MathUtils.clamp(fraction, 0, 1);
+  airRingProgress.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - f));
+}
 
 function clearAirHover() {
   if (hoveredEl) { hoveredEl.classList.remove('air-hover-highlight'); hoveredEl = null; }
   airCursor.classList.remove('hovering');
+  setAirRing(0);
+  dwellHoverStart = 0;
 }
 
 function findInteractiveTarget(x, y) {
   const stack = document.elementsFromPoint(x, y);
   for (const el of stack) {
-    if (el.id === 'air-cursor' || el.closest('#gesture-hud')) continue;
+    if (el.id === 'air-cursor' || el.closest('#air-cursor')) continue;
     const hit = el.closest('button, a, label, input, select, .flip-card, .cxr-pin, .hotspot-chip, .grid-item');
     if (hit) return hit;
   }
@@ -2690,15 +3701,21 @@ function findInteractiveTarget(x, y) {
 
 function triggerAirClick() {
   const now = performance.now();
-  if (now - lastAirClickTime < 650) return;
+  if (now - lastAirClickTime < 600) return;
   lastAirClickTime = now;
+  setAirRing(0);
+  dwellHoverStart = now + 450; // pause dwell briefly right after click
 
   airCursor.classList.add('clicking');
-  setTimeout(() => airCursor.classList.remove('clicking'), 220);
+  airCursorLabel.textContent = 'Clicked!';
+  setTimeout(() => {
+    airCursor.classList.remove('clicking');
+    airCursorLabel.textContent = 'Push / Hold to Click';
+  }, 240);
 
   const target = findInteractiveTarget(airX, airY);
   if (!target) {
-    dwellBadge.textContent = '👆 Air Tap (No Button)';
+    dwellBadge.textContent = '👆 Air Click (Empty)';
     return;
   }
 
@@ -2709,10 +3726,146 @@ function triggerAirClick() {
     target.value = Math.round(min + frac * (max - min));
     target.dispatchEvent(new Event('input', { bubbles: true }));
     target.dispatchEvent(new Event('change', { bubbles: true }));
+    showToast(`🎚️ Slider → ${target.value}`);
+  } else if (target.tagName === 'SELECT') {
+    target.selectedIndex = (target.selectedIndex + 1) % target.options.length;
+    target.dispatchEvent(new Event('change', { bubbles: true }));
+    showToast(`📋 ${target.options[target.selectedIndex].text}`);
   } else {
     target.click();
+    const txt = (target.textContent || target.title || 'Button').trim().slice(0, 24);
+    showToast(`👆 Clicked: ${txt}`);
   }
-  dwellBadge.textContent = `👆 Clicked!`;
+  dwellBadge.textContent = '👆 Clicked!';
+}
+
+// Geometric 3D/2D Vector Angle Finger State Detector (Tilt-Invariant!)
+function dist2D(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+function dist3D(a, b) { return Math.hypot(a.x - b.x, a.y - b.y, (a.z || 0) - (b.z || 0)); }
+
+function jointAngleDeg(a, b, c) {
+  const baX = a.x - b.x, baY = a.y - b.y, baZ = (a.z || 0) - (b.z || 0);
+  const bcX = c.x - b.x, bcY = c.y - b.y, bcZ = (c.z || 0) - (b.z || 0);
+  const dot = baX * bcX + baY * bcY + baZ * bcZ;
+  const mag = Math.hypot(baX, baY, baZ) * Math.hypot(bcX, bcY, bcZ) || 1e-6;
+  return Math.acos(THREE.MathUtils.clamp(dot / mag, -1, 1)) * (180 / Math.PI);
+}
+
+function analyzeOneHand(lm) {
+  const wrist = lm[0];
+  const palmSize = Math.max(dist2D(wrist, lm[9]), dist2D(lm[5], lm[17]), 0.045);
+
+  // Each non-thumb finger is UP if its PIP joint is fairly straight (>138°) AND tip is further from wrist than PIP
+  const fingerCheck = (mcp, pip, dip, tip) => {
+    const pipAng = jointAngleDeg(lm[mcp], lm[pip], lm[dip]);
+    const tipFurther = dist2D(lm[tip], wrist) > dist2D(lm[pip], wrist) * 1.06;
+    const curledTight = dist2D(lm[tip], wrist) < dist2D(lm[mcp], wrist) * 1.15;
+    return !curledTight && (pipAng > 136 || (pipAng > 118 && tipFurther));
+  };
+
+  const indexUp  = fingerCheck(5, 6, 7, 8);
+  const middleUp = fingerCheck(9, 10, 11, 12);
+  const ringUp   = fingerCheck(13, 14, 15, 16);
+  const pinkyUp  = fingerCheck(17, 18, 19, 20);
+
+  // Thumb is UP if tip(4) is clearly abducted away from palm center/pinky MCP(17) and IP joint(3) is open
+  const thumbToPinky = dist2D(lm[4], lm[17]) / palmSize;
+  const thumbIpToPinky = dist2D(lm[3], lm[17]) / palmSize;
+  const thumbToIndexMcp = dist2D(lm[4], lm[5]) / palmSize;
+  const thumbAng = jointAngleDeg(lm[2], lm[3], lm[4]);
+  const thumbUp = (thumbToPinky > thumbIpToPinky * 1.08 && thumbToIndexMcp > 0.42 && thumbAng > 132);
+
+  const pinchDist = dist2D(lm[4], lm[8]) / palmSize;
+  const openness = [8, 12, 16, 20].reduce((acc, tip) => acc + dist2D(lm[tip], wrist) / palmSize, 0) / 4;
+
+  // Update live 5-finger pills
+  fpEls.thumb.classList.toggle('up', thumbUp);
+  fpEls.index.classList.toggle('up', indexUp);
+  fpEls.middle.classList.toggle('up', middleUp);
+  fpEls.ring.classList.toggle('up', ringUp);
+  fpEls.pinky.classList.toggle('up', pinkyUp);
+
+  // Classify into 10 Zero-Conflict One-Hand Gestures
+  let raw = 'idle';
+
+  // 1) Pinch (Thumb + Index tips touching, not a full closed fist)
+  if (pinchDist < 0.34 && (middleUp || ringUp || pinkyUp || dist2D(lm[8], wrist) > palmSize * 0.95)) {
+    raw = 'pinch';
+  }
+  // 2) Rock Sign (Index + Pinky up, Middle + Ring down) -> 1-Hand Spread/Emerge
+  else if (indexUp && pinkyUp && !middleUp && !ringUp) {
+    raw = 'rock';
+  }
+  // 3) Shaka (Thumb + Pinky up, Index + Middle + Ring down) -> Toggle Cutaway
+  else if (thumbUp && pinkyUp && !indexUp && !middleUp && !ringUp) {
+    raw = 'shaka';
+  }
+  // 4) Index Finger Only -> 1-Finger Air Mouse
+  else if (indexUp && !middleUp && !ringUp && !pinkyUp) {
+    raw = 'point';
+  }
+  // 5) Peace Sign (Index + Middle up, Ring + Pinky down) -> Next Slide
+  else if (indexUp && middleUp && !ringUp && !pinkyUp) {
+    raw = 'peace';
+  }
+  // 6) Three Fingers (Index + Middle + Ring up, Pinky down) -> Previous Slide
+  else if (indexUp && middleUp && ringUp && !pinkyUp) {
+    raw = 'three';
+  }
+  // 7) Open Palm (All 4 fingers up) -> Zoom In
+  else if (indexUp && middleUp && ringUp && pinkyUp && openness > 1.52) {
+    raw = 'palm';
+  }
+  // 8 & 9) Thumb Only (All 4 fingers curled, Thumb clearly pointing Up or Down)
+  else if (!indexUp && !middleUp && !ringUp && !pinkyUp && thumbUp) {
+    const dy = lm[4].y - lm[2].y;
+    if (dy < -palmSize * 0.32) raw = 'thumbUp';
+    else if (dy > palmSize * 0.32) raw = 'thumbDown';
+    else raw = 'fist';
+  }
+  // 10) Closed Fist (All curled) -> Zoom Out
+  else if (!indexUp && !middleUp && !ringUp && !pinkyUp && openness < 1.22) {
+    raw = 'fist';
+  }
+
+  // 4-Frame Majority Voting Stabilization
+  gestureHistory.push(raw);
+  if (gestureHistory.length > 4) gestureHistory.shift();
+  const counts = {};
+  let best = raw, bestN = 0;
+  for (const g of gestureHistory) {
+    counts[g] = (counts[g] || 0) + 1;
+    if (counts[g] > bestN) { bestN = counts[g]; best = g; }
+  }
+  return { gesture: best, palmSize, pinchDist, openness };
+}
+
+function drawHandSkeleton(lm, gesture) {
+  const w = gestureCanvas.width, h = gestureCanvas.height;
+  gestureCtx.clearRect(0, 0, w, h);
+
+  const colorMap = {
+    point: '#38BDF8', pinch: '#F59E0B', palm: '#22C55E', fist: '#EF4444',
+    rock: '#A855F7', peace: '#10B981', three: '#14B8A6', shaka: '#EAB308',
+    thumbUp: '#22C55E', thumbDown: '#F43F5E', idle: '#94A3B8'
+  };
+  const col = colorMap[gesture] || '#38BDF8';
+
+  gestureCtx.strokeStyle = col;
+  gestureCtx.lineWidth = 2.2;
+  HAND_CONNECTIONS.forEach(([a, b]) => {
+    gestureCtx.beginPath();
+    gestureCtx.moveTo(lm[a].x * w, lm[a].y * h);
+    gestureCtx.lineTo(lm[b].x * w, lm[b].y * h);
+    gestureCtx.stroke();
+  });
+
+  lm.forEach((p, idx) => {
+    gestureCtx.fillStyle = idx === 8 ? '#FFFFFF' : col;
+    gestureCtx.beginPath();
+    gestureCtx.arc(p.x * w, p.y * h, idx === 8 ? 4.8 : 2.8, 0, Math.PI * 2);
+    gestureCtx.fill();
+  });
 }
 
 async function startHandGestures() {
@@ -2722,15 +3875,20 @@ async function startHandGestures() {
     dwellBadge.textContent = 'Use Sim Buttons';
     return;
   }
+
   try {
     gestureBadge.textContent = 'Cam Prompt…';
-    camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: 320, height: 240 }, audio: false });
+    camStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
+      audio: false
+    });
     gestureVideo.srcObject = camStream;
     await gestureVideo.play();
   } catch (err) {
     gestureBadge.textContent = 'Denied';
     gestureDot.className = 'status-dot err';
     dwellBadge.textContent = 'Allow Camera (HTTPS)';
+    showToast('Camera permission denied — allow webcam access');
     return;
   }
 
@@ -2738,6 +3896,8 @@ async function startHandGestures() {
   gestureBtn.classList.add('active-crimson');
   gestureDot.className = 'status-dot live';
   gestureBadge.textContent = 'Loading AI…';
+  filterX.reset(); filterY.reset();
+  gestureHistory = [];
 
   try {
     if (!handLandmarker) {
@@ -2749,12 +3909,16 @@ async function startHandGestures() {
           delegate: 'GPU'
         },
         runningMode: 'VIDEO',
-        numHands: 2
+        numHands: 1,
+        minHandDetectionConfidence: 0.45,
+        minHandPresenceConfidence: 0.45,
+        minTrackingConfidence: 0.45
       };
       try { handLandmarker = await vision.HandLandmarker.createFromOptions(fileset, opts); }
       catch (_) { opts.baseOptions.delegate = 'CPU'; handLandmarker = await vision.HandLandmarker.createFromOptions(fileset, opts); }
     }
-    gestureBadge.textContent = 'Active';
+    gestureBadge.textContent = '1-Hand Live';
+    showToast('✋ 1-Hand Air Mouse & Gestures Active');
     requestAnimationFrame(gestureLoop);
   } catch (e) {
     gestureBadge.textContent = 'AI Offline';
@@ -2769,95 +3933,68 @@ function stopHandGestures() {
   gestureBadge.textContent = 'Off';
   airCursor.classList.remove('visible');
   clearAirHover();
+  Object.values(fpEls).forEach((el) => el.classList.remove('up'));
   if (camStream) { camStream.getTracks().forEach((t) => t.stop()); camStream = null; }
   gestureVideo.srcObject = null;
   gestureCtx.clearRect(0, 0, gestureCanvas.width, gestureCanvas.height);
 }
 
-function dist2D(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
-
-function getFingerStates(lm) {
-  const wrist = lm[0];
-  const defs = [[8, 6, 5], [12, 10, 9], [16, 14, 13], [20, 18, 17]];
-  return defs.map(([tip, pip, mcp]) =>
-    dist2D(lm[tip], wrist) > dist2D(lm[pip], wrist) * 1.07 &&
-    dist2D(lm[tip], mcp) > dist2D(lm[pip], mcp) * 1.15
-  );
+function handleHoldGesture(key, label, holdMs, now, callback) {
+  if (dwellType !== key) { dwellType = key; dwellStart = now; }
+  const pct = Math.min(100, Math.round(((now - dwellStart) / holdMs) * 100));
+  dwellBadge.textContent = `${label} ${pct}%`;
+  if (now - dwellStart >= holdMs && now - lastActionTime > 1050) {
+    callback();
+    lastActionTime = now;
+    dwellStart = now + 550;
+  }
 }
 
 function gestureLoop() {
   if (!gestureRunning) return;
   requestAnimationFrame(gestureLoop);
-  if (gestureVideo.readyState < 2 || gestureVideo.currentTime === lastVideoTime) return;
+  if (gestureVideo.readyState < 2 || gestureVideo.videoWidth === 0) return;
+  if (gestureVideo.currentTime === lastVideoTime) return;
   lastVideoTime = gestureVideo.currentTime;
 
-  gestureCanvas.width = gestureVideo.videoWidth || 320;
-  gestureCanvas.height = gestureVideo.videoHeight || 240;
-  gestureCtx.clearRect(0, 0, gestureCanvas.width, gestureCanvas.height);
+  const now = performance.now();
+  if (now <= lastDetectTs) return;
+  lastDetectTs = now;
 
-  const res = handLandmarker.detectForVideo(gestureVideo, performance.now());
+  gestureCanvas.width = gestureVideo.videoWidth;
+  gestureCanvas.height = gestureVideo.videoHeight;
+
+  let res;
+  try { res = handLandmarker.detectForVideo(gestureVideo, now); }
+  catch (_) { return; }
+
   if (!res.landmarks?.length) {
-    dwellType = ''; prevPinchX = null; baselineDepth = null; pushArmed = false;
+    gestureCtx.clearRect(0, 0, gestureCanvas.width, gestureCanvas.height);
+    Object.values(fpEls).forEach((el) => el.classList.remove('up'));
+    dwellType = ''; prevPinchX = null; baselineDepth = null; prevTipY = null; pushArmed = false;
     airCursor.classList.remove('visible');
     clearAirHover();
-    dwellBadge.textContent = 'Show Hand';
-    return;
-  }
-
-  // Draw landmarks for detected hands
-  res.landmarks.forEach((hand, hIdx) => {
-    gestureCtx.fillStyle = hIdx === 0 ? '#38BDF8' : '#F472B6';
-    hand.forEach((p) => {
-      gestureCtx.beginPath();
-      gestureCtx.arc(p.x * gestureCanvas.width, p.y * gestureCanvas.height, 3, 0, Math.PI * 2);
-      gestureCtx.fill();
-    });
-  });
-
-  const lab = getActive3DLab();
-  const now = performance.now();
-
-  // TWO HANDS DETECTED -> Spread Out <-> Emerge 3D Layers
-  if (res.landmarks.length === 2 && lab) {
-    airCursor.classList.remove('visible'); clearAirHover();
-    const handsDist = dist2D(res.landmarks[0][9], res.landmarks[1][9]);
-    const spreadPct = THREE.MathUtils.clamp((handsDist - 0.16) * 210, 0, 100);
-    lab.setSpread(spreadPct);
-    dwellBadge.textContent = `🙌 Spread ${Math.round(spreadPct)}%`;
-    dwellType = ''; prevPinchX = null;
+    dwellBadge.textContent = 'Show 1 Hand';
     return;
   }
 
   const lm = res.landmarks[0];
-  const palmSize = Math.max(dist2D(lm[0], lm[9]), 0.045);
-  const extended = getFingerStates(lm);
-  const extCount = extended.filter(Boolean).length;
-  const pinchDist = dist2D(lm[4], lm[8]) / palmSize;
-  const openness = [8, 12, 16, 20].reduce((acc, tip) => acc + dist2D(lm[tip], lm[0]) / palmSize, 0) / 4;
+  const { gesture, palmSize } = analyzeOneHand(lm);
+  drawHandSkeleton(lm, gesture);
 
-  // 1) PINCH + MOVE -> Rotate & Move 3D Model
-  if (pinchDist < 0.36 && lab) {
-    airCursor.classList.remove('visible'); clearAirHover();
-    if (prevPinchX !== null) {
-      lab.rotateBy(-(lm[8].x - prevPinchX) * 5.8, (lm[8].y - prevPinchY) * 4.2);
-    }
-    prevPinchX = lm[8].x; prevPinchY = lm[8].y;
-    dwellBadge.textContent = '🤏 Rotating 3D Model';
-    dwellType = ''; baselineDepth = null;
-    return;
-  }
-  prevPinchX = null;
+  const lab = getActive3DLab();
 
-  // 2) 1 INDEX FINGER -> Air Mouse Pointer + Forward/Backward Depth Tap Click
-  if (extCount === 1 && extended[0]) {
+  // --- GESTURE 1: ☝️ 1-FINGER AIR MOUSE (ONE-EURO SMOOTH + PUSH/TAP + AUTO-DWELL CLICK) ---
+  if (gesture === 'point') {
     dwellType = '';
-    // Map inner 76% of camera view to 100% of screen so corners are easy to reach
-    const normX = THREE.MathUtils.clamp((1 - lm[8].x - 0.12) / 0.76, 0, 1);
-    const normY = THREE.MathUtils.clamp((lm[8].y - 0.12) / 0.76, 0, 1);
-    const targetX = normX * window.innerWidth;
-    const targetY = normY * window.innerHeight;
-    airX += (targetX - airX) * 0.34;
-    airY += (targetY - airY) * 0.34;
+    prevPinchX = null;
+
+    // Active inner 72% camera box mapped to 100% viewport so edges/corners are effortless
+    const normX = THREE.MathUtils.clamp((1 - lm[8].x - 0.14) / 0.72, 0, 1);
+    const normY = THREE.MathUtils.clamp((lm[8].y - 0.14) / 0.72, 0, 1);
+    const tSec = now / 1000;
+    airX = filterX.filter(normX * window.innerWidth, tSec);
+    airY = filterY.filter(normY * window.innerHeight, tSec);
 
     airCursor.classList.add('visible');
     airCursor.style.left = `${airX}px`;
@@ -2866,71 +4003,163 @@ function gestureLoop() {
     const hit = findInteractiveTarget(airX, airY);
     if (hit !== hoveredEl) {
       clearAirHover();
-      if (hit) { hoveredEl = hit; hoveredEl.classList.add('air-hover-highlight'); airCursor.classList.add('hovering'); }
+      if (hit) {
+        hoveredEl = hit;
+        hoveredEl.classList.add('air-hover-highlight');
+        airCursor.classList.add('hovering');
+        dwellHoverStart = now;
+        dwellAnchorX = airX;
+        dwellAnchorY = airY;
+      }
     }
 
-    // Combined forward-depth metric: apparent scale grows + negative Z grows when moving finger toward camera
-    const depthMetric = palmSize * 1.45 - (lm[8].z || 0) * 1.1;
+    // Method A: Auto-Dwell Ring Click (Hold steady for 0.85s over any button)
+    const dwellEnabled = document.getElementById('chk-dwell-click').checked;
+    if (hoveredEl && dwellEnabled) {
+      const moved = Math.hypot(airX - dwellAnchorX, airY - dwellAnchorY);
+      if (moved > 32) {
+        dwellHoverStart = now; dwellAnchorX = airX; dwellAnchorY = airY;
+      }
+      const elapsed = now - dwellHoverStart;
+      if (elapsed > 0) {
+        const frac = elapsed / 850;
+        setAirRing(frac);
+        if (frac >= 1) triggerAirClick();
+      }
+    } else {
+      setAirRing(0);
+    }
+
+    // Method B: Forward-Push Depth Surge OR Quick Fingertip Nod-Tap Click
+    const pushEnabled = document.getElementById('chk-push-click').checked;
+    const depthMetric = palmSize * 1.55 - (lm[8].z || 0) * 1.15;
     if (baselineDepth === null) baselineDepth = depthMetric;
     const surge = depthMetric - baselineDepth;
-    // Gently adapt baseline only when not actively pushing forward
-    if (surge < 0.022) baselineDepth = baselineDepth * 0.94 + depthMetric * 0.06;
+    if (surge < 0.018) baselineDepth = baselineDepth * 0.92 + depthMetric * 0.08;
 
-    const barPct = THREE.MathUtils.clamp(22 + surge * 1450, 8, 100);
+    const tipDownSpeed = prevTipY !== null ? (lm[8].y - prevTipY) : 0;
+    prevTipY = lm[8].y;
+
+    const barPct = THREE.MathUtils.clamp(18 + surge * 1500, 8, 100);
     depthBar.style.width = `${barPct}%`;
-    depthBar.style.background = surge > 0.036 ? '#F43F5E' : '#38BDF8';
+    depthBar.style.background = (surge > 0.030 || tipDownSpeed > 0.045) ? '#F43F5E' : '#38BDF8';
 
-    // Forward push arms & fires click; pulling back resets cleanly for next click
-    if (surge > 0.042 && !pushArmed) {
+    if (pushEnabled && (surge > 0.032 || tipDownSpeed > 0.052) && !pushArmed) {
       pushArmed = true;
       triggerAirClick();
-    } else if (surge < 0.015) {
+    } else if (surge < 0.014 && tipDownSpeed < 0.015) {
       pushArmed = false;
-      dwellBadge.textContent = hit ? '☝️ Push Forward to Click' : '☝️ Air Mouse Active';
+      dwellBadge.textContent = hoveredEl ? '☝️ Push / Hold to Click' : '☝️ Air Mouse';
     }
     return;
   }
 
-  // Hide Air Mouse for non-pointing gestures
+  // Hide Air Mouse cleanly when switching to any non-pointing gesture
   airCursor.classList.remove('visible');
   clearAirHover();
-  baselineDepth = null;
-  pushArmed = false;
+  baselineDepth = null; prevTipY = null; pushArmed = false;
 
-  // 3) 2 FINGERS (HOLD 0.6s) -> Next Slide
-  if (extCount === 2 && extended[0] && extended[1] && !extended[2]) {
-    if (dwellType !== 'next') { dwellType = 'next'; dwellStart = now; }
-    const pct = Math.min(100, Math.round(((now - dwellStart) / 600) * 100));
-    dwellBadge.textContent = `✌️ Next Slide ${pct}%`;
-    if (now - dwellStart >= 600 && now - lastNavTime > 1050) {
-      goToSlide(currentIdx + 1); lastNavTime = now; dwellStart = now + 500;
+  // --- GESTURE 2: 🤏 PINCH + MOVE -> 360° ROTATE ACTIVE 3D MODEL ---
+  if (gesture === 'pinch') {
+    dwellType = '';
+    if (lab) {
+      if (prevPinchX !== null) {
+        const dx = lm[8].x - prevPinchX;
+        const dy = lm[8].y - prevPinchY;
+        if (Math.hypot(dx, dy) > 0.0025) {
+          lab.rotateBy(-dx * 6.4, dy * 4.6);
+        }
+      }
+      prevPinchX = lm[8].x; prevPinchY = lm[8].y;
+      dwellBadge.textContent = '🤏 Rotating 3D';
+    } else {
+      dwellBadge.textContent = '🤏 Pinch (Go to 3D Slide)';
     }
+    return;
   }
-  // 4) 3 FINGERS (HOLD 0.6s) -> Previous Slide
-  else if (extCount === 3 && extended[0] && extended[1] && extended[2]) {
-    if (dwellType !== 'prev') { dwellType = 'prev'; dwellStart = now; }
-    const pct = Math.min(100, Math.round(((now - dwellStart) / 600) * 100));
-    dwellBadge.textContent = `🤟 Prev Slide ${pct}%`;
-    if (now - dwellStart >= 600 && now - lastNavTime > 1050) {
-      goToSlide(currentIdx - 1); lastNavTime = now; dwellStart = now + 500;
+  prevPinchX = null;
+
+  // --- GESTURE 3: 🤘 ROCK SIGN (INDEX + PINKY) -> ONE-HAND SPREAD OUT ↔ EMERGE ---
+  if (gesture === 'rock') {
+    dwellType = '';
+    if (lab) {
+      const spreadPct = THREE.MathUtils.clamp(((1 - lm[9].x) - 0.16) / 0.68 * 100, 0, 100);
+      lab.setSpread(spreadPct);
+      dwellBadge.textContent = `🤘 Spread ${Math.round(spreadPct)}%`;
+    } else {
+      dwellBadge.textContent = '🤘 Spread (3D Slides)';
     }
+    return;
   }
-  // 5) OPEN PALM -> Zoom In 3D
-  else if (openness > 1.65 && extCount >= 4 && lab) {
+
+  // --- GESTURE 4: 🖐️ OPEN PALM -> ZOOM IN 3D ---
+  if (gesture === 'palm') {
     dwellType = '';
-    lab.zoomBy(-0.07);
-    dwellBadge.textContent = '🖐 Zooming In';
+    if (lab) {
+      lab.zoomBy(-0.072);
+      dwellBadge.textContent = '🖐 Zooming In';
+    } else {
+      dwellBadge.textContent = '🖐 Open Palm';
+    }
+    return;
   }
-  // 6) CLOSED FIST -> Zoom Out 3D
-  else if (openness < 1.08 && extCount === 0 && lab) {
+
+  // --- GESTURE 5: ✊ CLOSED FIST -> ZOOM OUT 3D ---
+  if (gesture === 'fist') {
     dwellType = '';
-    lab.zoomBy(0.07);
-    dwellBadge.textContent = '✊ Zooming Out';
+    if (lab) {
+      lab.zoomBy(0.072);
+      dwellBadge.textContent = '✊ Zooming Out';
+    } else {
+      dwellBadge.textContent = '✊ Closed Fist';
+    }
+    return;
   }
-  else {
-    dwellType = '';
-    dwellBadge.textContent = 'Hand Ready';
+
+  // --- GESTURE 6: ✌️ PEACE SIGN (2 FINGERS, HOLD 0.55s) -> NEXT SLIDE ---
+  if (gesture === 'peace') {
+    handleHoldGesture('next', '✌️ Next', 550, now, () => {
+      goToSlide(currentIdx + 1);
+      showToast(`✌️ Slide ${currentIdx + 1} / ${totalSlides}`);
+    });
+    return;
   }
+
+  // --- GESTURE 7: 🤟 3 FINGERS (HOLD 0.55s) -> PREVIOUS SLIDE ---
+  if (gesture === 'three') {
+    handleHoldGesture('prev', '🤟 Prev', 550, now, () => {
+      goToSlide(currentIdx - 1);
+      showToast(`🤟 Slide ${currentIdx + 1} / ${totalSlides}`);
+    });
+    return;
+  }
+
+  // --- GESTURE 8: 🤙 SHAKA (HOLD 0.60s) -> TOGGLE CUTAWAY / REPLAY WORDS ---
+  if (gesture === 'shaka') {
+    handleHoldGesture('shaka', '🤙 Cutaway', 600, now, () => {
+      if (lab) lab.toggleCutaway();
+      else { triggerSlideWords(slides[currentIdx]); showToast('🤙 Replayed Words'); }
+    });
+    return;
+  }
+
+  // --- GESTURE 9: 👍 THUMBS UP (HOLD 0.65s) -> CYCLE CLINICAL STAGE / MODE ---
+  if (gesture === 'thumbUp') {
+    handleHoldGesture('thumbUp', '👍 Next Stage', 650, now, () => cycleCurrentSlideStage());
+    return;
+  }
+
+  // --- GESTURE 10: 👎 THUMBS DOWN (HOLD 0.65s) -> RESET 3D VIEW ---
+  if (gesture === 'thumbDown') {
+    handleHoldGesture('thumbDown', '👎 Reset', 650, now, () => {
+      if (lab) { lab.reset(); showToast('👎 3D View Reset'); }
+      else { goToSlide(0); showToast('👎 Back to Slide 01'); }
+    });
+    return;
+  }
+
+  dwellType = '';
+  dwellBadge.textContent = 'Hand Ready';
 }
 
 gestureBtn.addEventListener('click', () => gestureRunning ? stopHandGestures() : startHandGestures());
@@ -2946,11 +4175,13 @@ document.querySelectorAll('.sim-gesture-btn').forEach((btn) => {
     else if (s === 'zoomOut' && lab) lab.zoomBy(0.65);
     else if (s === 'spread' && lab) lab.setSpread(Math.min(100, lab.getSpread() + 35));
     else if (s === 'emerge' && lab) lab.setSpread(0);
+    else if (s === 'cutaway') { if (lab) lab.toggleCutaway(); else triggerSlideWords(slides[currentIdx]); }
+    else if (s === 'stage') cycleCurrentSlideStage();
   });
 });
 
 /* =========================================================================
-   7. INTERACTIVE CLINICAL MODULES (SLIDES 04 – 10)
+   8. INTERACTIVE CLINICAL MODULES (SLIDES 04 – 10)
    ========================================================================= */
 
 // --- Slide 04: Airborne Droplet Nuclei Simulator ---
@@ -3060,6 +4291,7 @@ const PATHO_STEPS = [
 ];
 
 function renderPathoStep(i) {
+  currentPathoStep = i;
   const s = PATHO_STEPS[i];
   document.getElementById('patho-title').textContent = s.title;
   document.getElementById('patho-body').textContent = s.body;
@@ -3087,7 +4319,6 @@ document.querySelectorAll('.symp-check').forEach((chk) => {
 });
 
 // --- Slide 07: Interactive Spirometry Flow-Volume Loop ---
-let currentSpiroMode = 'normal';
 const SPIRO_DATA = {
   normal:      { fvc: '4.80 L (100%)', fev1: '3.95 L (100%)', ratio: '82% (Normal)', dlco: '100% Pred.', color: '#246359' },
   restrictive: { fvc: '2.95 L (61%)',  fev1: '2.56 L (65%)',  ratio: '87% (↑/Normal)', dlco: '54% Pred.', color: '#9B2B2B' },
@@ -3141,13 +4372,12 @@ document.querySelectorAll('.spiro-mode-btn').forEach((b) => b.addEventListener('
 drawSpirometry('normal');
 
 // --- Slide 08: Diagnostic Suite ---
-document.querySelectorAll('.dx-tab-btn').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const t = btn.dataset.dx;
-    document.querySelectorAll('.dx-tab-btn').forEach((b) => b.classList.toggle('active', b === btn));
-    document.querySelectorAll('.dx-panel').forEach((p) => p.style.display = p.dataset.dxPanel === t ? 'grid' : 'none');
-  });
-});
+function selectDxTab(tabKey) {
+  currentDxTab = tabKey;
+  document.querySelectorAll('.dx-tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.dx === tabKey));
+  document.querySelectorAll('.dx-panel').forEach((p) => p.style.display = p.dataset.dxPanel === tabKey ? 'grid' : 'none');
+}
+document.querySelectorAll('.dx-tab-btn').forEach((btn) => btn.addEventListener('click', () => selectDxTab(btn.dataset.dx)));
 
 const CXR_INFO = {
   cavity:   ['1. Right Apical Cavitation (Reactivation TB)', 'Thick-walled radiolucent cavity with surrounding patchy consolidation in the apical-posterior segment of the right upper lobe—classic hallmark of post-primary infectious TB driven by high apical PAO₂.'],
@@ -3155,15 +4385,15 @@ const CXR_INFO = {
   miliary:  ['3. Diffuse Miliary Nodules ("Millet Seed")', 'Countless 1–2 mm uniformly distributed nodules across both lung fields caused by hematogenous dissemination of bacilli into pulmonary capillaries.'],
   effusion: ['4. Tuberculous Pleural Effusion (Meniscus Sign)', 'Blunting of the right costophrenic angle from lymphocyte-predominant exudative fluid with high Adenosine Deaminase (ADA > 40 U/L).']
 };
-document.querySelectorAll('.cxr-pin').forEach((pin) => {
-  pin.addEventListener('click', () => {
-    document.querySelectorAll('.cxr-pin').forEach((p) => p.classList.remove('active'));
-    pin.classList.add('active');
-    const [t, d] = CXR_INFO[pin.dataset.cxr];
-    document.getElementById('cxr-info-title').textContent = t;
-    document.getElementById('cxr-info-desc').textContent = d;
-  });
-});
+
+function selectCxrPin(key) {
+  if (!CXR_INFO[key]) return;
+  document.querySelectorAll('.cxr-pin').forEach((p) => p.classList.toggle('active', p.dataset.cxr === key));
+  const [t, d] = CXR_INFO[key];
+  document.getElementById('cxr-info-title').textContent = t;
+  document.getElementById('cxr-info-desc').textContent = d;
+}
+document.querySelectorAll('.cxr-pin').forEach((pin) => pin.addEventListener('click', () => selectCxrPin(pin.dataset.cxr)));
 
 const mantouxSlider = document.getElementById('mantoux-slider');
 mantouxSlider.addEventListener('input', () => {
@@ -3186,19 +4416,19 @@ const RIPE_DRUGS = {
   P: ['Pyrazinamide (PZA)', 'Converted to pyrazinoic acid inside acidic phagolysosomes, collapsing bacterial membrane potential.', 'Used during Intensive Phase (Months 1–2) to shorten total regimen from 9 to 6 months.', 'Hyperuricemia (gout flares) and hepatotoxicity.'],
   E: ['Ethambutol (EMB)', 'Inhibits arabinosyl transferase (EmbB), disrupting arabinogalactan cell-wall assembly.', 'Bacteriostatic shield during Months 1–2 preventing resistance if INH resistance exists.', 'Dose-dependent optic neuritis (red-green color blindness; monitor visual acuity).']
 };
-document.querySelectorAll('.ripe-btn').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.ripe-btn').forEach((b) => b.classList.remove('active'));
-    btn.classList.add('active');
-    const [n, m, r, s] = RIPE_DRUGS[btn.dataset.drug];
-    document.getElementById('ripe-name').textContent = n;
-    document.getElementById('ripe-moa').innerHTML = `<b>Mechanism:</b> ${m}`;
-    document.getElementById('ripe-role').innerHTML = `<b>Role:</b> ${r}`;
-    document.getElementById('ripe-se').innerHTML = `<b>Key Effects:</b> ${s}`;
-  });
-});
 
-let currentAdherence = 'full';
+function selectRipeDrug(drugKey) {
+  if (!RIPE_DRUGS[drugKey]) return;
+  currentRipeDrug = drugKey;
+  document.querySelectorAll('.ripe-btn').forEach((b) => b.classList.toggle('active', b.dataset.drug === drugKey));
+  const [n, m, r, s] = RIPE_DRUGS[drugKey];
+  document.getElementById('ripe-name').textContent = n;
+  document.getElementById('ripe-moa').innerHTML = `<b>Mechanism:</b> ${m}`;
+  document.getElementById('ripe-role').innerHTML = `<b>Role:</b> ${r}`;
+  document.getElementById('ripe-se').innerHTML = `<b>Key Effects:</b> ${s}`;
+}
+document.querySelectorAll('.ripe-btn').forEach((btn) => btn.addEventListener('click', () => selectRipeDrug(btn.dataset.drug)));
+
 function drawKillCurve(mode) {
   currentAdherence = mode;
   document.querySelectorAll('.adherence-btn').forEach((b) => b.classList.toggle('active', b.dataset.adh === mode));
@@ -3230,13 +4460,19 @@ function drawKillCurve(mode) {
 document.querySelectorAll('.adherence-btn').forEach((b) => b.addEventListener('click', () => drawKillCurve(b.dataset.adh)));
 drawKillCurve('full');
 
-// --- Slide 10: 3D Flip Cards ---
+// --- Slide 10: 3D Myth Flip Cards ---
 document.querySelectorAll('.flip-card').forEach((card) => {
   card.addEventListener('click', () => card.classList.toggle('flipped'));
 });
+document.getElementById('btn-flip-all').addEventListener('click', () => {
+  document.querySelectorAll('.flip-card').forEach((c) => c.classList.add('flipped'));
+});
+document.getElementById('btn-unflip-all').addEventListener('click', () => {
+  document.querySelectorAll('.flip-card').forEach((c) => c.classList.remove('flipped'));
+});
 
 /* =========================================================================
-   8. BOOTSTRAP APPLICATION
+   9. BOOTSTRAP APPLICATION
    ========================================================================= */
 prepareKineticWords();
 buildSlideGrid();
